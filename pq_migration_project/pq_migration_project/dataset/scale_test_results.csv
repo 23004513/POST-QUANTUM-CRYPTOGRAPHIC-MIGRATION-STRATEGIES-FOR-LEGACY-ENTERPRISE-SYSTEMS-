@@ -1,0 +1,21 @@
+N,seeds,plan,avoidable_misses,avoidable_assets,effort_pw,code_changes,months_to_finish
+400,5,Inventory-order native/replace (B1),125.6,290.2,6023.347681727474,400.0,inf
+400,5,Criticality-first native/replace (B2),131.8,290.2,6023.347681727474,400.0,inf
+400,5,QES order + native/replace (A1),116.8,290.2,6023.347681727474,400.0,inf
+400,5,Strategy select + inventory order (A2),62.8,290.2,3136.045411461264,74.8,inf
+400,5,Proposed (full),54.8,290.2,3136.045411461264,74.8,inf
+2000,3,Inventory-order native/replace (B1),644.3333333333334,1434.0,31027.447249326564,2000.0,inf
+2000,3,Criticality-first native/replace (B2),645.0,1434.0,31027.447249326564,2000.0,inf
+2000,3,QES order + native/replace (A1),597.6666666666666,1434.0,31027.447249326564,2000.0,inf
+2000,3,Strategy select + inventory order (A2),351.6666666666667,1434.0,16022.601075394792,372.3333333333333,inf
+2000,3,Proposed (full),315.0,1434.0,16022.601075394792,372.3333333333333,inf
+10000,2,Inventory-order native/replace (B1),3253.0,7244.5,154835.75553476246,10000.0,inf
+10000,2,Criticality-first native/replace (B2),3297.5,7244.5,154835.75553476246,10000.0,inf
+10000,2,QES order + native/replace (A1),2977.0,7244.5,154835.75553476246,10000.0,inf
+10000,2,Strategy select + inventory order (A2),1754.5,7244.5,80683.1340556861,1909.0,inf
+10000,2,Proposed (full),1572.0,7244.5,80683.1340556861,1909.0,inf
+50000,1,Inventory-order native/replace (B1),15883.0,36111.0,772426.9118434055,50000.0,inf
+50000,1,Criticality-first native/replace (B2),16010.0,36111.0,772426.9118434055,50000.0,inf
+50000,1,QES order + native/replace (A1),14781.0,36111.0,772426.9118434055,50000.0,inf
+50000,1,Strategy select + inventory order (A2),8904.0,36111.0,403462.5607260227,9531.0,inf
+50000,1,Proposed (full),8030.0,36111.0,403462.5607260227,9531.0,inf

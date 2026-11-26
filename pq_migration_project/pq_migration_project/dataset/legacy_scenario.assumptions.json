@@ -1,0 +1,163 @@
+[
+  {
+    "id": 0,
+    "source": {
+      "AssetID": "HSM-KEY-001",
+      "AssetName": "Master CA Root Key",
+      "Algorithm": "RSA",
+      "KeySize": "4096",
+      "Mode": "PKCS1_PSS",
+      "Usage": "Certificate Authority Signing",
+      "Environment": "Production Datacenter",
+      "Custodian": "Security Ops"
+    },
+    "action": "Imported",
+    "assumptions": {
+      "type": "PKI/HSM/code signing",
+      "proto": "CUSTOM",
+      "X": 10.0,
+      "expo": "internal",
+      "src": false,
+      "vendor": false,
+      "rt": 0.0,
+      "kind": "found",
+      "c": 8.0,
+      "crit": 3,
+      "deps": []
+    }
+  },
+  {
+    "id": 1,
+    "source": {
+      "AssetID": "HSM-KEY-002",
+      "AssetName": "API Gateway Session Key",
+      "Algorithm": "ECDH",
+      "KeySize": "256",
+      "Mode": "SECP256R1",
+      "Usage": "Session Key Negotiation (HNDL Threat)",
+      "Environment": "Cloud DMZ",
+      "Custodian": "Network Team"
+    },
+    "action": "Imported",
+    "assumptions": {
+      "type": "Legacy thick client",
+      "proto": "CUSTOM",
+      "X": 10.0,
+      "expo": "internal",
+      "src": false,
+      "vendor": false,
+      "rt": 0.0,
+      "kind": "transit",
+      "c": 8.0,
+      "crit": 3,
+      "deps": []
+    }
+  },
+  {
+    "id": 2,
+    "source": {
+      "AssetID": "HSM-KEY-003",
+      "AssetName": "Core Banking Ledger Signer",
+      "Algorithm": "ECDSA",
+      "KeySize": "384",
+      "Mode": "SECP384R1",
+      "Usage": "Transaction Authorization Signature",
+      "Environment": "Banking Core",
+      "Custodian": "Financial Cryptography"
+    },
+    "action": "Imported",
+    "assumptions": {
+      "type": "PKI/HSM/code signing",
+      "proto": "CUSTOM",
+      "X": 10.0,
+      "expo": "internal",
+      "src": false,
+      "vendor": false,
+      "rt": 0.0,
+      "kind": "found",
+      "c": 8.0,
+      "crit": 3,
+      "deps": []
+    }
+  },
+  {
+    "source": {
+      "AssetID": "HSM-KEY-004",
+      "AssetName": "Database At-Rest Encryption",
+      "Algorithm": "AES",
+      "KeySize": "256",
+      "Mode": "GCM",
+      "Usage": "Cold Storage Confidentiality",
+      "Environment": "Internal Database",
+      "Custodian": "Data Engineering"
+    },
+    "action": "Excluded from public-key model; requires separate symmetric/hash review"
+  },
+  {
+    "id": 3,
+    "source": {
+      "AssetID": "HSM-KEY-005",
+      "AssetName": "Legacy VPN Terminator",
+      "Algorithm": "Diffie-Hellman",
+      "KeySize": "2048",
+      "Mode": "DHE",
+      "Usage": "Remote Access Key Agreement",
+      "Environment": "Edge Firewall",
+      "Custodian": "Infra Team"
+    },
+    "action": "Imported",
+    "assumptions": {
+      "type": "Legacy thick client",
+      "proto": "CUSTOM",
+      "X": 10.0,
+      "expo": "internal",
+      "src": false,
+      "vendor": false,
+      "rt": 0.0,
+      "kind": "transit",
+      "c": 8.0,
+      "crit": 3,
+      "deps": []
+    }
+  },
+  {
+    "id": 4,
+    "source": {
+      "AssetID": "HSM-KEY-006",
+      "AssetName": "Legacy Terminal Bridge",
+      "Algorithm": "RSA",
+      "KeySize": "1024",
+      "Mode": "PKCS1_v1_5",
+      "Usage": "Legacy POS Handshake",
+      "Environment": "Retail Branches",
+      "Custodian": "Terminal Ops"
+    },
+    "action": "Imported",
+    "assumptions": {
+      "type": "Legacy thick client",
+      "proto": "CUSTOM",
+      "X": 10.0,
+      "expo": "internal",
+      "src": false,
+      "vendor": false,
+      "rt": 0.0,
+      "kind": "transit",
+      "c": 8.0,
+      "crit": 3,
+      "deps": []
+    }
+  },
+  {
+    "source": {
+      "AssetID": "HSM-KEY-007",
+      "AssetName": "Audit Trail Hasher",
+      "Algorithm": "SHA-512",
+      "KeySize": "512",
+      "Mode": "Digest",
+      "Usage": "Immutable Ledger Checksum",
+      "Environment": "Compliance Vault",
+      "Custodian": "Audit Team"
+    },
+    "action": "Excluded from public-key model; requires separate symmetric/hash review"
+  }
+]

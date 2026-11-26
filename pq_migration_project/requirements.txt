@@ -1,0 +1,2 @@
+-r pq_migration_project/requirements.txt
+cryptography

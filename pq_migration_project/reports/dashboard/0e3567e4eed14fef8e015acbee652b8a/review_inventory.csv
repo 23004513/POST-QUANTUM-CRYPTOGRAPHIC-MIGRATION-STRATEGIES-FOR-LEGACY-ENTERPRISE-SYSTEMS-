@@ -1,0 +1,3 @@
+id,type,proto,alg,X,expo,src,vendor,rt,kind,c,crit,deps,finding_id,observed_algorithm,source_path,source_line,context,review_status
+1,,,,,,,,,,,,,F0002,<dynamic>,fineract-develop/fineract-core/src/main/java/org/apache/fineract/infrastructure/security/utils/EncryptionUtil.java,42,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+2,,,,,,,,,,,,,F0003,<dynamic>,fineract-develop/fineract-core/src/main/java/org/apache/fineract/infrastructure/security/utils/EncryptionUtil.java,67,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset

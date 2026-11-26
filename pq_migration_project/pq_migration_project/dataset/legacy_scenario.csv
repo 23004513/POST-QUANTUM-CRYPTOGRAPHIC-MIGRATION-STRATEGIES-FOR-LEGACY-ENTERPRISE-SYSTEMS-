@@ -1,0 +1,6 @@
+id,type,proto,alg,X,expo,src,vendor,rt,kind,c,crit,deps
+0,PKI/HSM/code signing,CUSTOM,RSA-4096,10.0,internal,False,False,0.0,found,8.0,3,
+1,Legacy thick client,CUSTOM,ECDH-P256,10.0,internal,False,False,0.0,transit,8.0,3,
+2,PKI/HSM/code signing,CUSTOM,ECDSA-P384,10.0,internal,False,False,0.0,found,8.0,3,
+3,Legacy thick client,CUSTOM,DH-2048,10.0,internal,False,False,0.0,transit,8.0,3,
+4,Legacy thick client,CUSTOM,RSA-1024,10.0,internal,False,False,0.0,transit,8.0,3,

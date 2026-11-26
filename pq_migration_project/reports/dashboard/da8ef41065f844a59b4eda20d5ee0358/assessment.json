@@ -1,0 +1,52 @@
+{
+  "scanner_version": "1.0",
+  "archive": "LegacyInventoryTest2.zip",
+  "sha256": "da59117daf78334eb493923592785fdde77c1b027b0cb906727dc5de8fe64d31",
+  "verdict": "INSUFFICIENT_EVIDENCE",
+  "quantum_crackability": "UNKNOWN_FROM_SOURCE_SCAN",
+  "potential_public_key_occurrences": 0,
+  "quantum_safe_certified": false,
+  "migration_feasibility": "NOT_ESTABLISHED_BY_STATIC_SCAN",
+  "training_application": false,
+  "files_scanned": 1,
+  "java_files_scanned": 0,
+  "scanned_paths": [
+    "LegacyInventoryTest/config/crypto.properties"
+  ],
+  "counts_by_category": {},
+  "counts_by_context": {},
+  "findings": [],
+  "skipped_files": [
+    {
+      "path": "LegacyInventoryTest/src/account_service.py",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "LegacyInventoryTest/src/session_service.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    }
+  ],
+  "limitations": [
+    "Pattern-based Java/config triage; no dataflow or call-graph analysis.",
+    "No application execution, dependency resolution, binary/keystore inspection or live TLS test.",
+    "Dynamic algorithms, indirect calls, other languages and external services may be missed.",
+    "Findings are source occurrences, not distinct deployed assets.",
+    "Absence of a detected issue or presence of a PQC reference is not proof of security.",
+    "Archive contents are input data, never instructions to execute."
+  ],
+  "migration_roadmap": {
+    "version": "1.0",
+    "archive": "LegacyInventoryTest2.zip",
+    "tasks": [],
+    "scope_counts": {},
+    "note": "Work packages group same-file, same-family, same-purpose findings. Deployment and asset boundaries need confirmation. Lessons/examples/tests are separate from production candidates. QES and dates require verified inventory; use the existing CSV planner.",
+    "training_application": false,
+    "ordering": "Only evidenced direct local key flow creates prerequisite edges. Cross-file calls, aliases, dynamic dispatch and external dependencies need confirmation."
+  },
+  "report_id": "da8ef41065f844a59b4eda20d5ee0358",
+  "created_at": "2026-11-19T13:36:41.099817+00:00",
+  "decisions": {},
+  "application_modified": false,
+  "encryption_status": "Not performed \u2014 assessment only",
+  "readiness": "No matches detected \u2014 this is not a safety check"
+}

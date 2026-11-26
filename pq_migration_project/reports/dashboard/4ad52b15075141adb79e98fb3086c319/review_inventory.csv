@@ -1,0 +1,134 @@
+id,type,proto,alg,X,expo,src,vendor,rt,kind,c,crit,deps,finding_id,observed_algorithm,source_path,source_line,context,review_status
+0,,,,,,,,,,,,,F0001,RSA,keycloak-main/adapters/saml/core/src/main/java/org/keycloak/adapters/saml/config/PemUtils.java,145,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+1,,,,,,,,,,,,,F0002,RSA,keycloak-main/adapters/saml/core/src/main/java/org/keycloak/adapters/saml/config/PemUtils.java,159,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+2,,,,,,,,,,,,,F0003,EC,keycloak-main/authz/client/src/test/java/org/keycloak/authorization/client/test/ECDSAAlgorithmTest.java,43,test,REVIEW_REQUIRED; not a validated asset
+3,,,,,,,,,,,,,F0004,<dynamic>,keycloak-main/authz/client/src/test/java/org/keycloak/authorization/client/test/ECDSAAlgorithmTest.java,50,test,REVIEW_REQUIRED; not a validated asset
+4,,,,,,,,,,,,,F0005,<dynamic>,keycloak-main/common/src/main/java/org/keycloak/common/crypto/PemUtilsProvider.java,150,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+5,,,,,,,,,,,,,F0006,RSA,keycloak-main/common/src/main/java/org/keycloak/common/util/KeyUtils.java,70,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+6,,,,,,,,,,,,,F0007,<dynamic>,keycloak-main/common/src/main/java/org/keycloak/common/util/KeyUtils.java,79,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+7,,,,,,,,,,,,,F0008,EC,keycloak-main/common/src/main/java/org/keycloak/common/util/KeyUtils.java,88,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+8,,,,,,,,,,,,,F0009,<dynamic>,keycloak-main/common/src/main/java/org/keycloak/common/util/KeyUtils.java,100,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+9,,,,,,,,,,,,,F0010,<dynamic>,keycloak-main/core/src/main/java/org/keycloak/crypto/AsymmetricSignatureSignerContext.java,51,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+10,,,,,,,,,,,,,F0011,<dynamic>,keycloak-main/core/src/main/java/org/keycloak/crypto/AsymmetricSignatureVerifierContext.java,60,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+11,,,,,,,,,,,,,F0012,<dynamic>,keycloak-main/core/src/main/java/org/keycloak/crypto/MacSignatureSignerContext.java,47,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+12,,,,,,,,,,,,,F0013,<dynamic>,keycloak-main/core/src/main/java/org/keycloak/crypto/MacSignatureVerifierContext.java,45,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+13,,,,,,,,,,,,,F0014,<dynamic>,keycloak-main/core/src/main/java/org/keycloak/jose/jwe/enc/AesCbcHmacShaEncryptionProvider.java,150,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+14,,,,,,,,,,,,,F0015,<dynamic>,keycloak-main/core/src/main/java/org/keycloak/jose/jwk/AKPUtils.java,32,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+15,,,,,,,,,,,,,F0016,<dynamic>,keycloak-main/core/src/main/java/org/keycloak/jose/jwk/EdECUtilsImpl.java,108,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+16,,,,,,,,,,,,,F0017,RSA,keycloak-main/core/src/main/java/org/keycloak/jose/jwk/JWKParser.java,140,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+17,,,,,,,,,,,,,F0018,<dynamic>,keycloak-main/core/src/main/java/org/keycloak/jose/jws/crypto/HMACProvider.java,53,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+18,,,,,,,,,,,,,F0019,<dynamic>,keycloak-main/core/src/main/java/org/keycloak/jose/jws/crypto/HashUtils.java,59,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+19,,,,,,,,,,,,,F0020,<dynamic>,keycloak-main/core/src/main/java/org/keycloak/jose/jws/crypto/RSAProvider.java,57,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+20,,,,,,,,,,,,,F0021,RSA,keycloak-main/core/src/test/java/org/keycloak/RSAVerifierTest.java,64,test,REVIEW_REQUIRED; not a validated asset
+21,,,,,,,,,,,,,F0022,RSA,keycloak-main/core/src/test/java/org/keycloak/RSAVerifierTest.java,65,test,REVIEW_REQUIRED; not a validated asset
+22,,,,,,,,,,,,,F0023,RSA,keycloak-main/core/src/test/java/org/keycloak/RSAVerifierTest.java,91,test,REVIEW_REQUIRED; not a validated asset
+23,,,,,,,,,,,,,F0024,RSA,keycloak-main/core/src/test/java/org/keycloak/SkeletonKeyTokenTest.java,62,test,REVIEW_REQUIRED; not a validated asset
+24,,,,,,,,,,,,,F0025,RSA,keycloak-main/core/src/test/java/org/keycloak/SkeletonKeyTokenTest.java,82,test,REVIEW_REQUIRED; not a validated asset
+25,,,,,,,,,,,,,F0026,<dynamic>,keycloak-main/core/src/test/java/org/keycloak/jose/jwk/AKPJWKTest.java,80,test,REVIEW_REQUIRED; not a validated asset
+26,,,,,,,,,,,,,F0027,<dynamic>,keycloak-main/core/src/test/java/org/keycloak/jose/jwk/JWKTest.java,285,test,REVIEW_REQUIRED; not a validated asset
+27,,,,,,,,,,,,,F0028,<dynamic>,keycloak-main/core/src/test/java/org/keycloak/jose/jwk/JWKTest.java,292,test,REVIEW_REQUIRED; not a validated asset
+28,,,,,,,,,,,,,F0029,<dynamic>,keycloak-main/core/src/test/java/org/keycloak/mdoc/MdocCredentialCreationAndSigningTest.java,201,test,REVIEW_REQUIRED; not a validated asset
+29,,,,,,,,,,,,,F0030,EC,keycloak-main/core/src/test/java/org/keycloak/sdjwt/TestSettings.java,166,test,REVIEW_REQUIRED; not a validated asset
+30,,,,,,,,,,,,,F0031,EC,keycloak-main/core/src/test/java/org/keycloak/sdjwt/TestSettings.java,192,test,REVIEW_REQUIRED; not a validated asset
+31,,,,,,,,,,,,,F0032,EC,keycloak-main/crypto/default/src/main/java/org/keycloak/crypto/def/BCECDSACryptoProvider.java,82,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+32,,,,,,,,,,,,,F0033,EC,keycloak-main/crypto/default/src/main/java/org/keycloak/crypto/def/BCEcdhEsAlgorithmProvider.java,132,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+33,,,,,,,,,,,,,F0034,EC,keycloak-main/crypto/default/src/main/java/org/keycloak/crypto/def/BCEcdhEsAlgorithmProvider.java,206,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+34,,,,,,,,,,,,,F0035,ECDH,keycloak-main/crypto/default/src/main/java/org/keycloak/crypto/def/BCEcdhEsAlgorithmProvider.java,215,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+35,,,,,,,,,,,,,F0036,<dynamic>,keycloak-main/crypto/default/src/main/java/org/keycloak/crypto/def/DefaultCryptoProvider.java,131,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+36,,,,,,,,,,,,,F0037,<dynamic>,keycloak-main/crypto/default/src/main/java/org/keycloak/crypto/def/DefaultCryptoProvider.java,137,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+39,,,,,,,,,,,,,F0040,<dynamic>,keycloak-main/crypto/default/src/main/java/org/keycloak/crypto/def/DefaultCryptoProvider.java,153,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+40,,,,,,,,,,,,,F0041,<dynamic>,keycloak-main/crypto/default/src/main/java/org/keycloak/crypto/def/DefaultCryptoProvider.java,185,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+41,,,,,,,,,,,,,F0042,<dynamic>,keycloak-main/crypto/default/src/main/java/org/keycloak/crypto/def/DefaultRsaKeyEncryptionJWEAlgorithmProvider.java,36,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+43,,,,,,,,,,,,,F0044,EC,keycloak-main/crypto/default/src/test/java/org/keycloak/crypto/def/test/BCEcdhEsAlgorithmProviderTest.java,147,test,REVIEW_REQUIRED; not a validated asset
+44,,,,,,,,,,,,,F0045,EC,keycloak-main/crypto/default/src/test/java/org/keycloak/crypto/def/test/BCEcdhEsAlgorithmProviderTest.java,158,test,REVIEW_REQUIRED; not a validated asset
+48,,,,,,,,,,,,,F0049,<dynamic>,keycloak-main/crypto/elytron/src/main/java/org/keycloak/crypto/elytron/ElytronEcdhEsAlgorithmProvider.java,79,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+49,,,,,,,,,,,,,F0050,<dynamic>,keycloak-main/crypto/elytron/src/main/java/org/keycloak/crypto/elytron/ElytronEcdhEsAlgorithmProvider.java,112,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+50,,,,,,,,,,,,,F0051,EC,keycloak-main/crypto/elytron/src/main/java/org/keycloak/crypto/elytron/ElytronEcdhEsAlgorithmProvider.java,125,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+51,,,,,,,,,,,,,F0052,ECDH,keycloak-main/crypto/elytron/src/main/java/org/keycloak/crypto/elytron/ElytronEcdhEsAlgorithmProvider.java,183,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+52,,,,,,,,,,,,,F0053,<dynamic>,keycloak-main/crypto/elytron/src/main/java/org/keycloak/crypto/elytron/ElytronRsaKeyEncryptionJWEAlgorithmProvider.java,55,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+53,,,,,,,,,,,,,F0054,<dynamic>,keycloak-main/crypto/elytron/src/main/java/org/keycloak/crypto/elytron/WildFlyElytronProvider.java,128,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+54,,,,,,,,,,,,,F0055,<dynamic>,keycloak-main/crypto/elytron/src/main/java/org/keycloak/crypto/elytron/WildFlyElytronProvider.java,138,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+57,,,,,,,,,,,,,F0058,<dynamic>,keycloak-main/crypto/elytron/src/main/java/org/keycloak/crypto/elytron/WildFlyElytronProvider.java,153,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+58,,,,,,,,,,,,,F0059,RSASSA-PSS,keycloak-main/crypto/elytron/src/main/java/org/keycloak/crypto/elytron/WildFlyElytronProvider.java,184,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+59,,,,,,,,,,,,,F0060,<dynamic>,keycloak-main/crypto/elytron/src/main/java/org/keycloak/crypto/elytron/WildFlyElytronProvider.java,200,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+60,,,,,,,,,,,,,F0061,RSA,keycloak-main/crypto/elytron/src/test/java/org/keycloak/crypto/elytron/test/CRLDistributionPointTest.java,124,test,REVIEW_REQUIRED; not a validated asset
+61,,,,,,,,,,,,,F0062,RSA,keycloak-main/crypto/elytron/src/test/java/org/keycloak/crypto/elytron/test/ElytronCertificateUtilsProviderTest.java,75,test,REVIEW_REQUIRED; not a validated asset
+63,,,,,,,,,,,,,F0064,RSA,keycloak-main/crypto/elytron/src/test/java/org/keycloak/crypto/elytron/test/ElytronOCSPPoviderTest.java,62,test,REVIEW_REQUIRED; not a validated asset
+64,,,,,,,,,,,,,F0065,RSASSA-PSS,keycloak-main/crypto/elytron/src/test/java/org/keycloak/crypto/elytron/test/ElytronSignatureAlgTest.java,28,test,REVIEW_REQUIRED; not a validated asset
+65,,,,,,,,,,,,,F0066,RSASSA-PSS,keycloak-main/crypto/elytron/src/test/java/org/keycloak/crypto/elytron/test/ElytronSignatureAlgTest.java,34,test,REVIEW_REQUIRED; not a validated asset
+66,,,,,,,,,,,,,F0067,RSASSA-PSS,keycloak-main/crypto/elytron/src/test/java/org/keycloak/crypto/elytron/test/ElytronSignatureAlgTest.java,36,test,REVIEW_REQUIRED; not a validated asset
+67,,,,,,,,,,,,,F0068,EC,keycloak-main/crypto/fips1402/src/main/java/org/keycloak/crypto/fips/BCFIPSECDSACryptoProvider.java,87,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+68,,,,,,,,,,,,,F0069,EC,keycloak-main/crypto/fips1402/src/main/java/org/keycloak/crypto/fips/BCFIPSEcdhEsAlgorithmProvider.java,142,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+69,,,,,,,,,,,,,F0070,EC,keycloak-main/crypto/fips1402/src/main/java/org/keycloak/crypto/fips/BCFIPSEcdhEsAlgorithmProvider.java,212,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+70,,,,,,,,,,,,,F0071,<dynamic>,keycloak-main/crypto/fips1402/src/main/java/org/keycloak/crypto/fips/FIPS1402Provider.java,198,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+71,,,,,,,,,,,,,F0072,<dynamic>,keycloak-main/crypto/fips1402/src/main/java/org/keycloak/crypto/fips/FIPS1402Provider.java,203,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+74,,,,,,,,,,,,,F0075,<dynamic>,keycloak-main/crypto/fips1402/src/main/java/org/keycloak/crypto/fips/FIPS1402Provider.java,218,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+75,,,,,,,,,,,,,F0076,<dynamic>,keycloak-main/crypto/fips1402/src/main/java/org/keycloak/crypto/fips/FIPS1402Provider.java,245,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+76,,,,,,,,,,,,,F0077,EC,keycloak-main/crypto/fips1402/src/test/java/org/keycloak/crypto/fips/test/BCFIPSEcdhEsAlgorithmProviderTest.java,135,test,REVIEW_REQUIRED; not a validated asset
+77,,,,,,,,,,,,,F0078,EC,keycloak-main/crypto/fips1402/src/test/java/org/keycloak/crypto/fips/test/BCFIPSEcdhEsAlgorithmProviderTest.java,146,test,REVIEW_REQUIRED; not a validated asset
+81,,,,,,,,,,,,,F0082,<dynamic>,keycloak-main/model/jpa/src/main/java/org/keycloak/storage/jpa/JpaHashUtils.java,44,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+83,,,,,,,,,,,,,F0084,dsa,keycloak-main/saml-core-api/src/main/java/org/keycloak/dom/xmlsec/w3/xmldsig/DSAKeyValueType.java,211,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+84,,,,,,,,,,,,,F0085,dsa,keycloak-main/saml-core-api/src/main/java/org/keycloak/dom/xmlsec/w3/xmldsig/DSAKeyValueType.java,234,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+85,,,,,,,,,,,,,F0086,rsa,keycloak-main/saml-core-api/src/main/java/org/keycloak/dom/xmlsec/w3/xmldsig/RSAKeyValueType.java,103,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+86,,,,,,,,,,,,,F0087,rsa,keycloak-main/saml-core-api/src/main/java/org/keycloak/dom/xmlsec/w3/xmldsig/RSAKeyValueType.java,122,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+87,,,,,,,,,,,,,F0088,<dynamic>,keycloak-main/saml-core/src/main/java/org/keycloak/saml/SignatureAlgorithm.java,87,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+88,,,,,,,,,,,,,F0089,<dynamic>,keycloak-main/saml-core/src/main/java/org/keycloak/saml/processing/core/saml/v2/util/SignatureUtil.java,212,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+89,,,,,,,,,,,,,F0090,<dynamic>,keycloak-main/saml-core/src/main/java/org/keycloak/saml/processing/core/saml/v2/util/SignatureUtil.java,214,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+90,,,,,,,,,,,,,F0091,RSA,keycloak-main/saml-core/src/test/java/org/keycloak/saml/processing/api/saml/v2/sig/SAML2SignatureTest.java,46,test,REVIEW_REQUIRED; not a validated asset
+92,,,,,,,,,,,,,F0093,<dynamic>,keycloak-main/server-spi-private/src/main/java/org/keycloak/models/utils/SHAPasswordEncoder.java,60,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+94,,,,,,,,,,,,,F0095,<dynamic>,keycloak-main/server-spi/src/main/java/org/keycloak/models/utils/HmacOTP.java,160,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+96,,,,,,,,,,,,,F0097,EC,keycloak-main/services/src/main/java/org/keycloak/keys/AbstractGeneratedEcKeyProviderFactory.java,117,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+97,,,,,,,,,,,,,F0098,EC,keycloak-main/services/src/main/java/org/keycloak/keys/GeneratedEcdhKeyProvider.java,58,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+98,,,,,,,,,,,,,F0099,EC,keycloak-main/services/src/main/java/org/keycloak/keys/GeneratedEcdsaKeyProvider.java,58,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+99,,,,,,,,,,,,,F0100,EdDSA,keycloak-main/services/src/main/java/org/keycloak/keys/GeneratedEddsaKeyProvider.java,51,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+100,,,,,,,,,,,,,F0101,EdDSA,keycloak-main/services/src/main/java/org/keycloak/keys/GeneratedEddsaKeyProviderFactory.java,135,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+101,,,,,,,,,,,,,F0102,<dynamic>,keycloak-main/services/src/main/java/org/keycloak/keys/GeneratedMlDsaKeyProvider.java,43,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+102,,,,,,,,,,,,,F0103,<dynamic>,keycloak-main/services/src/main/java/org/keycloak/keys/GeneratedMlDsaKeyProviderFactory.java,131,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+105,,,,,,,,,,,,,F0106,<dynamic>,keycloak-main/services/src/main/java/org/keycloak/protocol/oidc/mappers/SHA256PairwiseSubMapper.java,90,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+109,,,,,,,,,,,,,F0110,<dynamic>,keycloak-main/services/src/main/java/org/keycloak/services/util/MtlsHoKTokenUtil.java,139,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+111,,,,,,,,,,,,,F0112,<dynamic>,keycloak-main/services/src/test/java/org/keycloak/jose/jwk/ServerJWKTest.java,112,test,REVIEW_REQUIRED; not a validated asset
+112,,,,,,,,,,,,,F0113,<dynamic>,keycloak-main/services/src/test/java/org/keycloak/jose/jwk/ServerJWKTest.java,119,test,REVIEW_REQUIRED; not a validated asset
+113,,,,,,,,,,,,,F0114,RSA,keycloak-main/services/src/test/java/org/keycloak/procotol/docker/installation/DockerKeyIdentifierTest.java,27,test,REVIEW_REQUIRED; not a validated asset
+114,,,,,,,,,,,,,F0115,EC,keycloak-main/services/src/test/java/org/keycloak/protocol/oid4vc/issuance/credentialbuilder/MdocCredentialBuilderTest.java,100,test,REVIEW_REQUIRED; not a validated asset
+115,,,,,,,,,,,,,F0116,EC,keycloak-main/services/src/test/java/org/keycloak/protocol/oid4vc/issuance/credentialbuilder/MdocCredentialBuilderTest.java,124,test,REVIEW_REQUIRED; not a validated asset
+116,,,,,,,,,,,,,F0117,EC,keycloak-main/services/src/test/java/org/keycloak/protocol/oid4vc/issuance/credentialbuilder/MdocCredentialBuilderTest.java,150,test,REVIEW_REQUIRED; not a validated asset
+117,,,,,,,,,,,,,F0118,EC,keycloak-main/services/src/test/java/org/keycloak/protocol/oid4vc/issuance/credentialbuilder/MdocCredentialBuilderTest.java,292,test,REVIEW_REQUIRED; not a validated asset
+118,,,,,,,,,,,,,F0119,RSA,keycloak-main/services/src/test/java/org/keycloak/protocol/saml/SamlEncryptionTest.java,67,test,REVIEW_REQUIRED; not a validated asset
+119,,,,,,,,,,,,,F0120,RSA/ECB/OAEPPadding,keycloak-main/services/src/test/java/org/keycloak/protocol/saml/SamlEncryptionTest.java,91,test,REVIEW_REQUIRED; not a validated asset
+120,,,,,,,,,,,,,F0121,RSA,keycloak-main/services/src/test/java/org/keycloak/protocol/saml/SamlProtocolTest.java,76,test,REVIEW_REQUIRED; not a validated asset
+121,,,,,,,,,,,,,F0122,RSA,keycloak-main/services/src/test/java/org/keycloak/protocol/saml/SamlProtocolUtilsTest.java,61,test,REVIEW_REQUIRED; not a validated asset
+122,,,,,,,,,,,,,F0123,RSA,keycloak-main/tests/base/src/test/java/org/keycloak/tests/broker/trust/TrustMaterialIdentityProviderTest.java,321,test,REVIEW_REQUIRED; not a validated asset
+123,,,,,,,,,,,,,F0124,RSA,keycloak-main/tests/base/src/test/java/org/keycloak/tests/client/OIDCJwksClientRegistrationTest.java,189,test,REVIEW_REQUIRED; not a validated asset
+124,,,,,,,,,,,,,F0125,EC,keycloak-main/tests/base/src/test/java/org/keycloak/tests/keys/GeneratedEcdhKeyProviderTest.java,311,test,REVIEW_REQUIRED; not a validated asset
+125,,,,,,,,,,,,,F0126,EC,keycloak-main/tests/base/src/test/java/org/keycloak/tests/keys/GeneratedEcdsaKeyProviderTest.java,239,test,REVIEW_REQUIRED; not a validated asset
+128,,,,,,,,,,,,,F0129,EC,keycloak-main/tests/base/src/test/java/org/keycloak/tests/model/CredentialConcurrencyTest.java,161,test,REVIEW_REQUIRED; not a validated asset
+130,,,,,,,,,,,,,F0131,SHA256withECDSA,keycloak-main/tests/base/src/test/java/org/keycloak/tests/model/CredentialConcurrencyTest.java,287,test,REVIEW_REQUIRED; not a validated asset
+131,,,,,,,,,,,,,F0132,RSA,keycloak-main/tests/base/src/test/java/org/keycloak/tests/oauth/RefreshTokenTest.java,536,test,REVIEW_REQUIRED; not a validated asset
+132,,,,,,,,,,,,,F0133,EC,keycloak-main/tests/base/src/test/java/org/keycloak/tests/oid4vc/MdocTestSigningKey.java,60,test,REVIEW_REQUIRED; not a validated asset
+133,,,,,,,,,,,,,F0134,RSA,keycloak-main/tests/base/src/test/java/org/keycloak/tests/oid4vc/OID4VCIssuerEndpointEncryptionTest.java,379,test,REVIEW_REQUIRED; not a validated asset
+134,,,,,,,,,,,,,F0135,RSA,keycloak-main/tests/base/src/test/java/org/keycloak/tests/oid4vc/OID4VCIssuerTestBase.java,410,test,REVIEW_REQUIRED; not a validated asset
+135,,,,,,,,,,,,,F0136,RSA,keycloak-main/tests/base/src/test/java/org/keycloak/tests/oid4vc/OID4VCIssuerTestBase.java,674,test,REVIEW_REQUIRED; not a validated asset
+136,,,,,,,,,,,,,F0137,EC,keycloak-main/tests/base/src/test/java/org/keycloak/tests/oid4vc/OID4VCProofTestUtils.java,144,test,REVIEW_REQUIRED; not a validated asset
+137,,,,,,,,,,,,,F0138,RSA,keycloak-main/tests/base/src/test/java/org/keycloak/tests/oid4vc/OID4VCProofTestUtils.java,163,test,REVIEW_REQUIRED; not a validated asset
+138,,,,,,,,,,,,,F0139,RSA,keycloak-main/tests/base/src/test/java/org/keycloak/tests/oid4vc/abca/OIDCAttestationBasedClientAuthenticationTest.java,226,test,REVIEW_REQUIRED; not a validated asset
+139,,,,,,,,,,,,,F0140,RSA,keycloak-main/tests/base/src/test/java/org/keycloak/tests/oid4vc/abca/OIDCAttestationBasedClientAuthenticationTest.java,241,test,REVIEW_REQUIRED; not a validated asset
+140,,,,,,,,,,,,,F0141,RSA,keycloak-main/tests/base/src/test/java/org/keycloak/tests/oid4vc/issuance/credentialbuilder/CredentialBuilderTest.java,41,test,REVIEW_REQUIRED; not a validated asset
+141,,,,,,,,,,,,,F0142,RSA,keycloak-main/tests/base/src/test/java/org/keycloak/tests/oid4vc/issuance/credentialbuilder/JwtCredentialBuilderTest.java,125,test,REVIEW_REQUIRED; not a validated asset
+142,,,,,,,,,,,,,F0143,EC,keycloak-main/tests/base/src/test/java/org/keycloak/tests/oid4vc/issuance/credentialbuilder/SdJwtCredentialBuilderTest.java,202,test,REVIEW_REQUIRED; not a validated asset
+143,,,,,,,,,,,,,F0144,EC,keycloak-main/tests/base/src/test/java/org/keycloak/tests/oid4vc/issuance/signing/OID4VCKeyAttestationTest.java,159,test,REVIEW_REQUIRED; not a validated asset
+144,,,,,,,,,,,,,F0145,EC,keycloak-main/tests/base/src/test/java/org/keycloak/tests/oid4vc/issuance/signing/OID4VCKeyAttestationTest.java,1354,test,REVIEW_REQUIRED; not a validated asset
+145,,,,,,,,,,,,,F0146,EC,keycloak-main/tests/base/src/test/java/org/keycloak/tests/oid4vc/issuance/signing/OID4VCKeyAttestationTest.java,1605,test,REVIEW_REQUIRED; not a validated asset
+146,,,,,,,,,,,,,F0147,RSA,keycloak-main/tests/base/src/test/java/org/keycloak/tests/oid4vc/issuance/signing/SdJwtCredentialSignerTest.java,450,test,REVIEW_REQUIRED; not a validated asset
+147,,,,,,,,,,,,,F0148,EC,keycloak-main/tests/base/src/test/java/org/keycloak/tests/oid4vc/presentation/OID4VPTrustMaterialDelegationTest.java,333,test,REVIEW_REQUIRED; not a validated asset
+148,,,,,,,,,,,,,F0149,<dynamic>,keycloak-main/tests/base/src/test/java/org/keycloak/tests/oid4vc/presentation/OID4VPVerifierTestBase.java,123,test,REVIEW_REQUIRED; not a validated asset
+149,,,,,,,,,,,,,F0150,RSA,keycloak-main/tests/base/src/test/java/org/keycloak/tests/saml/AbstractSamlTest.java,70,test,REVIEW_REQUIRED; not a validated asset
+150,,,,,,,,,,,,,F0151,EC,keycloak-main/tests/conformance/src/test/java/org/keycloak/tests/conformance/ConformanceSigningKey.java,129,test,REVIEW_REQUIRED; not a validated asset
+151,,,,,,,,,,,,,F0152,EC,keycloak-main/tests/conformance/src/test/java/org/keycloak/tests/conformance/vci/VciTestSigningKey.java,87,test,REVIEW_REQUIRED; not a validated asset
+152,,,,,,,,,,,,,F0153,<dynamic>,keycloak-main/tests/utils/src/main/java/org/keycloak/tests/utils/KeyUtils.java,71,test,REVIEW_REQUIRED; not a validated asset
+153,,,,,,,,,,,,,F0154,<dynamic>,keycloak-main/testsuite/integration-arquillian/tests/base/src/main/java/org/keycloak/testsuite/util/KeyUtils.java,71,test,REVIEW_REQUIRED; not a validated asset
+154,,,,,,,,,,,,,F0155,<dynamic>,keycloak-main/testsuite/integration-arquillian/tests/base/src/main/java/org/keycloak/testsuite/util/MutualTLSUtils.java,143,test,REVIEW_REQUIRED; not a validated asset
+155,,,,,,,,,,,,,F0156,<dynamic>,keycloak-main/testsuite/integration-arquillian/tests/base/src/main/java/org/keycloak/testsuite/util/TokenSignatureUtil.java,180,test,REVIEW_REQUIRED; not a validated asset
+156,,,,,,,,,,,,,F0157,<dynamic>,keycloak-main/testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/forms/PasswordHashingTest.java,382,test,REVIEW_REQUIRED; not a validated asset
+159,,,,,,,,,,,,,F0160,RSA,keycloak-main/testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/saml/AbstractSamlTest.java,89,test,REVIEW_REQUIRED; not a validated asset
+162,,,,,,,,,,,,,F0163,<dynamic>,keycloak-main/testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/util/LogoutTokenUtil.java,46,test,REVIEW_REQUIRED; not a validated asset
+163,,,,,,,,,,,,,F0164,RSA,keycloak-main/testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/util/RealmManager.java,82,test,REVIEW_REQUIRED; not a validated asset

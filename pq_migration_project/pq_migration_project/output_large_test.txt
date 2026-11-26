@@ -1,0 +1,21 @@
+      N seeds | plan                                 misses  avoid  effort(pw) code chg done(mo) | gen+plan time
+    400     5 | Inventory-order replace (B1)             69    290        6023      400      102 | 
+    400     5 | Criticality-first replace (B2)           73    290        6023      400      102 | 
+    400     5 | QES order + S1 only (A1)                 51    290        6023      400      102 | 
+    400     5 | Strategy select + inventory order (A2)       22    290        2715       25       47 | 
+    400     5 | Proposed (full)                          15    290        2715       25       47 | 0s
+   2000     3 | Inventory-order replace (B1)            365   1434       31027     2000      108 | 
+   2000     3 | Criticality-first replace (B2)          368   1434       31027     2000      107 | 
+   2000     3 | QES order + S1 only (A1)                267   1434       31027     2000      108 | 
+   2000     3 | Strategy select + inventory order (A2)      110   1434       13724      114       49 | 
+   2000     3 | Proposed (full)                          74   1434       13724      114       50 | 1s
+  10000     2 | Inventory-order replace (B1)           1822   7244      154836    10000      106 | 
+  10000     2 | Criticality-first replace (B2)         1812   7244      154836    10000      106 | 
+  10000     2 | QES order + S1 only (A1)               1262   7244      154836    10000      105 | 
+  10000     2 | Strategy select + inventory order (A2)      550   7244       68303      572       48 | 
+  10000     2 | Proposed (full)                         345   7244       68303      572       48 | 5s
+  50000     1 | Inventory-order replace (B1)           8775  36111      772427    50000      107 | 
+  50000     1 | Criticality-first replace (B2)         8783  36111      772427    50000      108 | 
+  50000     1 | QES order + S1 only (A1)               6276  36111      772427    50000      106 | 
+  50000     1 | Strategy select + inventory order (A2)     2788  36111      339548     2821       50 | 
+  50000     1 | Proposed (full)                        1814  36111      339548     2821       49 | 16s

@@ -1,0 +1,8 @@
+id,type,proto,alg,X,expo,src,vendor,rt,kind,c,crit,deps,finding_id,observed_algorithm,source_path,source_line,context,review_status
+5,,,,,,,,,,,,,F0006,<dynamic>,jPOS-main/jpos/src/main/java/org/jpos/security/SensitiveString.java,87,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+6,,,,,,,,,,,,,F0007,<dynamic>,jPOS-main/jpos/src/main/java/org/jpos/security/SensitiveString.java,104,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+7,,,,,,,,,,,,,F0008,<dynamic>,jPOS-main/jpos/src/main/java/org/jpos/security/jceadapter/JCEHandler.java,77,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+8,,,,,,,,,,,,,F0009,<dynamic>,jPOS-main/jpos/src/main/java/org/jpos/security/jceadapter/JCEHandler.java,79,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+9,,,,,,,,,,,,,F0010,<dynamic>,jPOS-main/jpos/src/main/java/org/jpos/security/jceadapter/JCEHandler.java,281,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+10,,,,,,,,,,,,,F0011,<dynamic>,jPOS-main/jpos/src/main/java/org/jpos/security/jceadapter/JCEHandler.java,336,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+16,,,,,,,,,,,,,F0017,RSA,jPOS-main/jpos/src/test/java/org/jpos/security/jceadapter/JCESecurityModuleTest.java,2627,test,REVIEW_REQUIRED; not a validated asset

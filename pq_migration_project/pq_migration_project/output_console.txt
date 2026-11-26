@@ -1,0 +1,29 @@
+==================================================================
+ Post-Quantum Cryptographic Migration Planner (demo estate, seed 7)
+==================================================================
+Assets discovered      : 400
+Public-key families    : ['DH-2048', 'ECDH-P256', 'ECDSA-P256', 'RSA-2048', 'RSA-3072']
+Risk tiers             : Critical 90, High 65, Moderate 172, Low 73
+Strategies selected    : S1 8, S2 223, S3 67, S4 91, REP 11
+Plan effort            : 2703 person-weeks | all assets done by month 48
+
+Top 10 prioritised assets
+ID   TYPE                    ALGORITHM     X(y)    QES  STRAT DONE(mo)
+156  Relational DB/store     ECDH-P256     24.3   86.4  S4           2
+112  Relational DB/store     ECDH-P256     23.9   86.1  S4           7
+46   PKI/HSM/code signing    ECDSA-P256    23.8   86.0  S3           2
+222  OT/SCADA                ECDSA-P256    22.9   85.3  REP         39
+141  OT/SCADA                RSA-2048      24.4   85.0  S3          31
+306  Relational DB/store     ECDH-P256     24.8   84.8  S4           5
+320  OT/SCADA                RSA-2048      23.4   84.2  REP         14
+393  Mainframe/batch         RSA-2048      23.4   84.2  S4           6
+64   OT/SCADA                ECDSA-P256    22.3   82.8  S3           8
+83   PKI/HSM/code signing    RSA-2048      23.7   82.5  S3           6
+
+Comparison over 20 synthetic estates (mean +/- sd)
+PLAN                                            misses      effort(pw)  code chg  all done(mo)
+Inventory-order replace (B1)                70.7+/-8.6       6233+/-175    400.0       105.5
+Criticality-first replace (B2)              72.0+/-6.5       6233+/-175    400.0       105.8
+QES order + S1 only (A1)                    50.1+/-5.3       6233+/-175    400.0       106.3
+Strategy select + inventory order (A2)      23.4+/-5.2       2747+/-84      23.7        46.9
+Proposed (full)                             14.3+/-4.0       2747+/-84      23.7        48.1

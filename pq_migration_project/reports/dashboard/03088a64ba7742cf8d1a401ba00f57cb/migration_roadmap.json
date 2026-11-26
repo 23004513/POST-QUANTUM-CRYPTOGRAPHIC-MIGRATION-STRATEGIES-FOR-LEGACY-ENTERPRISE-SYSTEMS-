@@ -1,0 +1,1539 @@
+{
+  "version": "1.2",
+  "archive": "jenkins-master.zip",
+  "tasks": [
+    {
+      "task_id": "M001",
+      "path": "jenkins-master/core/src/main/java/hudson/cli/Connection.java",
+      "context": "application/config; deployment unverified",
+      "kind": "resolve evidence",
+      "scope_action": "Confirm these calls execute in the deployed application before scheduling migration.",
+      "title": "Resolve algorithm: <dynamic>",
+      "algorithms": [
+        "<dynamic>"
+      ],
+      "purpose": "resolve algorithm",
+      "purpose_confidence": "low; API known, algorithm unresolved",
+      "purpose_evidence": "Cipher is detected, but its algorithm/provider must be resolved before selecting a migration.",
+      "replacement": "Needs confirmation \u2014 resolve the algorithm/provider before choosing a replacement.",
+      "components_to_change": [
+        "Review and adapt these evidenced components: jenkins-master/core/src/main/java/hudson/cli/Connection.java:200 (Cipher, method encryptConnection); jenkins-master/core/src/main/java/hudson/cli/Connection.java:204 (Cipher, method encryptConnection); jenkins-master/core/src/main/java/hudson/cli/Connection.java:249 (Signature, method proveIdentity); jenkins-master/core/src/main/java/hudson/cli/Connection.java:262 (KeyFactory, method verifyIdentity); jenkins-master/core/src/main/java/hudson/cli/Connection.java:265 (Signature, method verifyIdentity)",
+        "Trace the algorithm expression and runtime configuration at each evidenced call."
+      ],
+      "compatibility_checks": [
+        "Confirm these calls execute in the deployed application before scheduling migration.",
+        "Confirm deployed provider/library version, supported parameters and peer compatibility.",
+        "Confirm ownership, key storage/rotation, protocol or serialized-format constraints and rollback policy."
+      ],
+      "validation_tests": [
+        "Add regression coverage for jenkins-master/core/src/main/java/hudson/cli/Connection.java:200 (Cipher, method encryptConnection); jenkins-master/core/src/main/java/hudson/cli/Connection.java:204 (Cipher, method encryptConnection); jenkins-master/core/src/main/java/hudson/cli/Connection.java:249 (Signature, method proveIdentity); jenkins-master/core/src/main/java/hudson/cli/Connection.java:262 (KeyFactory, method verifyIdentity); jenkins-master/core/src/main/java/hudson/cli/Connection.java:265 (Signature, method verifyIdentity). Establish current behavior before changing these calls.",
+        "Exercise each supported configuration and record selected algorithms/providers.",
+        "Test missing, unsupported and malformed algorithm configuration."
+      ],
+      "dependencies": [],
+      "dependency_evidence": [],
+      "qes": "Needs confirmation",
+      "target_date": "Needs confirmation",
+      "inventory_status": "Needs confirmation \u2014 verify deployed assets, exposure, retention, criticality, lead time, effort, capacity and dependencies.",
+      "evidence": [
+        {
+          "finding_id": "F0009",
+          "path": "jenkins-master/core/src/main/java/hudson/cli/Connection.java",
+          "line": 200,
+          "algorithm": "<dynamic>",
+          "api": "Cipher",
+          "snippet": "199:     public Connection encryptConnection(SecretKey sessionKey, String algorithm) throws IOException, GeneralSecurityException {\n200:         Cipher cout = Cipher.getInstance(algorithm);\n201:         cout.init(Cipher.ENCRYPT_MODE, sessionKey, createIv(sessionKey));\n202:         CipherOutputStream o = new CipherOutputStream(out, cout);",
+          "snippet_start_line": 199,
+          "enclosing_method": "encryptConnection",
+          "context_confidence": "lexical method boundary",
+          "receiver": "cout",
+          "endpoint_clues": [],
+          "source_offset": 7118,
+          "scope_start_offset": 6973,
+          "scope_end_offset": 7520,
+          "scope_start_line": 199,
+          "scope_end_line": 209
+        },
+        {
+          "finding_id": "F0010",
+          "path": "jenkins-master/core/src/main/java/hudson/cli/Connection.java",
+          "line": 204,
+          "algorithm": "<dynamic>",
+          "api": "Cipher",
+          "snippet": "203: \n204:         Cipher cin = Cipher.getInstance(algorithm);\n205:         cin.init(Cipher.DECRYPT_MODE, sessionKey, createIv(sessionKey));\n206:         CipherInputStream i = new CipherInputStream(in, cin);",
+          "snippet_start_line": 203,
+          "enclosing_method": "encryptConnection",
+          "context_confidence": "lexical method boundary",
+          "receiver": "cin",
+          "endpoint_clues": [],
+          "source_offset": 7311,
+          "scope_start_offset": 6973,
+          "scope_end_offset": 7520,
+          "scope_start_line": 199,
+          "scope_end_line": 209
+        },
+        {
+          "finding_id": "F0011",
+          "path": "jenkins-master/core/src/main/java/hudson/cli/Connection.java",
+          "line": 249,
+          "algorithm": "<dynamic>",
+          "api": "Signature",
+          "snippet": "248: \n249:         Signature sig = Signature.getInstance(\"[redacted]\" + algorithm);\n250:         sig.initSign(key.getPrivate());\n251:         sig.update(key.getPublic().getEncoded());",
+          "snippet_start_line": 248,
+          "enclosing_method": "proveIdentity",
+          "context_confidence": "lexical method boundary",
+          "receiver": "sig",
+          "endpoint_clues": [],
+          "source_offset": 8980,
+          "scope_start_offset": 8732,
+          "scope_end_offset": 9189,
+          "scope_start_line": 244,
+          "scope_end_line": 254
+        },
+        {
+          "finding_id": "F0012",
+          "path": "jenkins-master/core/src/main/java/hudson/cli/Connection.java",
+          "line": 262,
+          "algorithm": "<dynamic>",
+          "api": "KeyFactory",
+          "snippet": "261:             String serverKeyAlgorithm = readUTF();\n262:             PublicKey spk = KeyFactory.getInstance(serverKeyAlgorithm).generatePublic(readKey());\n263: \n264:                                                 ",
+          "snippet_start_line": 261,
+          "enclosing_method": "verifyIdentity",
+          "context_confidence": "lexical method boundary",
+          "receiver": "spk",
+          "endpoint_clues": [],
+          "source_offset": 9525,
+          "scope_start_offset": 9332,
+          "scope_end_offset": 10029,
+          "scope_start_line": 259,
+          "scope_end_line": 275
+        },
+        {
+          "finding_id": "F0013",
+          "path": "jenkins-master/core/src/main/java/hudson/cli/Connection.java",
+          "line": 265,
+          "algorithm": "<dynamic>",
+          "api": "Signature",
+          "snippet": "264:                                                 \n265:             Signature sig = Signature.getInstance(\"[redacted]\" + serverKeyAlgorithm);\n266:             sig.initVerify(spk);\n267:             sig.update(spk.getEncoded());",
+          "snippet_start_line": 264,
+          "enclosing_method": "verifyIdentity",
+          "context_confidence": "lexical method boundary",
+          "receiver": "sig",
+          "endpoint_clues": [],
+          "source_offset": 9673,
+          "scope_start_offset": 9332,
+          "scope_end_offset": 10029,
+          "scope_start_line": 259,
+          "scope_end_line": 275
+        }
+      ],
+      "sequence_wave": 1,
+      "order_status": "Needs confirmation \u2014 no proven prerequisites; no relative priority implied",
+      "priority": {
+        "scope": "possible production candidates",
+        "order": null,
+        "tied": false,
+        "label": "Priority needs confirmation",
+        "reason": "Algorithm or quantum relevance unresolved; confirm before selecting a migration.No directly associated endpoint annotation was detected; this is not evidence of no exposure.",
+        "evidence_key": [
+          2,
+          1
+        ],
+        "effective_key": [
+          2,
+          1
+        ],
+        "endpoint_clues": [],
+        "quantum_relevance": "Needs confirmation",
+        "production_evidence": "Application source path only; deployed execution is unverified.",
+        "confidence": "provisional source evidence; deployment and business priority unverified",
+        "confirmations_needed": [
+          "Confirm deployed execution and asset ownership.",
+          "Confirm actual algorithm, purpose and provider.",
+          "Confirm endpoint reachability, authentication and deployment configuration.",
+          "Confirm runtime dependencies and compatibility before rollout.",
+          "Supply verified retention, criticality, exposure and effort only if using the optional QES planner."
+        ]
+      }
+    },
+    {
+      "task_id": "M002",
+      "path": "jenkins-master/core/src/main/java/hudson/cli/Connection.java",
+      "context": "application/config; deployment unverified",
+      "kind": "migration candidate",
+      "scope_action": "Confirm these calls execute in the deployed application before scheduling migration.",
+      "title": "Key agreement: DH",
+      "algorithms": [
+        "DH"
+      ],
+      "purpose": "key agreement",
+      "purpose_confidence": "high for API purpose; runtime use unverified",
+      "purpose_evidence": "KeyAgreement.getInstance establishes shared key material.",
+      "replacement": "Evaluate a supported ML-KEM-based or hybrid protocol; confirm protocol and provider support first.",
+      "components_to_change": [
+        "Review and adapt these evidenced components: jenkins-master/core/src/main/java/hudson/cli/Connection.java:186 (KeyAgreement, method diffieHellman)",
+        "Redesign the evidenced key-agreement calls and peer handshake/KDF integration."
+      ],
+      "compatibility_checks": [
+        "Confirm these calls execute in the deployed application before scheduling migration.",
+        "Confirm deployed provider/library version, supported parameters and peer compatibility.",
+        "Confirm ownership, key storage/rotation, protocol or serialized-format constraints and rollback policy."
+      ],
+      "validation_tests": [
+        "Add regression coverage for jenkins-master/core/src/main/java/hudson/cli/Connection.java:186 (KeyAgreement, method diffieHellman). Establish current behavior before changing these calls.",
+        "Test two-peer shared-key establishment and authenticated negotiation, invalid encapsulations, downgrade rejection and interoperability.",
+        "Regression-test session resumption, timeouts, key rotation, latency and rollback."
+      ],
+      "dependencies": [],
+      "dependency_evidence": [],
+      "qes": "Needs confirmation",
+      "target_date": "Needs confirmation",
+      "inventory_status": "Needs confirmation \u2014 verify deployed assets, exposure, retention, criticality, lead time, effort, capacity and dependencies.",
+      "evidence": [
+        {
+          "finding_id": "F0008",
+          "path": "jenkins-master/core/src/main/java/hudson/cli/Connection.java",
+          "line": 186,
+          "algorithm": "DH",
+          "api": "KeyAgreement",
+          "snippet": "185: \n186:         KeyAgreement ka = KeyAgreement.getInstance(\"DH\");\n187:         ka.init(keyPair.getPrivate());\n188:         ka.doPhase(otherHalf, true);",
+          "snippet_start_line": 185,
+          "enclosing_method": "diffieHellman",
+          "context_confidence": "lexical method boundary",
+          "receiver": "ka",
+          "endpoint_clues": [],
+          "source_offset": 6622,
+          "scope_start_offset": 5501,
+          "scope_end_offset": 6755,
+          "scope_start_line": 160,
+          "scope_end_line": 191
+        }
+      ],
+      "sequence_wave": 1,
+      "order_status": "Needs confirmation \u2014 no proven prerequisites; no relative priority implied",
+      "priority": {
+        "scope": "possible production candidates",
+        "order": 1,
+        "tied": true,
+        "label": "Priority 1 \u2014 tied; relative priority needs confirmation",
+        "reason": "Known classical public-key algorithm with an identifiable key agreement purpose.No directly associated endpoint annotation was detected; this is not evidence of no exposure.",
+        "evidence_key": [
+          0,
+          1
+        ],
+        "effective_key": [
+          0,
+          1
+        ],
+        "endpoint_clues": [],
+        "quantum_relevance": "classical public-key candidate",
+        "production_evidence": "Application source path only; deployed execution is unverified.",
+        "confidence": "provisional source evidence; deployment and business priority unverified",
+        "confirmations_needed": [
+          "Confirm deployed execution and asset ownership.",
+          "Confirm actual algorithm, purpose and provider.",
+          "Confirm endpoint reachability, authentication and deployment configuration.",
+          "Confirm runtime dependencies and compatibility before rollout.",
+          "Supply verified retention, criticality, exposure and effort only if using the optional QES planner."
+        ]
+      }
+    },
+    {
+      "task_id": "M003",
+      "path": "jenkins-master/core/src/main/java/hudson/cli/Connection.java",
+      "context": "application/config; deployment unverified",
+      "kind": "resolve evidence",
+      "scope_action": "Confirm these calls execute in the deployed application before scheduling migration.",
+      "title": "Key lifecycle: DH",
+      "algorithms": [
+        "DH"
+      ],
+      "purpose": "key lifecycle",
+      "purpose_confidence": "low for final key purpose",
+      "purpose_evidence": "KeyPairGenerator creates or loads keys; signing versus key establishment is not established.",
+      "replacement": "Needs confirmation \u2014 establish the key\u2019s signing or key-establishment role before selecting a replacement.",
+      "components_to_change": [
+        "Review and adapt these evidenced components: jenkins-master/core/src/main/java/hudson/cli/Connection.java:168 (KeyPairGenerator, method diffieHellman); jenkins-master/core/src/main/java/hudson/cli/Connection.java:174 (KeyFactory, method diffieHellman); jenkins-master/core/src/main/java/hudson/cli/Connection.java:176 (KeyFactory, method diffieHellman); jenkins-master/core/src/main/java/hudson/cli/Connection.java:178 (KeyPairGenerator, method diffieHellman)",
+        "Trace consumers of the evidenced key generation/loading calls.",
+        "After purpose confirmation, plan compatible generation, import/export, storage and rotation."
+      ],
+      "compatibility_checks": [
+        "Confirm these calls execute in the deployed application before scheduling migration.",
+        "Confirm deployed provider/library version, supported parameters and peer compatibility.",
+        "Confirm ownership, key storage/rotation, protocol or serialized-format constraints and rollback policy."
+      ],
+      "validation_tests": [
+        "Add regression coverage for jenkins-master/core/src/main/java/hudson/cli/Connection.java:168 (KeyPairGenerator, method diffieHellman); jenkins-master/core/src/main/java/hudson/cli/Connection.java:174 (KeyFactory, method diffieHellman); jenkins-master/core/src/main/java/hudson/cli/Connection.java:176 (KeyFactory, method diffieHellman); jenkins-master/core/src/main/java/hudson/cli/Connection.java:178 (KeyPairGenerator, method diffieHellman). Establish current behavior before changing these calls.",
+        "Test key generation/import/export and error handling with the chosen provider after role confirmation.",
+        "Regression-test every confirmed key consumer and historical data/signatures."
+      ],
+      "dependencies": [],
+      "dependency_evidence": [],
+      "qes": "Needs confirmation",
+      "target_date": "Needs confirmation",
+      "inventory_status": "Needs confirmation \u2014 verify deployed assets, exposure, retention, criticality, lead time, effort, capacity and dependencies.",
+      "evidence": [
+        {
+          "finding_id": "F0004",
+          "path": "jenkins-master/core/src/main/java/hudson/cli/Connection.java",
+          "line": 168,
+          "algorithm": "DH",
+          "api": "KeyPairGenerator",
+          "snippet": "167: \n168:             KeyPairGenerator dh = KeyPairGenerator.getInstance(\"DH\");\n169:             dh.initialize(paramGen.generateParameters().getParameterSpec(DHParameterSpec.class));\n170:             keyPair = dh.generateKeyPair();",
+          "snippet_start_line": 167,
+          "enclosing_method": "diffieHellman",
+          "context_confidence": "lexical method boundary",
+          "receiver": "dh",
+          "endpoint_clues": [],
+          "source_offset": 5853,
+          "scope_start_offset": 5501,
+          "scope_end_offset": 6755,
+          "scope_start_line": 160,
+          "scope_end_line": 191
+        },
+        {
+          "finding_id": "F0005",
+          "path": "jenkins-master/core/src/main/java/hudson/cli/Connection.java",
+          "line": 174,
+          "algorithm": "DH",
+          "api": "KeyFactory",
+          "snippet": "173:             writeKey(keyPair.getPublic());\n174:             otherHalf = KeyFactory.getInstance(\"DH\").generatePublic(readKey());\n175:         } else {\n176:             otherHalf = KeyFactory.getInstance(\"[redacted]\").generatePublic(readKey());",
+          "snippet_start_line": 173,
+          "enclosing_method": "diffieHellman",
+          "context_confidence": "lexical method boundary",
+          "receiver": "otherHalf",
+          "endpoint_clues": [],
+          "source_offset": 6141,
+          "scope_start_offset": 5501,
+          "scope_end_offset": 6755,
+          "scope_start_line": 160,
+          "scope_end_line": 191
+        },
+        {
+          "finding_id": "F0006",
+          "path": "jenkins-master/core/src/main/java/hudson/cli/Connection.java",
+          "line": 176,
+          "algorithm": "DH",
+          "api": "KeyFactory",
+          "snippet": "175:         } else {\n176:             otherHalf = KeyFactory.getInstance(\"DH\").generatePublic(readKey());\n177: \n178:             KeyPairGenerator keyPairGen = KeyPairGenerator.getInstance(\"[redacted]\");",
+          "snippet_start_line": 175,
+          "enclosing_method": "diffieHellman",
+          "context_confidence": "lexical method boundary",
+          "receiver": "otherHalf",
+          "endpoint_clues": [],
+          "source_offset": 6238,
+          "scope_start_offset": 5501,
+          "scope_end_offset": 6755,
+          "scope_start_line": 160,
+          "scope_end_line": 191
+        },
+        {
+          "finding_id": "F0007",
+          "path": "jenkins-master/core/src/main/java/hudson/cli/Connection.java",
+          "line": 178,
+          "algorithm": "DH",
+          "api": "KeyPairGenerator",
+          "snippet": "177: \n178:             KeyPairGenerator keyPairGen = KeyPairGenerator.getInstance(\"DH\");\n179:             keyPairGen.initialize(((DHPublicKey) otherHalf).getParams());\n180:             keyPair = keyPairGen.generateKeyPair();",
+          "snippet_start_line": 177,
+          "enclosing_method": "diffieHellman",
+          "context_confidence": "lexical method boundary",
+          "receiver": "keyPairGen",
+          "endpoint_clues": [],
+          "source_offset": 6337,
+          "scope_start_offset": 5501,
+          "scope_end_offset": 6755,
+          "scope_start_line": 160,
+          "scope_end_line": 191
+        }
+      ],
+      "sequence_wave": 1,
+      "order_status": "Needs confirmation \u2014 no proven prerequisites; no relative priority implied",
+      "priority": {
+        "scope": "possible production candidates",
+        "order": 2,
+        "tied": true,
+        "label": "Priority 2 \u2014 tied; relative priority needs confirmation",
+        "reason": "Known classical key material, but its final use needs investigation.No directly associated endpoint annotation was detected; this is not evidence of no exposure.",
+        "evidence_key": [
+          1,
+          1
+        ],
+        "effective_key": [
+          1,
+          1
+        ],
+        "endpoint_clues": [],
+        "quantum_relevance": "classical public-key candidate",
+        "production_evidence": "Application source path only; deployed execution is unverified.",
+        "confidence": "provisional source evidence; deployment and business priority unverified",
+        "confirmations_needed": [
+          "Confirm deployed execution and asset ownership.",
+          "Confirm actual algorithm, purpose and provider.",
+          "Confirm endpoint reachability, authentication and deployment configuration.",
+          "Confirm runtime dependencies and compatibility before rollout.",
+          "Supply verified retention, criticality, exposure and effort only if using the optional QES planner."
+        ]
+      }
+    },
+    {
+      "task_id": "M004",
+      "path": "jenkins-master/core/src/main/java/hudson/model/UsageStatistics.java",
+      "context": "application/config; deployment unverified",
+      "kind": "resolve evidence",
+      "scope_action": "Confirm these calls execute in the deployed application before scheduling migration.",
+      "title": "Resolve algorithm: <dynamic>",
+      "algorithms": [
+        "<dynamic>"
+      ],
+      "purpose": "resolve algorithm",
+      "purpose_confidence": "low; API known, algorithm unresolved",
+      "purpose_evidence": "KeyGenerator is detected, but its algorithm/provider must be resolved before selecting a migration.",
+      "replacement": "Needs confirmation \u2014 resolve the algorithm/provider before choosing a replacement.",
+      "components_to_change": [
+        "Review and adapt these evidenced components: jenkins-master/core/src/main/java/hudson/model/UsageStatistics.java:256 (KeyGenerator, method CombinedCipherOutputStream)",
+        "Trace the algorithm expression and runtime configuration at each evidenced call."
+      ],
+      "compatibility_checks": [
+        "Confirm these calls execute in the deployed application before scheduling migration.",
+        "Confirm deployed provider/library version, supported parameters and peer compatibility.",
+        "Confirm ownership, key storage/rotation, protocol or serialized-format constraints and rollback policy."
+      ],
+      "validation_tests": [
+        "Add regression coverage for jenkins-master/core/src/main/java/hudson/model/UsageStatistics.java:256 (KeyGenerator, method CombinedCipherOutputStream). Establish current behavior before changing these calls.",
+        "Exercise each supported configuration and record selected algorithms/providers.",
+        "Test missing, unsupported and malformed algorithm configuration."
+      ],
+      "dependencies": [],
+      "dependency_evidence": [],
+      "qes": "Needs confirmation",
+      "target_date": "Needs confirmation",
+      "inventory_status": "Needs confirmation \u2014 verify deployed assets, exposure, retention, criticality, lead time, effort, capacity and dependencies.",
+      "evidence": [
+        {
+          "finding_id": "F0021",
+          "path": "jenkins-master/core/src/main/java/hudson/model/UsageStatistics.java",
+          "line": 256,
+          "algorithm": "<dynamic>",
+          "api": "KeyGenerator",
+          "snippet": "255:             String keyAlgorithm = getKeyAlgorithm(algorithm);\n256:             SecretKey symKey = KeyGenerator.getInstance(keyAlgorithm).generateKey();\n257: \n258:                                                                               ",
+          "snippet_start_line": 255,
+          "enclosing_method": "CombinedCipherOutputStream",
+          "context_confidence": "lexical method boundary",
+          "receiver": "symKey",
+          "endpoint_clues": [],
+          "source_offset": 10003,
+          "scope_start_offset": 9685,
+          "scope_end_offset": 10529,
+          "scope_start_line": 251,
+          "scope_end_line": 265
+        }
+      ],
+      "sequence_wave": 1,
+      "order_status": "Needs confirmation \u2014 no proven prerequisites; no relative priority implied",
+      "priority": {
+        "scope": "possible production candidates",
+        "order": null,
+        "tied": false,
+        "label": "Priority needs confirmation",
+        "reason": "Algorithm or quantum relevance unresolved; confirm before selecting a migration.No directly associated endpoint annotation was detected; this is not evidence of no exposure.",
+        "evidence_key": [
+          2,
+          1
+        ],
+        "effective_key": [
+          2,
+          1
+        ],
+        "endpoint_clues": [],
+        "quantum_relevance": "Needs confirmation",
+        "production_evidence": "Application source path only; deployed execution is unverified.",
+        "confidence": "provisional source evidence; deployment and business priority unverified",
+        "confirmations_needed": [
+          "Confirm deployed execution and asset ownership.",
+          "Confirm actual algorithm, purpose and provider.",
+          "Confirm endpoint reachability, authentication and deployment configuration.",
+          "Confirm runtime dependencies and compatibility before rollout.",
+          "Supply verified retention, criticality, exposure and effort only if using the optional QES planner."
+        ]
+      }
+    },
+    {
+      "task_id": "M005",
+      "path": "jenkins-master/core/src/main/java/hudson/model/UsageStatistics.java",
+      "context": "application/config; deployment unverified",
+      "kind": "migration candidate",
+      "scope_action": "Confirm these calls execute in the deployed application before scheduling migration.",
+      "title": "Rsa encryption or wrapping: RSA",
+      "algorithms": [
+        "RSA"
+      ],
+      "purpose": "RSA encryption or wrapping",
+      "purpose_confidence": "medium; operation mode needs confirmation",
+      "purpose_evidence": "Cipher requests RSA; encrypt/decrypt/wrap role must be checked.",
+      "replacement": "Evaluate an envelope redesign using supported ML-KEM key establishment and authenticated symmetric encryption; ML-KEM does not directly encrypt data.",
+      "components_to_change": [
+        "Review and adapt these evidenced components: jenkins-master/core/src/main/java/hudson/model/UsageStatistics.java:308 (Cipher, method toCipher)",
+        "Inspect encrypt/decrypt/wrap mode at the evidenced Cipher calls.",
+        "Version ciphertext/envelope formats and adapt key wrapping/unwrapping consumers."
+      ],
+      "compatibility_checks": [
+        "Confirm these calls execute in the deployed application before scheduling migration.",
+        "Confirm deployed provider/library version, supported parameters and peer compatibility.",
+        "Confirm ownership, key storage/rotation, protocol or serialized-format constraints and rollback policy."
+      ],
+      "validation_tests": [
+        "Add regression coverage for jenkins-master/core/src/main/java/hudson/model/UsageStatistics.java:308 (Cipher, method toCipher). Establish current behavior before changing these calls.",
+        "Round-trip representative payload sizes; reject altered ciphertext, invalid keys and invalid encapsulations.",
+        "Test legacy ciphertext recovery, format-version handling, key rotation and rollback without data loss."
+      ],
+      "dependencies": [],
+      "dependency_evidence": [],
+      "qes": "Needs confirmation",
+      "target_date": "Needs confirmation",
+      "inventory_status": "Needs confirmation \u2014 verify deployed assets, exposure, retention, criticality, lead time, effort, capacity and dependencies.",
+      "evidence": [
+        {
+          "finding_id": "F0022",
+          "path": "jenkins-master/core/src/main/java/hudson/model/UsageStatistics.java",
+          "line": 308,
+          "algorithm": "RSA",
+          "api": "Cipher",
+          "snippet": "307:     private static Cipher toCipher(RSAKey key, int mode) throws GeneralSecurityException {\n308:         Cipher cipher = Cipher.getInstance(\"RSA\");\n309:         cipher.init(mode, (Key) key);\n310:         return cipher;",
+          "snippet_start_line": 307,
+          "enclosing_method": "toCipher",
+          "context_confidence": "lexical method boundary",
+          "receiver": "cipher",
+          "endpoint_clues": [],
+          "source_offset": 12531,
+          "scope_start_offset": 12420,
+          "scope_end_offset": 12624,
+          "scope_start_line": 307,
+          "scope_end_line": 311
+        }
+      ],
+      "sequence_wave": 1,
+      "order_status": "Needs confirmation \u2014 no proven prerequisites; no relative priority implied",
+      "priority": {
+        "scope": "possible production candidates",
+        "order": 1,
+        "tied": true,
+        "label": "Priority 1 \u2014 tied; relative priority needs confirmation",
+        "reason": "Known classical public-key algorithm with an identifiable RSA encryption or wrapping purpose.No directly associated endpoint annotation was detected; this is not evidence of no exposure.",
+        "evidence_key": [
+          0,
+          1
+        ],
+        "effective_key": [
+          0,
+          1
+        ],
+        "endpoint_clues": [],
+        "quantum_relevance": "classical public-key candidate",
+        "production_evidence": "Application source path only; deployed execution is unverified.",
+        "confidence": "provisional source evidence; deployment and business priority unverified",
+        "confirmations_needed": [
+          "Confirm deployed execution and asset ownership.",
+          "Confirm actual algorithm, purpose and provider.",
+          "Confirm endpoint reachability, authentication and deployment configuration.",
+          "Confirm runtime dependencies and compatibility before rollout.",
+          "Supply verified retention, criticality, exposure and effort only if using the optional QES planner."
+        ]
+      }
+    },
+    {
+      "task_id": "M006",
+      "path": "jenkins-master/core/src/main/java/hudson/model/UsageStatistics.java",
+      "context": "application/config; deployment unverified",
+      "kind": "resolve evidence",
+      "scope_action": "Confirm these calls execute in the deployed application before scheduling migration.",
+      "title": "Key lifecycle: RSA",
+      "algorithms": [
+        "RSA"
+      ],
+      "purpose": "key lifecycle",
+      "purpose_confidence": "low for final key purpose",
+      "purpose_evidence": "KeyFactory creates or loads keys; signing versus key establishment is not established.",
+      "replacement": "Needs confirmation \u2014 establish the key\u2019s signing or key-establishment role before selecting a replacement.",
+      "components_to_change": [
+        "Review and adapt these evidenced components: jenkins-master/core/src/main/java/hudson/model/UsageStatistics.java:136 (KeyFactory, method getKey)",
+        "Trace consumers of the evidenced key generation/loading calls.",
+        "After purpose confirmation, plan compatible generation, import/export, storage and rotation."
+      ],
+      "compatibility_checks": [
+        "Confirm these calls execute in the deployed application before scheduling migration.",
+        "Confirm deployed provider/library version, supported parameters and peer compatibility.",
+        "Confirm ownership, key storage/rotation, protocol or serialized-format constraints and rollback policy."
+      ],
+      "validation_tests": [
+        "Add regression coverage for jenkins-master/core/src/main/java/hudson/model/UsageStatistics.java:136 (KeyFactory, method getKey). Establish current behavior before changing these calls.",
+        "Test key generation/import/export and error handling with the chosen provider after role confirmation.",
+        "Regression-test every confirmed key consumer and historical data/signatures."
+      ],
+      "dependencies": [],
+      "dependency_evidence": [],
+      "qes": "Needs confirmation",
+      "target_date": "Needs confirmation",
+      "inventory_status": "Needs confirmation \u2014 verify deployed assets, exposure, retention, criticality, lead time, effort, capacity and dependencies.",
+      "evidence": [
+        {
+          "finding_id": "F0020",
+          "path": "jenkins-master/core/src/main/java/hudson/model/UsageStatistics.java",
+          "line": 136,
+          "algorithm": "RSA",
+          "api": "KeyFactory",
+          "snippet": "135:             if (key == null) {\n136:                 KeyFactory keyFactory = KeyFactory.getInstance(\"RSA\");\n137:                 key = (RSAPublicKey) keyFactory.generatePublic(new X509EncodedKeySpec(Util.fromHexString(keyImage)));\n138:             }",
+          "snippet_start_line": 135,
+          "enclosing_method": "getKey",
+          "context_confidence": "lexical method boundary",
+          "receiver": "keyFactory",
+          "endpoint_clues": [],
+          "source_offset": 4594,
+          "scope_start_offset": 4477,
+          "scope_end_offset": 4889,
+          "scope_start_line": 133,
+          "scope_end_line": 143
+        }
+      ],
+      "sequence_wave": 1,
+      "order_status": "Needs confirmation \u2014 no proven prerequisites; no relative priority implied",
+      "priority": {
+        "scope": "possible production candidates",
+        "order": 2,
+        "tied": true,
+        "label": "Priority 2 \u2014 tied; relative priority needs confirmation",
+        "reason": "Known classical key material, but its final use needs investigation.No directly associated endpoint annotation was detected; this is not evidence of no exposure.",
+        "evidence_key": [
+          1,
+          1
+        ],
+        "effective_key": [
+          1,
+          1
+        ],
+        "endpoint_clues": [],
+        "quantum_relevance": "classical public-key candidate",
+        "production_evidence": "Application source path only; deployed execution is unverified.",
+        "confidence": "provisional source evidence; deployment and business priority unverified",
+        "confirmations_needed": [
+          "Confirm deployed execution and asset ownership.",
+          "Confirm actual algorithm, purpose and provider.",
+          "Confirm endpoint reachability, authentication and deployment configuration.",
+          "Confirm runtime dependencies and compatibility before rollout.",
+          "Supply verified retention, criticality, exposure and effort only if using the optional QES planner."
+        ]
+      }
+    },
+    {
+      "task_id": "M007",
+      "path": "jenkins-master/core/src/main/java/hudson/security/HudsonPrivateSecurityRealm.java",
+      "context": "application/config; deployment unverified",
+      "kind": "resolve evidence",
+      "scope_action": "Confirm these calls execute in the deployed application before scheduling migration.",
+      "title": "Resolve algorithm: <dynamic>",
+      "algorithms": [
+        "<dynamic>"
+      ],
+      "purpose": "resolve algorithm",
+      "purpose_confidence": "low; API known, algorithm unresolved",
+      "purpose_evidence": "SecretKeyFactory is detected, but its algorithm/provider must be resolved before selecting a migration.",
+      "replacement": "Needs confirmation \u2014 resolve the algorithm/provider before choosing a replacement.",
+      "components_to_change": [
+        "Review and adapt these evidenced components: jenkins-master/core/src/main/java/hudson/security/HudsonPrivateSecurityRealm.java:1101 (SecretKeyFactory, method generateSecretKey)",
+        "Trace the algorithm expression and runtime configuration at each evidenced call."
+      ],
+      "compatibility_checks": [
+        "Confirm these calls execute in the deployed application before scheduling migration.",
+        "Confirm deployed provider/library version, supported parameters and peer compatibility.",
+        "Confirm ownership, key storage/rotation, protocol or serialized-format constraints and rollback policy."
+      ],
+      "validation_tests": [
+        "Add regression coverage for jenkins-master/core/src/main/java/hudson/security/HudsonPrivateSecurityRealm.java:1101 (SecretKeyFactory, method generateSecretKey). Establish current behavior before changing these calls.",
+        "Exercise each supported configuration and record selected algorithms/providers.",
+        "Test missing, unsupported and malformed algorithm configuration."
+      ],
+      "dependencies": [],
+      "dependency_evidence": [],
+      "qes": "Needs confirmation",
+      "target_date": "Needs confirmation",
+      "inventory_status": "Needs confirmation \u2014 verify deployed assets, exposure, retention, criticality, lead time, effort, capacity and dependencies.",
+      "evidence": [
+        {
+          "finding_id": "F0024",
+          "path": "jenkins-master/core/src/main/java/hudson/security/HudsonPrivateSecurityRealm.java",
+          "line": 1101,
+          "algorithm": "<dynamic>",
+          "api": "SecretKeyFactory",
+          "snippet": "1100:         private static byte[] generateSecretKey(PBEKeySpec spec) throws NoSuchAlgorithmException, InvalidKeySpecException {\n1101:             SecretKeyFactory secretKeyFactory = SecretKeyFactory.getInstance(PBKDF2_ALGORITHM);\n1102:             return secretKeyFactory.generateSecret(spec).getEncoded();\n1103:         }",
+          "snippet_start_line": 1100,
+          "enclosing_method": "generateSecretKey",
+          "context_confidence": "lexical method boundary",
+          "receiver": "secretKeyFactory",
+          "endpoint_clues": [],
+          "source_offset": 43824,
+          "scope_start_offset": 43660,
+          "scope_end_offset": 43952,
+          "scope_start_line": 1100,
+          "scope_end_line": 1103
+        }
+      ],
+      "sequence_wave": 1,
+      "order_status": "Needs confirmation \u2014 no proven prerequisites; no relative priority implied",
+      "priority": {
+        "scope": "possible production candidates",
+        "order": null,
+        "tied": false,
+        "label": "Priority needs confirmation",
+        "reason": "Algorithm or quantum relevance unresolved; confirm before selecting a migration.No directly associated endpoint annotation was detected; this is not evidence of no exposure.",
+        "evidence_key": [
+          2,
+          1
+        ],
+        "effective_key": [
+          2,
+          1
+        ],
+        "endpoint_clues": [],
+        "quantum_relevance": "Needs confirmation",
+        "production_evidence": "Application source path only; deployed execution is unverified.",
+        "confidence": "provisional source evidence; deployment and business priority unverified",
+        "confirmations_needed": [
+          "Confirm deployed execution and asset ownership.",
+          "Confirm actual algorithm, purpose and provider.",
+          "Confirm endpoint reachability, authentication and deployment configuration.",
+          "Confirm runtime dependencies and compatibility before rollout.",
+          "Supply verified retention, criticality, exposure and effort only if using the optional QES planner."
+        ]
+      }
+    },
+    {
+      "task_id": "M008",
+      "path": "jenkins-master/core/src/main/java/hudson/util/Protector.java",
+      "context": "application/config; deployment unverified",
+      "kind": "resolve evidence",
+      "scope_action": "Confirm these calls execute in the deployed application before scheduling migration.",
+      "title": "Resolve algorithm: <dynamic>",
+      "algorithms": [
+        "<dynamic>"
+      ],
+      "purpose": "resolve algorithm",
+      "purpose_confidence": "low; API known, algorithm unresolved",
+      "purpose_evidence": "KeyGenerator is detected, but its algorithm/provider must be resolved before selecting a migration.",
+      "replacement": "Needs confirmation \u2014 resolve the algorithm/provider before choosing a replacement.",
+      "components_to_change": [
+        "Review and adapt these evidenced components: jenkins-master/core/src/main/java/hudson/util/Protector.java:101 (KeyGenerator, method Needs confirmation)",
+        "Trace the algorithm expression and runtime configuration at each evidenced call."
+      ],
+      "compatibility_checks": [
+        "Confirm these calls execute in the deployed application before scheduling migration.",
+        "Confirm deployed provider/library version, supported parameters and peer compatibility.",
+        "Confirm ownership, key storage/rotation, protocol or serialized-format constraints and rollback policy."
+      ],
+      "validation_tests": [
+        "Add regression coverage for jenkins-master/core/src/main/java/hudson/util/Protector.java:101 (KeyGenerator, method Needs confirmation). Establish current behavior before changing these calls.",
+        "Exercise each supported configuration and record selected algorithms/providers.",
+        "Test missing, unsupported and malformed algorithm configuration."
+      ],
+      "dependencies": [],
+      "dependency_evidence": [],
+      "qes": "Needs confirmation",
+      "target_date": "Needs confirmation",
+      "inventory_status": "Needs confirmation \u2014 verify deployed assets, exposure, retention, criticality, lead time, effort, capacity and dependencies.",
+      "evidence": [
+        {
+          "finding_id": "F0027",
+          "path": "jenkins-master/core/src/main/java/hudson/util/Protector.java",
+          "line": 101,
+          "algorithm": "<dynamic>",
+          "api": "KeyGenerator",
+          "snippet": "100:         try {\n101:             final KeyGenerator instance = KeyGenerator.getInstance(ALGORITHM);\n102:             KEY = instance.generateKey();\n103:         } catch (NoSuchAlgorithmException e) {",
+          "snippet_start_line": 100,
+          "enclosing_method": null,
+          "context_confidence": "Needs confirmation",
+          "receiver": "instance",
+          "endpoint_clues": [],
+          "source_offset": 4102,
+          "scope_start_offset": 0,
+          "scope_end_offset": 4278,
+          "scope_start_line": 1,
+          "scope_end_line": 108
+        }
+      ],
+      "sequence_wave": 1,
+      "order_status": "Needs confirmation \u2014 no proven prerequisites; no relative priority implied",
+      "priority": {
+        "scope": "possible production candidates",
+        "order": null,
+        "tied": false,
+        "label": "Priority needs confirmation",
+        "reason": "Algorithm or quantum relevance unresolved; confirm before selecting a migration.No directly associated endpoint annotation was detected; this is not evidence of no exposure.",
+        "evidence_key": [
+          2,
+          1
+        ],
+        "effective_key": [
+          2,
+          1
+        ],
+        "endpoint_clues": [],
+        "quantum_relevance": "Needs confirmation",
+        "production_evidence": "Application source path only; deployed execution is unverified.",
+        "confidence": "provisional source evidence; deployment and business priority unverified",
+        "confirmations_needed": [
+          "Confirm deployed execution and asset ownership.",
+          "Confirm actual algorithm, purpose and provider.",
+          "Confirm endpoint reachability, authentication and deployment configuration.",
+          "Confirm runtime dependencies and compatibility before rollout.",
+          "Supply verified retention, criticality, exposure and effort only if using the optional QES planner."
+        ]
+      }
+    },
+    {
+      "task_id": "M009",
+      "path": "jenkins-master/core/src/main/java/hudson/util/Secret.java",
+      "context": "application/config; deployment unverified",
+      "kind": "resolve evidence",
+      "scope_action": "Confirm these calls execute in the deployed application before scheduling migration.",
+      "title": "Resolve algorithm: <dynamic>",
+      "algorithms": [
+        "<dynamic>"
+      ],
+      "purpose": "resolve algorithm",
+      "purpose_confidence": "low; API known, algorithm unresolved",
+      "purpose_evidence": "Cipher is detected, but its algorithm/provider must be resolved before selecting a migration.",
+      "replacement": "Needs confirmation \u2014 resolve the algorithm/provider before choosing a replacement.",
+      "components_to_change": [
+        "Review and adapt these evidenced components: jenkins-master/core/src/main/java/hudson/util/Secret.java:238 (Cipher, method getCipher); jenkins-master/core/src/main/java/hudson/util/Secret.java:239 (Cipher, method getCipher)",
+        "Trace the algorithm expression and runtime configuration at each evidenced call."
+      ],
+      "compatibility_checks": [
+        "Confirm these calls execute in the deployed application before scheduling migration.",
+        "Confirm deployed provider/library version, supported parameters and peer compatibility.",
+        "Confirm ownership, key storage/rotation, protocol or serialized-format constraints and rollback policy."
+      ],
+      "validation_tests": [
+        "Add regression coverage for jenkins-master/core/src/main/java/hudson/util/Secret.java:238 (Cipher, method getCipher); jenkins-master/core/src/main/java/hudson/util/Secret.java:239 (Cipher, method getCipher). Establish current behavior before changing these calls.",
+        "Exercise each supported configuration and record selected algorithms/providers.",
+        "Test missing, unsupported and malformed algorithm configuration."
+      ],
+      "dependencies": [],
+      "dependency_evidence": [],
+      "qes": "Needs confirmation",
+      "target_date": "Needs confirmation",
+      "inventory_status": "Needs confirmation \u2014 verify deployed assets, exposure, retention, criticality, lead time, effort, capacity and dependencies.",
+      "evidence": [
+        {
+          "finding_id": "F0028",
+          "path": "jenkins-master/core/src/main/java/hudson/util/Secret.java",
+          "line": 238,
+          "algorithm": "<dynamic>",
+          "api": "Cipher",
+          "snippet": "237:     public static Cipher getCipher(String algorithm) throws GeneralSecurityException {\n238:         return PROVIDER != null ? Cipher.getInstance(algorithm, PROVIDER)\n239:                                 : Cipher.getInstance(algorithm);\n240:     }",
+          "snippet_start_line": 237,
+          "enclosing_method": "getCipher",
+          "context_confidence": "lexical method boundary",
+          "receiver": null,
+          "endpoint_clues": [],
+          "source_offset": 9684,
+          "scope_start_offset": 9567,
+          "scope_end_offset": 9794,
+          "scope_start_line": 237,
+          "scope_end_line": 240
+        },
+        {
+          "finding_id": "F0029",
+          "path": "jenkins-master/core/src/main/java/hudson/util/Secret.java",
+          "line": 239,
+          "algorithm": "<dynamic>",
+          "api": "Cipher",
+          "snippet": "238:         return PROVIDER != null ? Cipher.getInstance(algorithm, PROVIDER)\n239:                                 : Cipher.getInstance(algorithm);\n240:     }\n241: ",
+          "snippet_start_line": 238,
+          "enclosing_method": "getCipher",
+          "context_confidence": "lexical method boundary",
+          "receiver": null,
+          "endpoint_clues": [],
+          "source_offset": 9758,
+          "scope_start_offset": 9567,
+          "scope_end_offset": 9794,
+          "scope_start_line": 237,
+          "scope_end_line": 240
+        }
+      ],
+      "sequence_wave": 1,
+      "order_status": "Needs confirmation \u2014 no proven prerequisites; no relative priority implied",
+      "priority": {
+        "scope": "possible production candidates",
+        "order": null,
+        "tied": false,
+        "label": "Priority needs confirmation",
+        "reason": "Algorithm or quantum relevance unresolved; confirm before selecting a migration.No directly associated endpoint annotation was detected; this is not evidence of no exposure.",
+        "evidence_key": [
+          2,
+          1
+        ],
+        "effective_key": [
+          2,
+          1
+        ],
+        "endpoint_clues": [],
+        "quantum_relevance": "Needs confirmation",
+        "production_evidence": "Application source path only; deployed execution is unverified.",
+        "confidence": "provisional source evidence; deployment and business priority unverified",
+        "confirmations_needed": [
+          "Confirm deployed execution and asset ownership.",
+          "Confirm actual algorithm, purpose and provider.",
+          "Confirm endpoint reachability, authentication and deployment configuration.",
+          "Confirm runtime dependencies and compatibility before rollout.",
+          "Supply verified retention, criticality, exposure and effort only if using the optional QES planner."
+        ]
+      }
+    },
+    {
+      "task_id": "M010",
+      "path": "jenkins-master/core/src/main/java/jenkins/security/HMACConfidentialKey.java",
+      "context": "application/config; deployment unverified",
+      "kind": "resolve evidence",
+      "scope_action": "Confirm these calls execute in the deployed application before scheduling migration.",
+      "title": "Resolve algorithm: <dynamic>",
+      "algorithms": [
+        "<dynamic>"
+      ],
+      "purpose": "resolve algorithm",
+      "purpose_confidence": "low; API known, algorithm unresolved",
+      "purpose_evidence": "Mac is detected, but its algorithm/provider must be resolved before selecting a migration.",
+      "replacement": "Needs confirmation \u2014 resolve the algorithm/provider before choosing a replacement.",
+      "components_to_change": [
+        "Review and adapt these evidenced components: jenkins-master/core/src/main/java/jenkins/security/HMACConfidentialKey.java:118 (Mac, method createMac); jenkins-master/core/src/main/java/jenkins/security/HMACConfidentialKey.java:134 (KeyGenerator, method getKey)",
+        "Trace the algorithm expression and runtime configuration at each evidenced call."
+      ],
+      "compatibility_checks": [
+        "Confirm these calls execute in the deployed application before scheduling migration.",
+        "Confirm deployed provider/library version, supported parameters and peer compatibility.",
+        "Confirm ownership, key storage/rotation, protocol or serialized-format constraints and rollback policy."
+      ],
+      "validation_tests": [
+        "Add regression coverage for jenkins-master/core/src/main/java/jenkins/security/HMACConfidentialKey.java:118 (Mac, method createMac); jenkins-master/core/src/main/java/jenkins/security/HMACConfidentialKey.java:134 (KeyGenerator, method getKey). Establish current behavior before changing these calls.",
+        "Exercise each supported configuration and record selected algorithms/providers.",
+        "Test missing, unsupported and malformed algorithm configuration."
+      ],
+      "dependencies": [],
+      "dependency_evidence": [],
+      "qes": "Needs confirmation",
+      "target_date": "Needs confirmation",
+      "inventory_status": "Needs confirmation \u2014 verify deployed assets, exposure, retention, criticality, lead time, effort, capacity and dependencies.",
+      "evidence": [
+        {
+          "finding_id": "F0030",
+          "path": "jenkins-master/core/src/main/java/jenkins/security/HMACConfidentialKey.java",
+          "line": 118,
+          "algorithm": "<dynamic>",
+          "api": "Mac",
+          "snippet": "117:         try {\n118:             Mac mac = Mac.getInstance(ALGORITHM);\n119:             mac.init(getKey());\n120:             return mac;",
+          "snippet_start_line": 117,
+          "enclosing_method": "createMac",
+          "context_confidence": "lexical method boundary",
+          "receiver": "mac",
+          "endpoint_clues": [],
+          "source_offset": 4043,
+          "scope_start_offset": 3982,
+          "scope_end_offset": 4339,
+          "scope_start_line": 116,
+          "scope_end_line": 125
+        },
+        {
+          "finding_id": "F0031",
+          "path": "jenkins-master/core/src/main/java/jenkins/security/HMACConfidentialKey.java",
+          "line": 134,
+          "algorithm": "<dynamic>",
+          "api": "KeyGenerator",
+          "snippet": "133:                 if (encoded == null) {\n134:                     KeyGenerator kg = KeyGenerator.getInstance(ALGORITHM);\n135:                     SecretKey key = kg.generateKey();\n136:                     store(encoded = key.getEncoded());",
+          "snippet_start_line": 133,
+          "enclosing_method": "getKey",
+          "context_confidence": "lexical method boundary",
+          "receiver": "kg",
+          "endpoint_clues": [],
+          "source_offset": 4647,
+          "scope_start_offset": 4345,
+          "scope_end_offset": 5060,
+          "scope_start_line": 127,
+          "scope_end_line": 144
+        }
+      ],
+      "sequence_wave": 1,
+      "order_status": "Needs confirmation \u2014 no proven prerequisites; no relative priority implied",
+      "priority": {
+        "scope": "possible production candidates",
+        "order": null,
+        "tied": false,
+        "label": "Priority needs confirmation",
+        "reason": "Algorithm or quantum relevance unresolved; confirm before selecting a migration.No directly associated endpoint annotation was detected; this is not evidence of no exposure.",
+        "evidence_key": [
+          2,
+          1
+        ],
+        "effective_key": [
+          2,
+          1
+        ],
+        "endpoint_clues": [],
+        "quantum_relevance": "Needs confirmation",
+        "production_evidence": "Application source path only; deployed execution is unverified.",
+        "confidence": "provisional source evidence; deployment and business priority unverified",
+        "confirmations_needed": [
+          "Confirm deployed execution and asset ownership.",
+          "Confirm actual algorithm, purpose and provider.",
+          "Confirm endpoint reachability, authentication and deployment configuration.",
+          "Confirm runtime dependencies and compatibility before rollout.",
+          "Supply verified retention, criticality, exposure and effort only if using the optional QES planner."
+        ]
+      }
+    },
+    {
+      "task_id": "M011",
+      "path": "jenkins-master/core/src/main/java/jenkins/security/RSAConfidentialKey.java",
+      "context": "application/config; deployment unverified",
+      "kind": "resolve evidence",
+      "scope_action": "Confirm these calls execute in the deployed application before scheduling migration.",
+      "title": "Key lifecycle: RSA",
+      "algorithms": [
+        "RSA"
+      ],
+      "purpose": "key lifecycle",
+      "purpose_confidence": "low for final key purpose",
+      "purpose_evidence": "KeyPairGenerator creates or loads keys; signing versus key establishment is not established.",
+      "replacement": "Needs confirmation \u2014 establish the key\u2019s signing or key-establishment role before selecting a replacement.",
+      "components_to_change": [
+        "Review and adapt these evidenced components: jenkins-master/core/src/main/java/jenkins/security/RSAConfidentialKey.java:81 (KeyPairGenerator, method getPrivateKey); jenkins-master/core/src/main/java/jenkins/security/RSAConfidentialKey.java:88 (KeyFactory, method getPrivateKey)",
+        "Trace consumers of the evidenced key generation/loading calls.",
+        "After purpose confirmation, plan compatible generation, import/export, storage and rotation."
+      ],
+      "compatibility_checks": [
+        "Confirm these calls execute in the deployed application before scheduling migration.",
+        "Confirm deployed provider/library version, supported parameters and peer compatibility.",
+        "Confirm ownership, key storage/rotation, protocol or serialized-format constraints and rollback policy."
+      ],
+      "validation_tests": [
+        "Add regression coverage for jenkins-master/core/src/main/java/jenkins/security/RSAConfidentialKey.java:81 (KeyPairGenerator, method getPrivateKey); jenkins-master/core/src/main/java/jenkins/security/RSAConfidentialKey.java:88 (KeyFactory, method getPrivateKey). Establish current behavior before changing these calls.",
+        "Test key generation/import/export and error handling with the chosen provider after role confirmation.",
+        "Regression-test every confirmed key consumer and historical data/signatures."
+      ],
+      "dependencies": [],
+      "dependency_evidence": [],
+      "qes": "Needs confirmation",
+      "target_date": "Needs confirmation",
+      "inventory_status": "Needs confirmation \u2014 verify deployed assets, exposure, retention, criticality, lead time, effort, capacity and dependencies.",
+      "evidence": [
+        {
+          "finding_id": "F0032",
+          "path": "jenkins-master/core/src/main/java/jenkins/security/RSAConfidentialKey.java",
+          "line": 81,
+          "algorithm": "RSA",
+          "api": "KeyPairGenerator",
+          "snippet": "80:                 if (payload == null) {\n81:                     KeyPairGenerator gen = KeyPairGenerator.getInstance(\"RSA\");\n82:                     gen.initialize(2048, cs.secureRandom());                                               \n83:                     KeyPair keys = gen.generateKeyPair();",
+          "snippet_start_line": 80,
+          "enclosing_method": "getPrivateKey",
+          "context_confidence": "lexical method boundary",
+          "receiver": "gen",
+          "endpoint_clues": [],
+          "source_offset": 2995,
+          "scope_start_offset": 2666,
+          "scope_end_offset": 4004,
+          "scope_start_line": 74,
+          "scope_end_line": 100
+        },
+        {
+          "finding_id": "F0033",
+          "path": "jenkins-master/core/src/main/java/jenkins/security/RSAConfidentialKey.java",
+          "line": 88,
+          "algorithm": "RSA",
+          "api": "KeyFactory",
+          "snippet": "87:                 } else {\n88:                     KeyFactory keyFactory = KeyFactory.getInstance(\"RSA\");\n89:                     priv = (RSAPrivateKey) keyFactory.generatePrivate(new PKCS8EncodedKeySpec(payload));\n90: ",
+          "snippet_start_line": 87,
+          "enclosing_method": "getPrivateKey",
+          "context_confidence": "lexical method boundary",
+          "receiver": "keyFactory",
+          "endpoint_clues": [],
+          "source_offset": 3434,
+          "scope_start_offset": 2666,
+          "scope_end_offset": 4004,
+          "scope_start_line": 74,
+          "scope_end_line": 100
+        }
+      ],
+      "sequence_wave": 1,
+      "order_status": "Needs confirmation \u2014 no proven prerequisites; no relative priority implied",
+      "priority": {
+        "scope": "possible production candidates",
+        "order": 2,
+        "tied": true,
+        "label": "Priority 2 \u2014 tied; relative priority needs confirmation",
+        "reason": "Known classical key material, but its final use needs investigation.No directly associated endpoint annotation was detected; this is not evidence of no exposure.",
+        "evidence_key": [
+          1,
+          1
+        ],
+        "effective_key": [
+          1,
+          1
+        ],
+        "endpoint_clues": [],
+        "quantum_relevance": "classical public-key candidate",
+        "production_evidence": "Application source path only; deployed execution is unverified.",
+        "confidence": "provisional source evidence; deployment and business priority unverified",
+        "confirmations_needed": [
+          "Confirm deployed execution and asset ownership.",
+          "Confirm actual algorithm, purpose and provider.",
+          "Confirm endpoint reachability, authentication and deployment configuration.",
+          "Confirm runtime dependencies and compatibility before rollout.",
+          "Supply verified retention, criticality, exposure and effort only if using the optional QES planner."
+        ]
+      }
+    },
+    {
+      "task_id": "M012",
+      "path": "jenkins-master/core/src/main/java/jenkins/security/RSADigitalSignatureConfidentialKey.java",
+      "context": "application/config; deployment unverified",
+      "kind": "resolve evidence",
+      "scope_action": "Confirm these calls execute in the deployed application before scheduling migration.",
+      "title": "Resolve algorithm: <dynamic>",
+      "algorithms": [
+        "<dynamic>"
+      ],
+      "purpose": "resolve algorithm",
+      "purpose_confidence": "low; API known, algorithm unresolved",
+      "purpose_evidence": "Signature is detected, but its algorithm/provider must be resolved before selecting a migration.",
+      "replacement": "Needs confirmation \u2014 resolve the algorithm/provider before choosing a replacement.",
+      "components_to_change": [
+        "Review and adapt these evidenced components: jenkins-master/core/src/main/java/jenkins/security/RSADigitalSignatureConfidentialKey.java:53 (Signature, method sign)",
+        "Trace the algorithm expression and runtime configuration at each evidenced call."
+      ],
+      "compatibility_checks": [
+        "Confirm these calls execute in the deployed application before scheduling migration.",
+        "Confirm deployed provider/library version, supported parameters and peer compatibility.",
+        "Confirm ownership, key storage/rotation, protocol or serialized-format constraints and rollback policy."
+      ],
+      "validation_tests": [
+        "Add regression coverage for jenkins-master/core/src/main/java/jenkins/security/RSADigitalSignatureConfidentialKey.java:53 (Signature, method sign). Establish current behavior before changing these calls.",
+        "Exercise each supported configuration and record selected algorithms/providers.",
+        "Test missing, unsupported and malformed algorithm configuration."
+      ],
+      "dependencies": [],
+      "dependency_evidence": [],
+      "qes": "Needs confirmation",
+      "target_date": "Needs confirmation",
+      "inventory_status": "Needs confirmation \u2014 verify deployed assets, exposure, retention, criticality, lead time, effort, capacity and dependencies.",
+      "evidence": [
+        {
+          "finding_id": "F0034",
+          "path": "jenkins-master/core/src/main/java/jenkins/security/RSADigitalSignatureConfidentialKey.java",
+          "line": 53,
+          "algorithm": "<dynamic>",
+          "api": "Signature",
+          "snippet": "52:             RSAPrivateKey key = getPrivateKey();\n53:             Signature sig = Signature.getInstance(SIGNING_ALGORITHM + \"[redacted]\" + key.getAlgorithm());\n54:             sig.initSign(key);\n55:             sig.update(msg.getBytes(StandardCharsets.UTF_8));",
+          "snippet_start_line": 52,
+          "enclosing_method": "sign",
+          "context_confidence": "lexical method boundary",
+          "receiver": "sig",
+          "endpoint_clues": [],
+          "source_offset": 1980,
+          "scope_start_offset": 1856,
+          "scope_end_offset": 2318,
+          "scope_start_line": 50,
+          "scope_end_line": 60
+        }
+      ],
+      "sequence_wave": 1,
+      "order_status": "Needs confirmation \u2014 no proven prerequisites; no relative priority implied",
+      "priority": {
+        "scope": "possible production candidates",
+        "order": null,
+        "tied": false,
+        "label": "Priority needs confirmation",
+        "reason": "Algorithm or quantum relevance unresolved; confirm before selecting a migration.No directly associated endpoint annotation was detected; this is not evidence of no exposure.",
+        "evidence_key": [
+          2,
+          1
+        ],
+        "effective_key": [
+          2,
+          1
+        ],
+        "endpoint_clues": [],
+        "quantum_relevance": "Needs confirmation",
+        "production_evidence": "Application source path only; deployed execution is unverified.",
+        "confidence": "provisional source evidence; deployment and business priority unverified",
+        "confirmations_needed": [
+          "Confirm deployed execution and asset ownership.",
+          "Confirm actual algorithm, purpose and provider.",
+          "Confirm endpoint reachability, authentication and deployment configuration.",
+          "Confirm runtime dependencies and compatibility before rollout.",
+          "Supply verified retention, criticality, exposure and effort only if using the optional QES planner."
+        ]
+      }
+    },
+    {
+      "task_id": "M013",
+      "path": "jenkins-master/core/src/main/java/jenkins/security/apitoken/ApiTokenStore.java",
+      "context": "application/config; deployment unverified",
+      "kind": "resolve evidence",
+      "scope_action": "Confirm these calls execute in the deployed application before scheduling migration.",
+      "title": "Resolve algorithm: <dynamic>",
+      "algorithms": [
+        "<dynamic>"
+      ],
+      "purpose": "resolve algorithm",
+      "purpose_confidence": "low; API known, algorithm unresolved",
+      "purpose_evidence": "MessageDigest is detected, but its algorithm/provider must be resolved before selecting a migration.",
+      "replacement": "Needs confirmation \u2014 resolve the algorithm/provider before choosing a replacement.",
+      "components_to_change": [
+        "Review and adapt these evidenced components: jenkins-master/core/src/main/java/jenkins/security/apitoken/ApiTokenStore.java:252 (MessageDigest, method Needs confirmation)",
+        "Trace the algorithm expression and runtime configuration at each evidenced call."
+      ],
+      "compatibility_checks": [
+        "Confirm these calls execute in the deployed application before scheduling migration.",
+        "Confirm deployed provider/library version, supported parameters and peer compatibility.",
+        "Confirm ownership, key storage/rotation, protocol or serialized-format constraints and rollback policy."
+      ],
+      "validation_tests": [
+        "Add regression coverage for jenkins-master/core/src/main/java/jenkins/security/apitoken/ApiTokenStore.java:252 (MessageDigest, method Needs confirmation). Establish current behavior before changing these calls.",
+        "Exercise each supported configuration and record selected algorithms/providers.",
+        "Test missing, unsupported and malformed algorithm configuration."
+      ],
+      "dependencies": [],
+      "dependency_evidence": [],
+      "qes": "Needs confirmation",
+      "target_date": "Needs confirmation",
+      "inventory_status": "Needs confirmation \u2014 verify deployed assets, exposure, retention, criticality, lead time, effort, capacity and dependencies.",
+      "evidence": [
+        {
+          "finding_id": "F0035",
+          "path": "jenkins-master/core/src/main/java/jenkins/security/apitoken/ApiTokenStore.java",
+          "line": 252,
+          "algorithm": "<dynamic>",
+          "api": "MessageDigest",
+          "snippet": "251:         try {\n252:             digest = MessageDigest.getInstance(HASH_ALGORITHM);\n253:         } catch (NoSuchAlgorithmException e) {\n254:             throw new AssertionError(\"[redacted]\" + HASH_ALGORITHM + \"[redacted]\", e);",
+          "snippet_start_line": 251,
+          "enclosing_method": null,
+          "context_confidence": "Needs confirmation",
+          "receiver": "digest",
+          "endpoint_clues": [],
+          "source_offset": 10291,
+          "scope_start_offset": 0,
+          "scope_end_offset": 18353,
+          "scope_start_line": 1,
+          "scope_end_line": 500
+        }
+      ],
+      "sequence_wave": 1,
+      "order_status": "Needs confirmation \u2014 no proven prerequisites; no relative priority implied",
+      "priority": {
+        "scope": "possible production candidates",
+        "order": null,
+        "tied": false,
+        "label": "Priority needs confirmation",
+        "reason": "Algorithm or quantum relevance unresolved; confirm before selecting a migration.No directly associated endpoint annotation was detected; this is not evidence of no exposure.",
+        "evidence_key": [
+          2,
+          1
+        ],
+        "effective_key": [
+          2,
+          1
+        ],
+        "endpoint_clues": [],
+        "quantum_relevance": "Needs confirmation",
+        "production_evidence": "Application source path only; deployed execution is unverified.",
+        "confidence": "provisional source evidence; deployment and business priority unverified",
+        "confirmations_needed": [
+          "Confirm deployed execution and asset ownership.",
+          "Confirm actual algorithm, purpose and provider.",
+          "Confirm endpoint reachability, authentication and deployment configuration.",
+          "Confirm runtime dependencies and compatibility before rollout.",
+          "Supply verified retention, criticality, exposure and effort only if using the optional QES planner."
+        ]
+      }
+    },
+    {
+      "task_id": "M014",
+      "path": "jenkins-master/core/src/main/java/jenkins/util/JSONSignatureValidator.java",
+      "context": "application/config; deployment unverified",
+      "kind": "migration candidate",
+      "scope_action": "Confirm these calls execute in the deployed application before scheduling migration.",
+      "title": "Signature: SHA1withRSA, SHA512withRSA",
+      "algorithms": [
+        "SHA1withRSA",
+        "SHA512withRSA"
+      ],
+      "purpose": "signature",
+      "purpose_confidence": "high for API purpose; runtime use unverified",
+      "purpose_evidence": "Signature.getInstance is a signing/verification API.",
+      "replacement": "Evaluate ML-DSA or SLH-DSA only where the signature protocol and all verifiers support it; no direct string substitution.",
+      "components_to_change": [
+        "Review and adapt these evidenced components: jenkins-master/core/src/main/java/jenkins/util/JSONSignatureValidator.java:100 (Signature, method verifySignature); jenkins-master/core/src/main/java/jenkins/util/JSONSignatureValidator.java:121 (Signature, method verifySignature)",
+        "Update the evidenced signature creation/verification calls and their key-loading interfaces.",
+        "Version signature encodings and coordinate signing and verifying consumers."
+      ],
+      "compatibility_checks": [
+        "Confirm these calls execute in the deployed application before scheduling migration.",
+        "Confirm deployed provider/library version, supported parameters and peer compatibility.",
+        "Confirm ownership, key storage/rotation, protocol or serialized-format constraints and rollback policy."
+      ],
+      "validation_tests": [
+        "Add regression coverage for jenkins-master/core/src/main/java/jenkins/util/JSONSignatureValidator.java:100 (Signature, method verifySignature); jenkins-master/core/src/main/java/jenkins/util/JSONSignatureValidator.java:121 (Signature, method verifySignature). Establish current behavior before changing these calls.",
+        "Sign and verify representative payloads with the proposed provider; reject modified payloads, signatures and wrong keys.",
+        "Test existing signature verification during transition, unsupported algorithm rejection, key rotation, payload sizes and latency."
+      ],
+      "dependencies": [],
+      "dependency_evidence": [],
+      "qes": "Needs confirmation",
+      "target_date": "Needs confirmation",
+      "inventory_status": "Needs confirmation \u2014 verify deployed assets, exposure, retention, criticality, lead time, effort, capacity and dependencies.",
+      "evidence": [
+        {
+          "finding_id": "F0037",
+          "path": "jenkins-master/core/src/main/java/jenkins/util/JSONSignatureValidator.java",
+          "line": 100,
+          "algorithm": "SHA512withRSA",
+          "api": "Signature",
+          "snippet": "99:                 MessageDigest digest = MessageDigest.getInstance(\"[redacted]\");\n100:                 Signature sig = Signature.getInstance(\"SHA512withRSA\");\n101:                 sig.initVerify(certs.getFirst());\n102:                 resultSha512 = checkSpecificSignature(o, signature, digest, \"[redacted]\", sig, \"[redacted]\", \"[redacted]\");",
+          "snippet_start_line": 99,
+          "enclosing_method": "verifySignature",
+          "context_confidence": "lexical method boundary",
+          "receiver": "sig",
+          "endpoint_clues": [],
+          "source_offset": 4370,
+          "scope_start_offset": 1882,
+          "scope_end_offset": 6777,
+          "scope_start_line": 57,
+          "scope_end_line": 146
+        },
+        {
+          "finding_id": "F0039",
+          "path": "jenkins-master/core/src/main/java/jenkins/util/JSONSignatureValidator.java",
+          "line": 121,
+          "algorithm": "SHA1withRSA",
+          "api": "Signature",
+          "snippet": "120:             MessageDigest digest = MessageDigest.getInstance(\"[redacted]\");\n121:             Signature sig = Signature.getInstance(\"SHA1withRSA\");\n122:             sig.initVerify(certs.getFirst());\n123:             FormValidation resultSha1 = checkSpecificSignature(o, signature, digest, \"[redacted]\", sig, \"[redacted]\", \"[redacted]\");",
+          "snippet_start_line": 120,
+          "enclosing_method": "verifySignature",
+          "context_confidence": "lexical method boundary",
+          "receiver": "sig",
+          "endpoint_clues": [],
+          "source_offset": 5537,
+          "scope_start_offset": 1882,
+          "scope_end_offset": 6777,
+          "scope_start_line": 57,
+          "scope_end_line": 146
+        }
+      ],
+      "sequence_wave": 1,
+      "order_status": "Needs confirmation \u2014 no proven prerequisites; no relative priority implied",
+      "priority": {
+        "scope": "possible production candidates",
+        "order": 1,
+        "tied": true,
+        "label": "Priority 1 \u2014 tied; relative priority needs confirmation",
+        "reason": "Known classical public-key algorithm with an identifiable signature purpose.No directly associated endpoint annotation was detected; this is not evidence of no exposure.",
+        "evidence_key": [
+          0,
+          1
+        ],
+        "effective_key": [
+          0,
+          1
+        ],
+        "endpoint_clues": [],
+        "quantum_relevance": "classical public-key candidate",
+        "production_evidence": "Application source path only; deployed execution is unverified.",
+        "confidence": "provisional source evidence; deployment and business priority unverified",
+        "confirmations_needed": [
+          "Confirm deployed execution and asset ownership.",
+          "Confirm actual algorithm, purpose and provider.",
+          "Confirm endpoint reachability, authentication and deployment configuration.",
+          "Confirm runtime dependencies and compatibility before rollout.",
+          "Supply verified retention, criticality, exposure and effort only if using the optional QES planner."
+        ]
+      }
+    },
+    {
+      "task_id": "M015",
+      "path": "jenkins-master/core/src/test/java/jenkins/security/RSADigitalSignatureConfidentialKeyTest.java",
+      "context": "test",
+      "kind": "migration candidate",
+      "scope_action": "Confirm fixture purpose and maintain coverage for both legacy and migrated behavior; this is not a production vulnerability.",
+      "title": "Signature: SHA256withRSA",
+      "algorithms": [
+        "SHA256withRSA"
+      ],
+      "purpose": "signature",
+      "purpose_confidence": "high for API purpose; runtime use unverified",
+      "purpose_evidence": "Signature.getInstance is a signing/verification API.",
+      "replacement": "Evaluate ML-DSA or SLH-DSA only where the signature protocol and all verifiers support it; no direct string substitution.",
+      "components_to_change": [
+        "Review and adapt these evidenced components: jenkins-master/core/src/test/java/jenkins/security/RSADigitalSignatureConfidentialKeyTest.java:50 (Signature, method Needs confirmation)",
+        "Update the evidenced signature creation/verification calls and their key-loading interfaces.",
+        "Version signature encodings and coordinate signing and verifying consumers."
+      ],
+      "compatibility_checks": [
+        "Confirm fixture purpose and maintain coverage for both legacy and migrated behavior; this is not a production vulnerability.",
+        "Confirm deployed provider/library version, supported parameters and peer compatibility.",
+        "Confirm ownership, key storage/rotation, protocol or serialized-format constraints and rollback policy."
+      ],
+      "validation_tests": [
+        "Add regression coverage for jenkins-master/core/src/test/java/jenkins/security/RSADigitalSignatureConfidentialKeyTest.java:50 (Signature, method Needs confirmation). Establish current behavior before changing these calls.",
+        "Sign and verify representative payloads with the proposed provider; reject modified payloads, signatures and wrong keys.",
+        "Test existing signature verification during transition, unsupported algorithm rejection, key rotation, payload sizes and latency."
+      ],
+      "dependencies": [],
+      "dependency_evidence": [],
+      "qes": "Needs confirmation",
+      "target_date": "Needs confirmation",
+      "inventory_status": "Needs confirmation \u2014 verify deployed assets, exposure, retention, criticality, lead time, effort, capacity and dependencies.",
+      "evidence": [
+        {
+          "finding_id": "F0042",
+          "path": "jenkins-master/core/src/test/java/jenkins/security/RSADigitalSignatureConfidentialKeyTest.java",
+          "line": 50,
+          "algorithm": "SHA256withRSA",
+          "api": "Signature",
+          "snippet": "49: \n50:         Signature sig = Signature.getInstance(\"SHA256withRSA\");\n51:         sig.initVerify(key.getPublicKey());\n52:         sig.update(plainText.getBytes(StandardCharsets.UTF_8));",
+          "snippet_start_line": 49,
+          "enclosing_method": null,
+          "context_confidence": "Needs confirmation",
+          "receiver": "sig",
+          "endpoint_clues": [],
+          "source_offset": 1854,
+          "scope_start_offset": 0,
+          "scope_end_offset": 2077,
+          "scope_start_line": 1,
+          "scope_end_line": 58
+        }
+      ],
+      "sequence_wave": 1,
+      "order_status": "Needs confirmation \u2014 no proven prerequisites; no relative priority implied",
+      "priority": {
+        "scope": "tests",
+        "order": 1,
+        "tied": false,
+        "label": "Priority 1 \u2014 provisional",
+        "reason": "Known classical public-key algorithm with an identifiable signature purpose.No directly associated endpoint annotation was detected; this is not evidence of no exposure.",
+        "evidence_key": [
+          0,
+          1
+        ],
+        "effective_key": [
+          0,
+          1
+        ],
+        "endpoint_clues": [],
+        "quantum_relevance": "classical public-key candidate",
+        "production_evidence": "Test/educational path; not a confirmed production asset.",
+        "confidence": "provisional source evidence; deployment and business priority unverified",
+        "confirmations_needed": [
+          "Confirm deployed execution and asset ownership.",
+          "Confirm actual algorithm, purpose and provider.",
+          "Confirm endpoint reachability, authentication and deployment configuration.",
+          "Confirm runtime dependencies and compatibility before rollout.",
+          "Supply verified retention, criticality, exposure and effort only if using the optional QES planner."
+        ]
+      }
+    },
+    {
+      "task_id": "M016",
+      "path": "jenkins-master/test/src/test/java/hudson/model/UsageStatisticsTest.java",
+      "context": "test",
+      "kind": "resolve evidence",
+      "scope_action": "Confirm fixture purpose and maintain coverage for both legacy and migrated behavior; this is not a production vulnerability.",
+      "title": "Key lifecycle: RSA",
+      "algorithms": [
+        "RSA"
+      ],
+      "purpose": "key lifecycle",
+      "purpose_confidence": "low for final key purpose",
+      "purpose_evidence": "KeyFactory creates or loads keys; signing versus key establishment is not established.",
+      "replacement": "Needs confirmation \u2014 establish the key\u2019s signing or key-establishment role before selecting a replacement.",
+      "components_to_change": [
+        "Review and adapt these evidenced components: jenkins-master/test/src/test/java/hudson/model/UsageStatisticsTest.java:113 (KeyFactory, method Needs confirmation)",
+        "Trace consumers of the evidenced key generation/loading calls.",
+        "After purpose confirmation, plan compatible generation, import/export, storage and rotation."
+      ],
+      "compatibility_checks": [
+        "Confirm fixture purpose and maintain coverage for both legacy and migrated behavior; this is not a production vulnerability.",
+        "Confirm deployed provider/library version, supported parameters and peer compatibility.",
+        "Confirm ownership, key storage/rotation, protocol or serialized-format constraints and rollback policy."
+      ],
+      "validation_tests": [
+        "Add regression coverage for jenkins-master/test/src/test/java/hudson/model/UsageStatisticsTest.java:113 (KeyFactory, method Needs confirmation). Establish current behavior before changing these calls.",
+        "Test key generation/import/export and error handling with the chosen provider after role confirmation.",
+        "Regression-test every confirmed key consumer and historical data/signatures."
+      ],
+      "dependencies": [],
+      "dependency_evidence": [],
+      "qes": "Needs confirmation",
+      "target_date": "Needs confirmation",
+      "inventory_status": "Needs confirmation \u2014 verify deployed assets, exposure, retention, criticality, lead time, effort, capacity and dependencies.",
+      "evidence": [
+        {
+          "finding_id": "F0043",
+          "path": "jenkins-master/test/src/test/java/hudson/model/UsageStatisticsTest.java",
+          "line": 113,
+          "algorithm": "RSA",
+          "api": "KeyFactory",
+          "snippet": "112: \n113:         KeyFactory keyFactory = KeyFactory.getInstance(\"RSA\");\n114:         RSAPrivateKey priv = (RSAPrivateKey) keyFactory.generatePrivate(new PKCS8EncodedKeySpec(Util.fromHexString(privateKey)));\n115: ",
+          "snippet_start_line": 112,
+          "enclosing_method": null,
+          "context_confidence": "Needs confirmation",
+          "receiver": "keyFactory",
+          "endpoint_clues": [],
+          "source_offset": 5218,
+          "scope_start_offset": 0,
+          "scope_end_offset": 9601,
+          "scope_start_line": 1,
+          "scope_end_line": 201
+        }
+      ],
+      "sequence_wave": 1,
+      "order_status": "Needs confirmation \u2014 no proven prerequisites; no relative priority implied",
+      "priority": {
+        "scope": "tests",
+        "order": 2,
+        "tied": false,
+        "label": "Priority 2 \u2014 provisional",
+        "reason": "Known classical key material, but its final use needs investigation.No directly associated endpoint annotation was detected; this is not evidence of no exposure.",
+        "evidence_key": [
+          1,
+          1
+        ],
+        "effective_key": [
+          1,
+          1
+        ],
+        "endpoint_clues": [],
+        "quantum_relevance": "classical public-key candidate",
+        "production_evidence": "Test/educational path; not a confirmed production asset.",
+        "confidence": "provisional source evidence; deployment and business priority unverified",
+        "confirmations_needed": [
+          "Confirm deployed execution and asset ownership.",
+          "Confirm actual algorithm, purpose and provider.",
+          "Confirm endpoint reachability, authentication and deployment configuration.",
+          "Confirm runtime dependencies and compatibility before rollout.",
+          "Supply verified retention, criticality, exposure and effort only if using the optional QES planner."
+        ]
+      }
+    }
+  ],
+  "priority_order": {
+    "method": "Source-only policy v1: keep scopes separate. Within each scope, known classical public-key operations with an identifiable purpose precede key-lifecycle investigation, while unresolved algorithms remain unranked pending confirmation. Within the same class, directly annotated endpoint methods precede calls without that clue. These are investigation/migration preparation priorities, not measured risk. Promote prerequisites to the earliest dependent tier and order them first. Equal evidence stays tied. Filenames and occurrence counts never break ties. No criticality, retention, internet exposure, effort, QES or dates are inferred.",
+    "confirmed_production_count": 0,
+    "production_status": "No confirmed production PQ migration candidates",
+    "confirmation_note": "A source ZIP alone cannot confirm production deployment. Possible candidates are provisional; empty confirmed scope is not a safety verdict.",
+    "configuration_clues": [],
+    "configuration_note": "Configuration clues are archive-level context only. No link to a particular task or effective deployment is established, so they do not increase priority."
+  },
+  "scope_counts": {
+    "application/config; deployment unverified": 14,
+    "test": 2
+  },
+  "note": "Work packages group same-file, same-family, same-purpose findings. Deployment and asset boundaries need confirmation. Lessons/examples/tests are separate from production candidates. QES and dates require verified inventory; use the existing CSV planner.",
+  "training_application": false,
+  "ordering": "Only evidenced direct local key flow creates prerequisite edges. Cross-file calls, aliases, dynamic dispatch and external dependencies need confirmation."
+}

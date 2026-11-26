@@ -1,0 +1,10 @@
+id,type,proto,alg,X,expo,src,vendor,rt,kind,c,crit,deps,finding_id,observed_algorithm,source_path,source_line,context,review_status
+5,,,,,,,,,,,,,F0006,<dynamic>,dhis2-core-master/dhis-2/dhis-services/dhis-service-core/src/main/java/org/hisp/dhis/security/oidc/DhisCustomAuthorizationRequestResolver.java,172,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+8,,,,,,,,,,,,,F0009,RSA,dhis2-core-master/dhis-2/dhis-services/dhis-service-core/src/test/java/org/hisp/dhis/security/oidc/DhisAuthorizationCodeTokenResponseClientTest.java,172,test,REVIEW_REQUIRED; not a validated asset
+12,,,,,,,,,,,,,F0013,RSA,dhis2-core-master/dhis-2/dhis-test-web-api/src/test/java/org/hisp/dhis/webapi/controller/security/DcrControllerTest.java,831,test,REVIEW_REQUIRED; not a validated asset
+17,,,,,,,,,,,,,F0018,RSA,dhis2-core-master/dhis-2/dhis-test-web-api/src/test/java/org/hisp/dhis/webapi/security/utils/KeyGeneratorUtils.java,62,test,REVIEW_REQUIRED; not a validated asset
+18,,,,,,,,,,,,,F0019,EC,dhis2-core-master/dhis-2/dhis-test-web-api/src/test/java/org/hisp/dhis/webapi/security/utils/KeyGeneratorUtils.java,100,test,REVIEW_REQUIRED; not a validated asset
+19,,,,,,,,,,,,,F0020,RSA,dhis2-core-master/dhis-2/dhis-test-web-api/src/test/java/org/hisp/dhis/webapi/security/utils/TestKeys.java,58,test,REVIEW_REQUIRED; not a validated asset
+20,,,,,,,,,,,,,F0021,EC,dhis2-core-master/dhis-2/dhis-test-web-api/src/test/java/org/hisp/dhis/webapi/security/utils/TestKeys.java,162,test,REVIEW_REQUIRED; not a validated asset
+21,,,,,,,,,,,,,F0022,<dynamic>,dhis2-core-master/dhis-2/dhis-web-api/src/main/java/org/hisp/dhis/webapi/filter/SessionIdFilter.java,111,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+22,,,,,,,,,,,,,F0023,RSA,dhis2-core-master/dhis-2/dhis-web-api/src/main/java/org/hisp/dhis/webapi/security/config/AuthorizationServerConfig.java,389,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset

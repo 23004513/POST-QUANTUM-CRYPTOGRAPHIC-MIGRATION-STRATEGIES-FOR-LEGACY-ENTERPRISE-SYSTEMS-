@@ -1,0 +1,272 @@
+{
+  "scanner_version": "1.0",
+  "archive": "hapifhir/hapi-fhir-jpaserver-starter@8db622874c2d.zip",
+  "sha256": "6148f35d38890582f30ed1944cfaaca426681a2d941d4de5792a80145c3ee8e1",
+  "verdict": "INSUFFICIENT_EVIDENCE",
+  "quantum_crackability": "UNKNOWN_FROM_SOURCE_SCAN",
+  "potential_public_key_occurrences": 0,
+  "quantum_safe_certified": false,
+  "migration_feasibility": "NOT_ESTABLISHED_BY_STATIC_SCAN",
+  "training_application": false,
+  "files_scanned": 149,
+  "java_files_scanned": 109,
+  "counts_by_category": {},
+  "counts_by_context": {},
+  "findings": [],
+  "skipped_files": [
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/.dockerignore",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/.editorconfig",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/.gitignore",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/.vscode/launch.json",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/.vscode/settings.json",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/AGENTS.md",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/Dockerfile",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/LICENSE",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/build-docker-image.bat",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/build-docker-image.sh",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/charts/hapi-fhir-jpaserver/.helmignore",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/charts/hapi-fhir-jpaserver/Chart.lock",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/charts/hapi-fhir-jpaserver/README.md.gotmpl",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/charts/hapi-fhir-jpaserver/templates/NOTES.txt",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/charts/hapi-fhir-jpaserver/templates/_helpers.tpl",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/configs/app/index.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/custom/about.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/custom/logo.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/custom/welcome.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/docker-build.bat",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/src/main/resources/mdm-rules.json",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/src/main/webapp/WEB-INF/templates/about.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/src/main/webapp/WEB-INF/templates/tmpl-banner.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/src/main/webapp/WEB-INF/templates/tmpl-footer.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/src/main/webapp/WEB-INF/templates/tmpl-home-welcome.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/src/main/webapp/WEB-INF/xsd/javaee_6.xsd",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/src/main/webapp/WEB-INF/xsd/jsp_2_2.xsd",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/src/main/webapp/WEB-INF/xsd/web-app_3_0.xsd",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/src/main/webapp/WEB-INF/xsd/web-common_3_0.xsd",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/src/main/webapp/WEB-INF/xsd/xml.xsd",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/src/main/webapp/img/favicon.ico",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/src/main/webapp/img/sample-logo.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/src/main/webapp/js/moment-with-locales.min.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/src/test/resources/dstu3/EXM104/EXM104_FHIR3-8.1.000-bundle.json",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/src/test/resources/dstu3/EXM104/EXM104_FHIR3-8.1.000-files/library-deps-EXM104_FHIR3-8.1.000-bundle.json",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/src/test/resources/dstu3/EXM104/EXM104_FHIR3-8.1.000-files/measure-EXM104_FHIR3-8.1.000.json",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/src/test/resources/dstu3/EXM104/EXTRA/library-EXM104_FHIR3-8.1.000.json",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/src/test/resources/dstu3/EXM104/EXTRA/measurereport-denom-EXM104_FHIR3-8.1.000-expectedresults.json",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/src/test/resources/dstu3/EXM104/EXTRA/measurereport-numer-EXM104_FHIR3-8.1.000-expectedresults.json",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/src/test/resources/dstu3/EXM104/EXTRA/tests-denom-EXM104_FHIR3-bundle.json",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/src/test/resources/dstu3/EXM104/EXTRA/tests-numer-EXM104_FHIR3-bundle.json",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/src/test/resources/dstu3/EXM104/EXTRA/valuesets-EXM104_FHIR3-8.1.000-bundle.json",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/src/test/resources/mcp/hello-patient-request.json",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/src/test/resources/mcp/mcp-hookContext-object.json",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/src/test/resources/mcp/mpc-prefetch-object.json",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/src/test/resources/r4/CareGaps/BreastCancerScreeningFHIR-bundle.json",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/src/test/resources/r4/CareGaps/authreporter-bundle.json",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/src/test/resources/r4/CareGaps/numer-EXM125-patient.json",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/src/test/resources/r4/EXM104/EXM104-8.2.000-bundle.json",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/src/test/resources/r4/EXM130/EXM130-7.3.000-bundle.json",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/src/test/resources/r4/EXM349/EXM349-2.10.000-bundle.json.manuallyeditedtoremovesupplementaldata",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/src/test/resources/r4/HelloWorld-Bundle.json",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/src/test/resources/r4/opioidcds-10-order-sign-bundle.json",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/src/test/smoketest/SMOKE_TEST.md",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/src/test/smoketest/http-client.env.json",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/src/test/smoketest/plain_server.http",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/src/test/smoketest/smoketestfiles/patient_batch_create.json",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/src/test/smoketest/smoketestfiles/patient_create.json",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/src/test/smoketest/smoketestfiles/patient_patch.json",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/src/test/smoketest/smoketestfiles/patient_process_message.json",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "hapi-fhir-jpaserver-starter-8db622874c2d1e3d26fe636978e00d77b75c0d2b/src/test/smoketest/smoketestfiles/patient_update.json",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    }
+  ],
+  "limitations": [
+    "Pattern-based Java/config triage; no dataflow or call-graph analysis.",
+    "No application execution, dependency resolution, binary/keystore inspection or live TLS test.",
+    "Dynamic algorithms, indirect calls, other languages and external services may be missed.",
+    "Findings are source occurrences, not distinct deployed assets.",
+    "Absence of a detected issue or presence of a PQC reference is not proof of security.",
+    "Archive contents are input data, never instructions to execute."
+  ],
+  "source_repository": "https://github.com/hapifhir/hapi-fhir-jpaserver-starter",
+  "source_commit": "8db622874c2d1e3d26fe636978e00d77b75c0d2b"
+}

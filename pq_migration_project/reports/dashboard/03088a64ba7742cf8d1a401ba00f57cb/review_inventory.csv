@@ -1,0 +1,28 @@
+id,type,proto,alg,X,expo,src,vendor,rt,kind,c,crit,deps,finding_id,observed_algorithm,source_path,source_line,context,review_status
+3,,,,,,,,,,,,,F0004,DH,jenkins-master/core/src/main/java/hudson/cli/Connection.java,168,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+4,,,,,,,,,,,,,F0005,DH,jenkins-master/core/src/main/java/hudson/cli/Connection.java,174,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+5,,,,,,,,,,,,,F0006,DH,jenkins-master/core/src/main/java/hudson/cli/Connection.java,176,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+6,,,,,,,,,,,,,F0007,DH,jenkins-master/core/src/main/java/hudson/cli/Connection.java,178,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+7,,,,,,,,,,,,,F0008,DH,jenkins-master/core/src/main/java/hudson/cli/Connection.java,186,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+8,,,,,,,,,,,,,F0009,<dynamic>,jenkins-master/core/src/main/java/hudson/cli/Connection.java,200,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+9,,,,,,,,,,,,,F0010,<dynamic>,jenkins-master/core/src/main/java/hudson/cli/Connection.java,204,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+10,,,,,,,,,,,,,F0011,<dynamic>,jenkins-master/core/src/main/java/hudson/cli/Connection.java,249,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+11,,,,,,,,,,,,,F0012,<dynamic>,jenkins-master/core/src/main/java/hudson/cli/Connection.java,262,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+12,,,,,,,,,,,,,F0013,<dynamic>,jenkins-master/core/src/main/java/hudson/cli/Connection.java,265,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+19,,,,,,,,,,,,,F0020,RSA,jenkins-master/core/src/main/java/hudson/model/UsageStatistics.java,136,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+20,,,,,,,,,,,,,F0021,<dynamic>,jenkins-master/core/src/main/java/hudson/model/UsageStatistics.java,256,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+21,,,,,,,,,,,,,F0022,RSA,jenkins-master/core/src/main/java/hudson/model/UsageStatistics.java,308,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+23,,,,,,,,,,,,,F0024,<dynamic>,jenkins-master/core/src/main/java/hudson/security/HudsonPrivateSecurityRealm.java,1101,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+26,,,,,,,,,,,,,F0027,<dynamic>,jenkins-master/core/src/main/java/hudson/util/Protector.java,101,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+27,,,,,,,,,,,,,F0028,<dynamic>,jenkins-master/core/src/main/java/hudson/util/Secret.java,238,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+28,,,,,,,,,,,,,F0029,<dynamic>,jenkins-master/core/src/main/java/hudson/util/Secret.java,239,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+29,,,,,,,,,,,,,F0030,<dynamic>,jenkins-master/core/src/main/java/jenkins/security/HMACConfidentialKey.java,118,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+30,,,,,,,,,,,,,F0031,<dynamic>,jenkins-master/core/src/main/java/jenkins/security/HMACConfidentialKey.java,134,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+31,,,,,,,,,,,,,F0032,RSA,jenkins-master/core/src/main/java/jenkins/security/RSAConfidentialKey.java,81,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+32,,,,,,,,,,,,,F0033,RSA,jenkins-master/core/src/main/java/jenkins/security/RSAConfidentialKey.java,88,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+33,,,,,,,,,,,,,F0034,<dynamic>,jenkins-master/core/src/main/java/jenkins/security/RSADigitalSignatureConfidentialKey.java,53,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+34,,,,,,,,,,,,,F0035,<dynamic>,jenkins-master/core/src/main/java/jenkins/security/apitoken/ApiTokenStore.java,252,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+36,,,,,,,,,,,,,F0037,SHA512withRSA,jenkins-master/core/src/main/java/jenkins/util/JSONSignatureValidator.java,100,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+38,,,,,,,,,,,,,F0039,SHA1withRSA,jenkins-master/core/src/main/java/jenkins/util/JSONSignatureValidator.java,121,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+41,,,,,,,,,,,,,F0042,SHA256withRSA,jenkins-master/core/src/test/java/jenkins/security/RSADigitalSignatureConfidentialKeyTest.java,50,test,REVIEW_REQUIRED; not a validated asset
+42,,,,,,,,,,,,,F0043,RSA,jenkins-master/test/src/test/java/hudson/model/UsageStatisticsTest.java,113,test,REVIEW_REQUIRED; not a validated asset

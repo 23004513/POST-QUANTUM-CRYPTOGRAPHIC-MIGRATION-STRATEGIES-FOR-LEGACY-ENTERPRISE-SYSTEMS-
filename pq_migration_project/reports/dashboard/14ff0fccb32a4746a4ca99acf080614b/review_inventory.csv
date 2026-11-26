@@ -1,0 +1,14 @@
+id,type,proto,alg,X,expo,src,vendor,rt,kind,c,crit,deps,finding_id,observed_algorithm,source_path,source_line,context,review_status
+0,,,,,,,,,,,,,F0001,RSA,WebGoat-main/src/it/java/org/owasp/webgoat/integration/JWTLessonIntegrationTest.java,252,test,REVIEW_REQUIRED; not a validated asset
+2,,,,,,,,,,,,,F0003,RSA,WebGoat-main/src/main/java/org/owasp/webgoat/lessons/cryptography/CryptoUtil.java,39,lesson/example,REVIEW_REQUIRED; not a validated asset
+3,,,,,,,,,,,,,F0004,SHA256withRSA,WebGoat-main/src/main/java/org/owasp/webgoat/lessons/cryptography/CryptoUtil.java,67,lesson/example,REVIEW_REQUIRED; not a validated asset
+4,,,,,,,,,,,,,F0005,SHA256withRSA,WebGoat-main/src/main/java/org/owasp/webgoat/lessons/cryptography/CryptoUtil.java,96,lesson/example,REVIEW_REQUIRED; not a validated asset
+5,,,,,,,,,,,,,F0006,RSA,WebGoat-main/src/main/java/org/owasp/webgoat/lessons/cryptography/CryptoUtil.java,144,lesson/example,REVIEW_REQUIRED; not a validated asset
+7,,,,,,,,,,,,,F0008,<dynamic>,WebGoat-main/src/main/java/org/owasp/webgoat/lessons/cryptography/HashingAssignment.java,84,lesson/example,REVIEW_REQUIRED; not a validated asset
+14,,,,,,,,,,,,,F0015,EC,WebGoat-main/src/main/java/org/owasp/webgoat/lessons/webauthn/VirtualAuthenticator.java,48,lesson/example,REVIEW_REQUIRED; not a validated asset
+15,,,,,,,,,,,,,F0016,SHA256withECDSA,WebGoat-main/src/main/java/org/owasp/webgoat/lessons/webauthn/VirtualAuthenticator.java,165,lesson/example,REVIEW_REQUIRED; not a validated asset
+17,,,,,,,,,,,,,F0018,EC,WebGoat-main/src/main/java/org/owasp/webgoat/lessons/webauthn/WebAuthnSupport.java,290,lesson/example,REVIEW_REQUIRED; not a validated asset
+18,,,,,,,,,,,,,F0019,Ed25519,WebGoat-main/src/main/java/org/owasp/webgoat/lessons/webauthn/WebAuthnSupport.java,298,lesson/example,REVIEW_REQUIRED; not a validated asset
+19,,,,,,,,,,,,,F0020,RSA,WebGoat-main/src/main/java/org/owasp/webgoat/lessons/webauthn/WebAuthnSupport.java,303,lesson/example,REVIEW_REQUIRED; not a validated asset
+20,,,,,,,,,,,,,F0021,<dynamic>,WebGoat-main/src/main/java/org/owasp/webgoat/lessons/webauthn/WebAuthnSupport.java,316,lesson/example,REVIEW_REQUIRED; not a validated asset
+22,,,,,,,,,,,,,F0023,RSA,WebGoat-main/src/test/java/org/owasp/webgoat/lessons/jwt/claimmisuse/JWTHeaderJKUEndpointTest.java,51,test,REVIEW_REQUIRED; not a validated asset

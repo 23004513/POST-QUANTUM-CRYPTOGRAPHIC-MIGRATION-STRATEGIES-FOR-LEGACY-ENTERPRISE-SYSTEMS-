@@ -1,0 +1,1633 @@
+{
+  "scanner_version": "1.0",
+  "archive": "jpos/jpos@refs/heads/main.zip",
+  "sha256": "497a50bd9c363570b10941aac35a83461fee62e6875a2b311a3e5fc4b41f7359",
+  "verdict": "REVIEW_REQUIRED",
+  "quantum_crackability": "UNKNOWN_FROM_SOURCE_SCAN",
+  "potential_public_key_occurrences": 1,
+  "quantum_safe_certified": false,
+  "migration_feasibility": "NOT_ESTABLISHED_BY_STATIC_SCAN",
+  "training_application": false,
+  "files_scanned": 1249,
+  "java_files_scanned": 1172,
+  "counts_by_category": {
+    "classical-crypto-review": 12,
+    "hash/mac/key-review": 5,
+    "unresolved": 6,
+    "public-key-review": 1
+  },
+  "counts_by_context": {
+    "application/config; deployment unverified": 16,
+    "test": 8
+  },
+  "findings": [
+    {
+      "path": "jPOS-main/jpos/src/main/java/org/jpos/iso/filter/MD5Filter.java",
+      "line": 100,
+      "context": "application/config; deployment unverified",
+      "api": "MessageDigest",
+      "algorithm": "MD5",
+      "category": "classical-crypto-review",
+      "recommendation": "Review existing classical weaknesses first; PQ migration does not fix insecure modes or weak hashes.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0001"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/java/org/jpos/q2/Q2.java",
+      "line": 1110,
+      "context": "application/config; deployment unverified",
+      "api": "Cipher",
+      "algorithm": "DES",
+      "category": "classical-crypto-review",
+      "recommendation": "Review existing classical weaknesses first; PQ migration does not fix insecure modes or weak hashes.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0002"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/java/org/jpos/q2/Q2.java",
+      "line": 1380,
+      "context": "application/config; deployment unverified",
+      "api": "MessageDigest",
+      "algorithm": "SHA-1",
+      "category": "classical-crypto-review",
+      "recommendation": "Review existing classical weaknesses first; PQ migration does not fix insecure modes or weak hashes.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0003"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/java/org/jpos/q2/install/ModuleUtils.java",
+      "line": 120,
+      "context": "application/config; deployment unverified",
+      "api": "MessageDigest",
+      "algorithm": "SHA-256",
+      "category": "hash/mac/key-review",
+      "recommendation": "Verify purpose, parameters and key handling; this reference alone does not establish security.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0004"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/java/org/jpos/security/SensitiveString.java",
+      "line": 80,
+      "context": "application/config; deployment unverified",
+      "api": "KeyGenerator",
+      "algorithm": "AES",
+      "category": "hash/mac/key-review",
+      "recommendation": "Verify purpose, parameters and key handling; this reference alone does not establish security.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0005"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/java/org/jpos/security/SensitiveString.java",
+      "line": 87,
+      "context": "application/config; deployment unverified",
+      "api": "Cipher",
+      "algorithm": "<dynamic>",
+      "category": "unresolved",
+      "recommendation": "Resolve the algorithm expression and provider at runtime.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0006"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/java/org/jpos/security/SensitiveString.java",
+      "line": 104,
+      "context": "application/config; deployment unverified",
+      "api": "Cipher",
+      "algorithm": "<dynamic>",
+      "category": "unresolved",
+      "recommendation": "Resolve the algorithm expression and provider at runtime.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0007"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/java/org/jpos/security/jceadapter/JCEHandler.java",
+      "line": 77,
+      "context": "application/config; deployment unverified",
+      "api": "KeyGenerator",
+      "algorithm": "<dynamic>",
+      "category": "unresolved",
+      "recommendation": "Resolve the algorithm expression and provider at runtime.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0008"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/java/org/jpos/security/jceadapter/JCEHandler.java",
+      "line": 79,
+      "context": "application/config; deployment unverified",
+      "api": "KeyGenerator",
+      "algorithm": "<dynamic>",
+      "category": "unresolved",
+      "recommendation": "Resolve the algorithm expression and provider at runtime.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0009"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/java/org/jpos/security/jceadapter/JCEHandler.java",
+      "line": 281,
+      "context": "application/config; deployment unverified",
+      "api": "Cipher",
+      "algorithm": "<dynamic>",
+      "category": "unresolved",
+      "recommendation": "Resolve the algorithm expression and provider at runtime.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0010"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/java/org/jpos/security/jceadapter/JCEHandler.java",
+      "line": 336,
+      "context": "application/config; deployment unverified",
+      "api": "Mac",
+      "algorithm": "<dynamic>",
+      "category": "unresolved",
+      "recommendation": "Resolve the algorithm expression and provider at runtime.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0011"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/java/org/jpos/security/jceadapter/JCESecurityModule.java",
+      "line": 133,
+      "context": "application/config; deployment unverified",
+      "api": "MessageDigest",
+      "algorithm": "SHA-1",
+      "category": "classical-crypto-review",
+      "recommendation": "Review existing classical weaknesses first; PQ migration does not fix insecure modes or weak hashes.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0012"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/java/org/jpos/security/jceadapter/JCESecurityModule.java",
+      "line": 3255,
+      "context": "application/config; deployment unverified",
+      "api": "MessageDigest",
+      "algorithm": "SHA",
+      "category": "hash/mac/key-review",
+      "recommendation": "Verify purpose, parameters and key handling; this reference alone does not establish security.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0013"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/java/org/jpos/space/MD5Template.java",
+      "line": 71,
+      "context": "application/config; deployment unverified",
+      "api": "MessageDigest",
+      "algorithm": "MD5",
+      "category": "classical-crypto-review",
+      "recommendation": "Review existing classical weaknesses first; PQ migration does not fix insecure modes or weak hashes.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0014"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/java/org/jpos/util/PGPHelper.java",
+      "line": 245,
+      "context": "application/config; deployment unverified",
+      "api": "Mac",
+      "algorithm": "HmacSHA256",
+      "category": "hash/mac/key-review",
+      "recommendation": "Verify purpose, parameters and key handling; this reference alone does not establish security.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0015"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/java/org/jpos/util/PGPHelper.java",
+      "line": 648,
+      "context": "application/config; deployment unverified",
+      "api": "MessageDigest",
+      "algorithm": "SHA-1",
+      "category": "classical-crypto-review",
+      "recommendation": "Review existing classical weaknesses first; PQ migration does not fix insecure modes or weak hashes.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0016"
+    },
+    {
+      "path": "jPOS-main/jpos/src/test/java/org/jpos/security/jceadapter/JCESecurityModuleTest.java",
+      "line": 2627,
+      "context": "test",
+      "api": "KeyPairGenerator",
+      "algorithm": "RSA",
+      "category": "public-key-review",
+      "recommendation": "Classical public-key reference: review role and parameters. Evaluate ML-DSA/SLH-DSA for signatures or a supported ML-KEM-based key-establishment protocol; these are not drop-in replacements.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0017"
+    },
+    {
+      "path": "jPOS-main/jpos/src/test/java/org/jpos/security/jceadapter/JCESecurityModuleTest.java",
+      "line": 2693,
+      "context": "test",
+      "api": "MessageDigest",
+      "algorithm": "SHA-1",
+      "category": "classical-crypto-review",
+      "recommendation": "Review existing classical weaknesses first; PQ migration does not fix insecure modes or weak hashes.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0018"
+    },
+    {
+      "path": "jPOS-main/jpos/src/test/java/org/jpos/security/jceadapter/JCESecurityModuleTest.java",
+      "line": 2929,
+      "context": "test",
+      "api": "MessageDigest",
+      "algorithm": "SHA-1",
+      "category": "classical-crypto-review",
+      "recommendation": "Review existing classical weaknesses first; PQ migration does not fix insecure modes or weak hashes.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0019"
+    },
+    {
+      "path": "jPOS-main/jpos/src/test/java/org/jpos/security/jceadapter/JCESecurityModuleTest.java",
+      "line": 3134,
+      "context": "test",
+      "api": "MessageDigest",
+      "algorithm": "SHA-1",
+      "category": "classical-crypto-review",
+      "recommendation": "Review existing classical weaknesses first; PQ migration does not fix insecure modes or weak hashes.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0020"
+    },
+    {
+      "path": "jPOS-main/jpos/src/test/java/org/jpos/security/jceadapter/JCESecurityModuleTest.java",
+      "line": 3297,
+      "context": "test",
+      "api": "MessageDigest",
+      "algorithm": "SHA-1",
+      "category": "classical-crypto-review",
+      "recommendation": "Review existing classical weaknesses first; PQ migration does not fix insecure modes or weak hashes.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0021"
+    },
+    {
+      "path": "jPOS-main/jpos/src/test/java/org/jpos/security/jceadapter/JCESecurityModuleTest.java",
+      "line": 3323,
+      "context": "test",
+      "api": "MessageDigest",
+      "algorithm": "SHA-1",
+      "category": "classical-crypto-review",
+      "recommendation": "Review existing classical weaknesses first; PQ migration does not fix insecure modes or weak hashes.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0022"
+    },
+    {
+      "path": "jPOS-main/jpos/src/test/java/org/jpos/security/jceadapter/JCESecurityModuleTest.java",
+      "line": 3486,
+      "context": "test",
+      "api": "MessageDigest",
+      "algorithm": "SHA-1",
+      "category": "classical-crypto-review",
+      "recommendation": "Review existing classical weaknesses first; PQ migration does not fix insecure modes or weak hashes.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0023"
+    },
+    {
+      "path": "jPOS-main/jpos/src/test/java/org/jpos/securitytest/harness/DeterministicSeeds.java",
+      "line": 33,
+      "context": "test",
+      "api": "MessageDigest",
+      "algorithm": "SHA-256",
+      "category": "hash/mac/key-review",
+      "recommendation": "Verify purpose, parameters and key handling; this reference alone does not establish security.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0024"
+    }
+  ],
+  "skipped_files": [
+    {
+      "path": "jPOS-main/.gitattributes",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/.gitignore",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/.justfile",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/.sdkmanrc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/.travis/update-gh-pages.sh",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/AGENTS.md",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/CODE_OF_CONDUCT.md",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/CONTRIBUTING.md",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/COPYRIGHT",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/CREDITS",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/GOVERNANCE.md",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/KEYS",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/LICENSE",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/MAINTAINERS.md",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/SECURITY-RESOURCES.md",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/SECURITY.md",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/THREAT-MODELING.md",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/VERSION",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/build.gradle",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/build.gradle",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/buildSrc/build.gradle",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/buildSrc/src/main/groovy/org/jpos/buildtools/docs/Docbook.groovy",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/buildSrc/src/main/groovy/org/jpos/buildtools/docs/DocbookHtml.groovy",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/buildSrc/src/main/groovy/org/jpos/buildtools/docs/DocbookPdf.groovy",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/settings.gradle",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/appendix/getting_involved.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/appendix/license.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch01/about.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch01/building.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch01/directory_structure.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch01/downloading.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch01/intro.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch01/iso8583.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch01/license.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch01/running.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch01/using.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch02/incoming_listener.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch02/iso8583.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch02/jposiso.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch03/configuration.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch03/dirpoll.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch03/logger.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch03/nameregistrar.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch03/profiler.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch03/systemmonitor.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch03/threadpool.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch04/custom_packagers.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch04/genericpackager.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch05/channel_filters.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch05/channel_pool.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch05/intro.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch05/loopback.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch05/ssl_channels.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch05/tcpip_channels.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch06/intro.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch06/jdbm_space.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch06/je_space.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch06/local_space_interface.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch06/lspace.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch06/space_factory.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch06/space_interceptor.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch06/space_interface.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch06/space_tap.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch06/space_util.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch06/tspace.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch07/dynamic_classloading.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch07/embedding.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch07/intro.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch07/qbeansupport.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch07/qtest.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch07/running.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch07/running.old",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch07/shutdown.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch07/templates.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch07/writing_first_script.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch08/channel_adaptor.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch08/intro.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch08/logger-adaptor.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch08/one_shot_channel_adaptor.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch08/qmux.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch08/qserver.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch09/abort_participant.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch09/assembly_line.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch09/constants.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch09/context.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch09/context_recovery.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch09/group_selector.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch09/intro.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch09/participants/check_fields.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch09/participants/jsparticipant.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch09/participants/pause.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch09/participants/query_host.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch09/participants/select_destination.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch09/participants/send_response.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch09/participants/switch.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch09/transaction_manager.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch09/transaction_participants.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch10/cmf.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch10/intro.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/ch10/result.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/css/highlight.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/css/manual.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/MyObjectMBean.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/SpaceTap.graffle",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/SpaceTap.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/channel_adaptor.graffle",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/channel_adaptor.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/eclipse-jpos-src.gif",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/helloui.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/README",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/admon/caution.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/admon/caution.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/admon/important.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/admon/important.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/admon/note.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/admon/note.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/admon/tip.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/admon/tip.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/admon/warning.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/admon/warning.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/callouts/1.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/callouts/1.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/callouts/10.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/callouts/10.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/callouts/11.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/callouts/11.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/callouts/12.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/callouts/12.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/callouts/13.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/callouts/13.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/callouts/14.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/callouts/14.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/callouts/15.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/callouts/15.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/callouts/16.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/callouts/17.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/callouts/18.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/callouts/19.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/callouts/2.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/callouts/2.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/callouts/20.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/callouts/21.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/callouts/22.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/callouts/23.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/callouts/24.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/callouts/25.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/callouts/26.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/callouts/27.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/callouts/28.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/callouts/29.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/callouts/3.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/callouts/3.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/callouts/30.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/callouts/4.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/callouts/4.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/callouts/5.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/callouts/5.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/callouts/6.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/callouts/6.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/callouts/7.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/callouts/7.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/callouts/8.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/callouts/8.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/callouts/9.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/callouts/9.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/caution.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/example.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/home.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/important.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/next.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/note.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/prev.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/tip.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/up.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/icons/warning.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/isochannel.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/isometer.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/isomsg.graffle",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/isomsg.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/jconsole_qtest.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/jpos_cover.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/layouts.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/loglistener.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/logo.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/mate_l.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/mate_s.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/menubar.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/mux.graffle",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/mux.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/qmux.graffle",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/qmux.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/qsppanel.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/qtest_interval_jconsole.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/space-in.graffle",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/space-in.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/space-out.graffle",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/space-out.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/space-rd.graffle",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/space-rd.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/team.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/tm_abort.graffle",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/tm_abort.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/tm_abort_participant.graffle",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/tm_abort_participant.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/tm_example.graffle",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/tm_example.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/tm_no_join.graffle",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/tm_no_join.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/tm_prepared.graffle",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/tm_prepared.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/tm_sessions.graffle",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/tm_sessions.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/images/vpos.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/legal/appendix_CCLA.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/legal/appendix_CLA.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/legal/appendix_copyright.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/legal/appendix_license.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/legal/copyright.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/master.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/asciidoc/preface/preface.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/xslt/asciidoc-common.xsl",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/xslt/asciidoc-fo.xsl",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/xslt/fo.xsl",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/doc/src/xslt/html.xsl",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/dockerfiles/ubuntu_jdk8/Dockerfile",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/dockerfiles/ubuntu_trusty_jdk8/Dockerfile",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/dockerfiles/ubuntu_vivid_jdk8/Dockerfile",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/gradle/libs.versions.toml",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/gradle/wrapper/gradle-wrapper.jar",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/gradlew",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/gradlew.bat",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/.gitignore",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/LICENSE",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/build.gradle",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/dist/bin/bsh",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/dist/bin/q2",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/dist/bin/q2.bat",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/dist/bin/start",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/dist/bin/stop",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/dist/cfg/.gitignore",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/dist/cfg/demo.priv",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/dist/cfg/demo.pub",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/dist/cfg/secret.lmk",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/dist/log/.gitkeep",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/java/org/jpos/core/package.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/java/org/jpos/iso/channel/package.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/java/org/jpos/iso/filter/package.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/java/org/jpos/iso/gui/package.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/java/org/jpos/iso/package.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/java/org/jpos/iso/packager/JSONPackager.hold",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/java/org/jpos/iso/packager/package.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/java/org/jpos/security/jceadapter/package.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/java/org/jpos/security/package.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/java/org/jpos/space/package.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/java/org/jpos/transaction/package.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/java/org/jpos/ui/package.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/java/org/jpos/util/package.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/resources/JPOS_LICENSE",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/resources/LICENSEE.asc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/resources/META-INF/.pgp/pubring.asc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/resources/META-INF/modules/rkeys/3C5A171B321193A728EE33B56DB9949F437654B8",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/resources/META-INF/q2/.seed",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/resources/META-INF/services/org.jpos.core.EnvironmentProvider",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/resources/META-INF/services/org.jpos.log.LogRenderer",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/resources/org/jpos/iso/packager/generic-subtag-packager.dtd",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/resources/org/jpos/iso/packager/generic-validating-packager.dtd",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/resources/org/jpos/iso/packager/genericpackager.dtd",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/resources/org/jpos/q2/cli/CALCLUHN.man",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/resources/org/jpos/q2/cli/CLR.man",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/resources/org/jpos/q2/cli/DUMPMETRICS.man",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/resources/org/jpos/q2/cli/INSTALL.man",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/resources/org/jpos/q2/cli/MEM.man",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/resources/org/jpos/q2/cli/SHOWNR.man",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/resources/org/jpos/q2/cli/SHUTDOWN.man",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/resources/org/jpos/q2/cli/SMCONSOLE.man",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/resources/org/jpos/q2/cli/SSM.man",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/resources/org/jpos/q2/cli/TAIL.man",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/resources/org/jpos/q2/cli/TMMON.man",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/main/resources/org/jpos/q2/cli/TZCHECK.man",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/test/java/org/jpos/iso/packager/JSONPackagerTest.hold",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/test/resources/META-INF/services/org.jpos.log.AuditLogEventProvider",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/test/resources/keystore.jks",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/test/resources/org/jpos/iso/packagers/ISO87A-Field64.bin",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/test/resources/org/jpos/iso/packagers/ISO87APackager.bin",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/test/resources/org/jpos/iso/packagers/ISO87B-Field64.bin",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/test/resources/org/jpos/iso/packagers/ISO87BPackager.bin",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/test/resources/org/jpos/iso/packagers/ISO93APackager.bin",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/test/resources/org/jpos/iso/packagers/ISO93BPackager.bin",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/test/resources/org/jpos/iso/packagers/ISO93ebcdic-Custom-Img.bin",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/test/resources/org/jpos/iso/packagers/XMLPackager.bin",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/test/resources/org/jpos/iso/packagers/post.bin",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/test/resources/org/jpos/security/keys-test",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/jpos/src/test/resources/org/jpos/security/lmk-test",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/legal/alcarraz.asc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/legal/alwyn.asc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/legal/alwyn.sig.asc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/legal/apr.asc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/legal/avolpe.asc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/legal/bergert.asc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/legal/ccla-demsey.txt",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/legal/ccla-fintech.txt",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/legal/ccla-template.txt",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/legal/cla-alcarraz.txt",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/legal/cla-alwyn.txt",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/legal/cla-avolpe.txt",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/legal/cla-bergert.txt",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/legal/cla-bharavi.txt",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/legal/cla-chhil.txt",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/legal/cla-dcricco.txt",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/legal/cla-demsey.txt",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/legal/cla-dgr.txt",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/legal/cla-espaillato.txt",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/legal/cla-fernandoluizjr.txt",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/legal/cla-james.txt",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/legal/cla-rreyes.txt",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/legal/cla-salaman.txt",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/legal/cla-t-eli.txt",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/legal/cla-template.txt",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/legal/cla-vpillai.txt",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/legal/dco.txt",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/legal/dcricco.pub.asc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/legal/demsey.asc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/legal/dgr.asc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/legal/espaillato.asc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/legal/fernandoluizjr.asc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/legal/fintech.asc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/legal/james.asc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/legal/license.asc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/legal/rreyes.asc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/legal/salaman.asc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/legal/t-eli.asc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/legal/vpillai.asc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "jPOS-main/settings.gradle",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    }
+  ],
+  "limitations": [
+    "Pattern-based Java/config triage; no dataflow or call-graph analysis.",
+    "No application execution, dependency resolution, binary/keystore inspection or live TLS test.",
+    "Dynamic algorithms, indirect calls, other languages and external services may be missed.",
+    "Findings are source occurrences, not distinct deployed assets.",
+    "Absence of a detected issue or presence of a PQC reference is not proof of security.",
+    "Archive contents are input data, never instructions to execute."
+  ],
+  "source_repository": "https://github.com/jpos/jpos",
+  "source_commit": null
+}

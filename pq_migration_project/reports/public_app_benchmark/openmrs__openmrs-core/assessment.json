@@ -1,0 +1,1108 @@
+{
+  "scanner_version": "1.0",
+  "archive": "openmrs/openmrs-core@a93b6293c906.zip",
+  "sha256": "52a30b2f07b396ac408bf7b3cfb81fa88368cf7f7195b125d6d4782ff7d77247",
+  "verdict": "REVIEW_REQUIRED",
+  "quantum_crackability": "UNKNOWN_FROM_SOURCE_SCAN",
+  "potential_public_key_occurrences": 0,
+  "quantum_safe_certified": false,
+  "migration_feasibility": "NOT_ESTABLISHED_BY_STATIC_SCAN",
+  "training_application": false,
+  "files_scanned": 1773,
+  "java_files_scanned": 1479,
+  "counts_by_category": {
+    "password-storage-review": 3,
+    "unresolved": 4
+  },
+  "counts_by_context": {
+    "application/config; deployment unverified": 5,
+    "test": 2
+  },
+  "findings": [
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/main/java/org/openmrs/security/NoContextPasswordEncoderFactory.java",
+      "line": 52,
+      "context": "application/config; deployment unverified",
+      "api": "PasswordEncoder",
+      "algorithm": "Argon2PasswordEncoder",
+      "category": "password-storage-review",
+      "recommendation": "Verify password KDF parameters and salt handling; password hashing is separate from PQ public-key migration.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0001"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/main/java/org/openmrs/util/Security.java",
+      "line": 145,
+      "context": "application/config; deployment unverified",
+      "api": "MessageDigest",
+      "algorithm": "<dynamic>",
+      "category": "unresolved",
+      "recommendation": "Resolve the algorithm expression and provider at runtime.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0002"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/main/java/org/openmrs/util/Security.java",
+      "line": 237,
+      "context": "application/config; deployment unverified",
+      "api": "Cipher",
+      "algorithm": "<dynamic>",
+      "category": "unresolved",
+      "recommendation": "Resolve the algorithm expression and provider at runtime.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0003"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/main/java/org/openmrs/util/Security.java",
+      "line": 281,
+      "context": "application/config; deployment unverified",
+      "api": "Cipher",
+      "algorithm": "<dynamic>",
+      "category": "unresolved",
+      "recommendation": "Resolve the algorithm expression and provider at runtime.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0004"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/main/java/org/openmrs/util/Security.java",
+      "line": 368,
+      "context": "application/config; deployment unverified",
+      "api": "KeyGenerator",
+      "algorithm": "<dynamic>",
+      "category": "unresolved",
+      "recommendation": "Resolve the algorithm expression and provider at runtime.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0005"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/test/java/org/openmrs/security/OpenmrsDelegatingPasswordEncoderTest.java",
+      "line": 227,
+      "context": "test",
+      "api": "PasswordEncoder",
+      "algorithm": "Argon2PasswordEncoder",
+      "category": "password-storage-review",
+      "recommendation": "Verify password KDF parameters and salt handling; password hashing is separate from PQ public-key migration.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0006"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/test/java/org/openmrs/security/OpenmrsDelegatingPasswordEncoderTest.java",
+      "line": 317,
+      "context": "test",
+      "api": "PasswordEncoder",
+      "algorithm": "Argon2PasswordEncoder",
+      "category": "password-storage-review",
+      "recommendation": "Verify password KDF parameters and salt handling; password hashing is separate from PQ public-key migration.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0007"
+    }
+  ],
+  "skipped_files": [
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/.editorconfig",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/.gitattributes",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/.github/PULL_REQUEST_TEMPLATE.md",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/.gitignore",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/.tx/config",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/CONTRIBUTING.md",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/Dockerfile",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/LICENSE",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/NOTICE.md",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/SECURITY.md",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/main/java/org/openmrs/annotation/package.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/main/java/org/openmrs/aop/package.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/main/java/org/openmrs/api/context/package.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/main/java/org/openmrs/api/db/hibernate/package.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/main/java/org/openmrs/api/db/package.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/main/java/org/openmrs/api/package.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/main/java/org/openmrs/hl7/db/package.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/main/java/org/openmrs/hl7/package.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/main/java/org/openmrs/logic/datasource/package.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/main/java/org/openmrs/logic/package.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/main/java/org/openmrs/module/package.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/main/java/org/openmrs/package.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/main/java/org/openmrs/util/package.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/main/javadoc/resources/openmrs-logo-small.gif",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/main/resources/META-INF/mime.types",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/main/resources/META-INF/services/liquibase.change.Change",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/main/resources/META-INF/services/liquibase.datatype.LiquibaseDataType",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/main/resources/META-INF/services/liquibase.logging.LogService",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/main/resources/META-INF/services/liquibase.sqlgenerator.SqlGenerator",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/main/resources/META-INF/services/org.jboss.logging.LoggerProvider",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/main/resources/org/openmrs/api/db/hibernate/search/elasticsearch/es-index-settings.json",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/main/resources/org/openmrs/module/dtd/config-1.0.dtd",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/main/resources/org/openmrs/module/dtd/config-1.1.dtd",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/main/resources/org/openmrs/module/dtd/config-1.2.dtd",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/main/resources/org/openmrs/module/dtd/config-1.3.dtd",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/main/resources/org/openmrs/module/dtd/config-1.4.dtd",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/main/resources/org/openmrs/module/dtd/config-1.5.dtd",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/main/resources/org/openmrs/module/dtd/config-1.6.dtd",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/main/resources/org/openmrs/module/dtd/config-1.7.dtd",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/main/resources/org/openmrs/module/dtd/config-2.0.dtd",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/main/resources/update-to-1.4.2.01-db.mysqldiff.sql",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/test/java/org/openmrs/package.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/test/java/org/openmrs/test/package.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/test/resources/ComplexObsTestAudio.mp3",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/test/resources/ComplexObsTestImage.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/test/resources/create_shedlock_table.sql",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/test/resources/org/openmrs/api/db/familyNames.csv",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/test/resources/org/openmrs/api/db/givenNames.csv",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/test/resources/org/openmrs/api/db/include/serialization.xstream-0.2.8-SNAPSHOT.omod",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/test/resources/org/openmrs/api/include/FormServiceTest-sampleResource.xslt",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/test/resources/org/openmrs/arden/include/4.mlm",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/test/resources/org/openmrs/arden/include/5.mlm",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/test/resources/org/openmrs/arden/include/6.mlm",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/test/resources/org/openmrs/arden/include/6.mlm.bad",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/test/resources/org/openmrs/arden/include/FluoridePSF.mlm",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/test/resources/org/openmrs/arden/include/Fluoride_3-16y_PWS.mlm",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/test/resources/org/openmrs/arden/include/HiRiskLeadScreen.mlm",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/test/resources/org/openmrs/arden/include/directtbcontact.mlm",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/test/resources/org/openmrs/hl7/include/examplehl7handlers-0.1.omod",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/test/resources/org/openmrs/module/include/logic-0.2.omod",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/test/resources/org/openmrs/module/include/test1-1.0-SNAPSHOT.omod",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/test/resources/org/openmrs/module/include/test1-2.0-SNAPSHOT.omod",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/test/resources/org/openmrs/module/include/test1-update.rdf",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/test/resources/org/openmrs/module/include/test2-1.0-SNAPSHOT.omod",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/test/resources/org/openmrs/module/include/test2-update.rdf",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/test/resources/org/openmrs/module/include/test3-1.0-SNAPSHOT.omod",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/test/resources/org/openmrs/module/include/test3-2.0-SNAPSHOT.omod",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/test/resources/org/openmrs/module/include/test3-update.rdf",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/test/resources/org/openmrs/module/include/test4-1.0-SNAPSHOT.omod",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/test/resources/org/openmrs/module/include/test4-update.rdf",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/test/resources/org/openmrs/module/include/test5-1.0-SNAPSHOT.omod",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/test/resources/org/openmrs/module/include/test5-update.rdf",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/test/resources/org/openmrs/module/include/testJarExpand.omod",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/test/resources/org/openmrs/util/databasechange/openmrs-1.9.7.h2.db",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/test/resources/org/openmrs/util/sql/testSqlFile.sql",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/doc/AUTHORIZATION_MIGRATION.md",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/doc/JUNIT5_MIGRATION.md",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/initial_test_db.sql",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/license-header.txt",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/liquibase/scripts/create_liquibase_snapshots.sh",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/liquibase/scripts/create_openmrs_database.sql",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/liquibase/scripts/drop_openmrs_schema.sql",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/liquibase/scripts/fix_liquibase_snapshots.sh",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/liquibase/scripts/test_liquibase_snapshots.sh",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/liquibase/src/test/resources/file-with-license-header.md",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/liquibase/src/test/resources/file-without-license-header.md",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/monitoring/config.alloy",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/monitoring/dashboards/logs-dashboard.json",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/mvnw",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/mvnw.cmd",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/mvnwDebug",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/mvnwDebug.cmd",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/startup-dev.sh",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/startup-init.sh",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/startup.sh",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/tools/src/main/resources/eclipse/readme-OpenMRSFormatter.txt",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/wait-for-it.sh",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/web/src/main/resources/org/openmrs/web/filter/footer.vm",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/web/src/main/resources/org/openmrs/web/filter/initialization/adminusersetup.vm",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/web/src/main/resources/org/openmrs/web/filter/initialization/chooselang.vm",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/web/src/main/resources/org/openmrs/web/filter/initialization/databasesetup.vm",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/web/src/main/resources/org/openmrs/web/filter/initialization/databasetablesanduser.vm",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/web/src/main/resources/org/openmrs/web/filter/initialization/header.vm",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/web/src/main/resources/org/openmrs/web/filter/initialization/implementationidsetup.vm",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/web/src/main/resources/org/openmrs/web/filter/initialization/installmethod.vm",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/web/src/main/resources/org/openmrs/web/filter/initialization/otherruntimeproperties.vm",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/web/src/main/resources/org/openmrs/web/filter/initialization/progress.vm",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/web/src/main/resources/org/openmrs/web/filter/initialization/remotedetails.vm",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/web/src/main/resources/org/openmrs/web/filter/initialization/simplesetup.vm",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/web/src/main/resources/org/openmrs/web/filter/initialization/wizardcomplete.vm",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/web/src/main/resources/org/openmrs/web/filter/startuperror/coremoduleerror.vm",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/web/src/main/resources/org/openmrs/web/filter/startuperror/generalerror.vm",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/web/src/main/resources/org/openmrs/web/filter/startuperror/header.vm",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/web/src/main/resources/org/openmrs/web/filter/update/header.vm",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/web/src/main/resources/org/openmrs/web/filter/update/maintenance.vm",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/web/src/main/resources/org/openmrs/web/filter/update/reviewchanges.vm",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/.gitignore",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/.gitignore",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/.gitignore",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/csrfguard.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/.gitignore",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/.gitignore",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/initialsetup.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/green/images/ui-anim_basic_16x16.gif",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/green/images/ui-bg_diagonals-medium_100_e6e6e6_40x40.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/green/images/ui-bg_diagonals-medium_20_1aad96_40x40.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/green/images/ui-bg_flat_30_1aad96_40x100.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/green/images/ui-bg_flat_75_ffffff_40x100.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/green/images/ui-bg_glass_100_f0f0f0_1x400.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/green/images/ui-bg_gloss-wave_70_ffdd57_500x100.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/green/images/ui-bg_highlight-soft_50_1aad9b_1x100.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/green/images/ui-bg_highlight-soft_90_1aad96_1x100.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/green/images/ui-bg_inset-soft_30_ffffff_1x100.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/green/images/ui-icons_000000_256x240.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/green/images/ui-icons_1aad96_256x240.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/green/images/ui-icons_1aad9b_256x240.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/green/images/ui-icons_ffffff_256x240.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/green/jquery-ui.custom.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/orange/images/ui-anim_basic_16x16.gif",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/orange/images/ui-bg_diagonals-medium_100_e6e6e6_40x40.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/orange/images/ui-bg_diagonals-medium_20_f56e33_40x40.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/orange/images/ui-bg_flat_30_f56e33_40x100.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/orange/images/ui-bg_glass_100_f0f0f0_1x400.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/orange/images/ui-bg_gloss-wave_50_f56e33_500x100.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/orange/images/ui-bg_gloss-wave_70_ffdd57_500x100.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/orange/images/ui-bg_highlight-soft_100_ffffff_1x100.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/orange/images/ui-bg_highlight-soft_90_f56e33_1x100.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/orange/images/ui-bg_inset-soft_30_ffffff_1x100.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/orange/images/ui-icons_000000_256x240.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/orange/images/ui-icons_f56e33_256x240.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/orange/images/ui-icons_ffffff_256x240.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/orange/jquery-ui.custom.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/purple/images/ui-anim_basic_16x16.gif",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/purple/images/ui-bg_diagonals-medium_100_e6e6e6_40x40.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/purple/images/ui-bg_diagonals-medium_20_6259ac_40x40.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/purple/images/ui-bg_flat_30_6259ac_40x100.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/purple/images/ui-bg_gloss-wave_100_f0f0f0_500x100.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/purple/images/ui-bg_gloss-wave_50_6259ac_500x100.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/purple/images/ui-bg_gloss-wave_70_ffdd57_500x100.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/purple/images/ui-bg_highlight-soft_100_ffffff_1x100.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/purple/images/ui-bg_highlight-soft_90_6259ac_1x100.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/purple/images/ui-bg_inset-soft_30_ffffff_1x100.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/purple/images/ui-icons_000000_256x240.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/purple/images/ui-icons_6259ac_256x240.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/purple/images/ui-icons_ffffff_256x240.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/purple/jquery-ui.custom.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/redmond/images/ui-anim_basic_16x16.gif",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/redmond/images/ui-bg_flat_0_aaaaaa_40x100.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/redmond/images/ui-bg_flat_55_fbec88_40x100.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/redmond/images/ui-bg_glass_75_d0e5f5_1x400.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/redmond/images/ui-bg_glass_85_dfeffc_1x400.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/redmond/images/ui-bg_glass_95_fef1ec_1x400.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/redmond/images/ui-bg_gloss-wave_55_5c9ccc_500x100.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/redmond/images/ui-bg_inset-hard_100_f5f8f9_1x100.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/redmond/images/ui-bg_inset-hard_100_fcfdfd_1x100.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/redmond/images/ui-icons_217bc0_256x240.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/redmond/images/ui-icons_2e83ff_256x240.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/redmond/images/ui-icons_469bdd_256x240.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/redmond/images/ui-icons_6da8d5_256x240.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/redmond/images/ui-icons_cd0a0a_256x240.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/redmond/images/ui-icons_d8e7f3_256x240.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/redmond/images/ui-icons_f9bd01_256x240.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/css/redmond/jquery-ui.custom.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/js/jquery-ui-datepicker-i18n.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/js/jquery-ui-timepicker-addon.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/js/jquery-ui-timepicker-i18n.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/js/jquery-ui-timepicker-month-year-patch.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/js/jquery-ui.custom.min.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/js/openmrsSearch.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery/autocomplete/OpenmrsAutoComplete.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery/autocomplete/jquery.ui.autocomplete.autoSelect.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery/dataTables/css/dataTables.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery/dataTables/css/dataTables_jui.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery/dataTables/images/Sorting icons.psd",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery/dataTables/images/back_disabled.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery/dataTables/images/back_enabled.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery/dataTables/images/forward_disabled.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery/dataTables/images/forward_enabled.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery/dataTables/images/sort_asc.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery/dataTables/images/sort_asc_disabled.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery/dataTables/images/sort_both.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery/dataTables/images/sort_desc.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery/dataTables/images/sort_desc_disabled.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery/dataTables/js/jquery.dataTables.filteringDelay.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery/dataTables/js/jquery.dataTables.min.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery/highlight/jquery.highlight-3.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery/jqModal/jqModal.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery/jqModal/jqModal.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery/jquery.min.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery/jsTree/jquery.tree.min.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery/jsTree/plugins/jquery.tree.checkbox.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery/jsTree/plugins/jquery.tree.themeroller.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery/jsTree/themes/apple/bg.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery/jsTree/themes/apple/dot_for_ie.gif",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery/jsTree/themes/apple/icons.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery/jsTree/themes/apple/style.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery/jsTree/themes/apple/throbber.gif",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery/jsTree/themes/checkbox/dot_for_ie.gif",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery/jsTree/themes/checkbox/icons.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery/jsTree/themes/checkbox/style.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery/jsTree/themes/checkbox/throbber.gif",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery/jsTree/themes/classic/dot_for_ie.gif",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery/jsTree/themes/classic/icons.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery/jsTree/themes/classic/style.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery/jsTree/themes/classic/throbber.gif",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery/jsTree/themes/default/dot_for_ie.gif",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery/jsTree/themes/default/icons.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery/jsTree/themes/default/style.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery/jsTree/themes/default/throbber.gif",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery/jsTree/themes/themeroller/dot_for_ie.gif",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery/jsTree/themes/themeroller/icons.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery/jsTree/themes/themeroller/style.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery/jsTree/themes/themeroller/throbber.gif",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/WEB-INF/view/scripts/jquery/readme.txt",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/error.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/images/.gitignore",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/images/back_button.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/images/checkmark.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/images/forward_button.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/images/loading.gif",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/images/openmrs-favicon.ico",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/images/openmrs-favicon.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/images/openmrs_bar.gif",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/images/openmrs_barx.gif",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/images/openmrs_logo_text.gif",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/images/openmrs_logo_white.gif",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/images/openmrslogo.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/index.htm",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/webapp/src/main/webapp/initialsetup",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    }
+  ],
+  "limitations": [
+    "Pattern-based Java/config triage; no dataflow or call-graph analysis.",
+    "No application execution, dependency resolution, binary/keystore inspection or live TLS test.",
+    "Dynamic algorithms, indirect calls, other languages and external services may be missed.",
+    "Findings are source occurrences, not distinct deployed assets.",
+    "Absence of a detected issue or presence of a PQC reference is not proof of security.",
+    "Archive contents are input data, never instructions to execute."
+  ],
+  "source_repository": "https://github.com/openmrs/openmrs-core",
+  "source_commit": "a93b6293c9060256f0f4248830cc5f18fb56d8b1"
+}

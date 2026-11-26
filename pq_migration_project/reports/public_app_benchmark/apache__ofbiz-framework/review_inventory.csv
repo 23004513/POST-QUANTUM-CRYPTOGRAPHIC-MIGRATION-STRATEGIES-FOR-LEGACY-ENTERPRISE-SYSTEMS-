@@ -1,0 +1,16 @@
+id,type,proto,alg,X,expo,src,vendor,rt,kind,c,crit,deps,finding_id,observed_algorithm,source_path,source_line,context,review_status
+2,,,,,,,,,,,,,F0003,<dynamic>,ofbiz-framework-trunk/framework/base/src/main/java/org/apache/ofbiz/base/crypto/ConfigCryptoUtil.java,86,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+3,,,,,,,,,,,,,F0004,<dynamic>,ofbiz-framework-trunk/framework/base/src/main/java/org/apache/ofbiz/base/crypto/HashCrypt.java,61,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+4,,,,,,,,,,,,,F0005,<dynamic>,ofbiz-framework-trunk/framework/base/src/main/java/org/apache/ofbiz/base/crypto/HashCrypt.java,173,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+5,,,,,,,,,,,,,F0006,<dynamic>,ofbiz-framework-trunk/framework/base/src/main/java/org/apache/ofbiz/base/crypto/HashCrypt.java,189,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+6,,,,,,,,,,,,,F0007,<dynamic>,ofbiz-framework-trunk/framework/base/src/main/java/org/apache/ofbiz/base/crypto/HashCrypt.java,244,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+7,,,,,,,,,,,,,F0008,<dynamic>,ofbiz-framework-trunk/framework/base/src/main/java/org/apache/ofbiz/base/crypto/HashCrypt.java,290,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+8,,,,,,,,,,,,,F0009,RSA,ofbiz-framework-trunk/framework/base/src/main/java/org/apache/ofbiz/base/util/KeyStoreUtil.java,154,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+9,,,,,,,,,,,,,F0010,<dynamic>,ofbiz-framework-trunk/framework/catalina/src/main/java/org/apache/ofbiz/catalina/container/CorrelationValve.java,224,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+10,,,,,,,,,,,,,F0011,RSA,ofbiz-framework-trunk/framework/common/src/main/java/org/apache/ofbiz/common/email/EmailServices.java,777,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+11,,,,,,,,,,,,,F0012,RSA,ofbiz-framework-trunk/framework/common/src/main/java/org/apache/ofbiz/common/email/EmailServices.java,825,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+12,,,,,,,,,,,,,F0013,RSA,ofbiz-framework-trunk/framework/common/src/test/java/org/apache/ofbiz/common/email/EmailServicesDkimTests.java,61,test,REVIEW_REQUIRED; not a validated asset
+14,,,,,,,,,,,,,F0015,SHA256withRSA,ofbiz-framework-trunk/framework/common/src/test/java/org/apache/ofbiz/common/email/EmailServicesDkimTests.java,268,test,REVIEW_REQUIRED; not a validated asset
+15,,,,,,,,,,,,,F0016,RSA,ofbiz-framework-trunk/framework/common/src/test/java/org/apache/ofbiz/common/email/EmailServicesDkimTests.java,280,test,REVIEW_REQUIRED; not a validated asset
+16,,,,,,,,,,,,,F0017,SHA256withRSA,ofbiz-framework-trunk/framework/common/src/test/java/org/apache/ofbiz/common/email/EmailServicesDkimTests.java,282,test,REVIEW_REQUIRED; not a validated asset
+17,,,,,,,,,,,,,F0018,RSA,ofbiz-framework-trunk/framework/common/src/test/java/org/apache/ofbiz/common/email/EmailServicesDkimTests.java,299,test,REVIEW_REQUIRED; not a validated asset

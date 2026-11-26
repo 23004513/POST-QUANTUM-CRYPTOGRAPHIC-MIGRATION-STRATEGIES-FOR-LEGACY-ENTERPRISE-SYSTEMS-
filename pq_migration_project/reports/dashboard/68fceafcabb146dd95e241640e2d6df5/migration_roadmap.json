@@ -1,0 +1,2398 @@
+{
+  "version": "1.2",
+  "archive": "spring-security-main.zip",
+  "tasks": [
+    {
+      "task_id": "M001",
+      "path": "spring-security-main/core/src/main/java/org/springframework/security/converter/RsaKeyConverters.java",
+      "context": "application/config; deployment unverified",
+      "kind": "resolve evidence",
+      "scope_action": "Confirm these calls execute in the deployed application before scheduling migration.",
+      "title": "Key lifecycle: RSA",
+      "algorithms": [
+        "RSA"
+      ],
+      "purpose": "key lifecycle",
+      "purpose_confidence": "low for final key purpose",
+      "purpose_evidence": "KeyFactory creates or loads keys; signing versus key establishment is not established.",
+      "replacement": "Needs confirmation \u2014 establish the key\u2019s signing or key-establishment role before selecting a replacement.",
+      "components_to_change": [
+        "Review and adapt these evidenced components: spring-security-main/core/src/main/java/org/springframework/security/converter/RsaKeyConverters.java:154 (KeyFactory, method rsaFactory)",
+        "Trace consumers of the evidenced key generation/loading calls.",
+        "After purpose confirmation, plan compatible generation, import/export, storage and rotation."
+      ],
+      "compatibility_checks": [
+        "Confirm these calls execute in the deployed application before scheduling migration.",
+        "Confirm deployed provider/library version, supported parameters and peer compatibility.",
+        "Confirm ownership, key storage/rotation, protocol or serialized-format constraints and rollback policy."
+      ],
+      "validation_tests": [
+        "Add regression coverage for spring-security-main/core/src/main/java/org/springframework/security/converter/RsaKeyConverters.java:154 (KeyFactory, method rsaFactory). Establish current behavior before changing these calls.",
+        "Test key generation/import/export and error handling with the chosen provider after role confirmation.",
+        "Regression-test every confirmed key consumer and historical data/signatures."
+      ],
+      "dependencies": [],
+      "dependency_evidence": [],
+      "qes": "Needs confirmation",
+      "target_date": "Needs confirmation",
+      "inventory_status": "Needs confirmation \u2014 verify deployed assets, exposure, retention, criticality, lead time, effort, capacity and dependencies.",
+      "evidence": [
+        {
+          "finding_id": "F0018",
+          "path": "spring-security-main/core/src/main/java/org/springframework/security/converter/RsaKeyConverters.java",
+          "line": 154,
+          "algorithm": "RSA",
+          "api": "KeyFactory",
+          "snippet": "153: \t\ttry {\n154: \t\t\treturn KeyFactory.getInstance(\"RSA\");\n155: \t\t}\n156: \t\tcatch (NoSuchAlgorithmException ex) {",
+          "snippet_start_line": 153,
+          "enclosing_method": "rsaFactory",
+          "context_confidence": "lexical method boundary",
+          "receiver": null,
+          "endpoint_clues": [],
+          "source_offset": 5632,
+          "scope_start_offset": 5573,
+          "scope_end_offset": 5753,
+          "scope_start_line": 152,
+          "scope_end_line": 159
+        }
+      ],
+      "sequence_wave": 1,
+      "order_status": "Needs confirmation \u2014 no proven prerequisites; no relative priority implied",
+      "priority": {
+        "scope": "possible production candidates",
+        "order": 1,
+        "tied": true,
+        "label": "Priority 1 \u2014 tied; relative priority needs confirmation",
+        "reason": "Known classical key material, but its final use needs investigation.No directly associated endpoint annotation was detected; this is not evidence of no exposure.",
+        "evidence_key": [
+          1,
+          1
+        ],
+        "effective_key": [
+          1,
+          1
+        ],
+        "endpoint_clues": [],
+        "quantum_relevance": "classical public-key candidate",
+        "production_evidence": "Application source path only; deployed execution is unverified.",
+        "confidence": "provisional source evidence; deployment and business priority unverified",
+        "confirmations_needed": [
+          "Confirm deployed execution and asset ownership.",
+          "Confirm actual algorithm, purpose and provider.",
+          "Confirm endpoint reachability, authentication and deployment configuration.",
+          "Confirm runtime dependencies and compatibility before rollout.",
+          "Supply verified retention, criticality, exposure and effort only if using the optional QES planner."
+        ]
+      }
+    },
+    {
+      "task_id": "M002",
+      "path": "spring-security-main/crypto/src/main/java/org/springframework/security/crypto/encrypt/CipherUtils.java",
+      "context": "application/config; deployment unverified",
+      "kind": "resolve evidence",
+      "scope_action": "Confirm these calls execute in the deployed application before scheduling migration.",
+      "title": "Resolve algorithm: <dynamic>",
+      "algorithms": [
+        "<dynamic>"
+      ],
+      "purpose": "resolve algorithm",
+      "purpose_confidence": "low; API known, algorithm unresolved",
+      "purpose_evidence": "SecretKeyFactory is detected, but its algorithm/provider must be resolved before selecting a migration.",
+      "replacement": "Needs confirmation \u2014 resolve the algorithm/provider before choosing a replacement.",
+      "components_to_change": [
+        "Review and adapt these evidenced components: spring-security-main/crypto/src/main/java/org/springframework/security/crypto/encrypt/CipherUtils.java:59 (SecretKeyFactory, method Needs confirmation); spring-security-main/crypto/src/main/java/org/springframework/security/crypto/encrypt/CipherUtils.java:75 (Cipher, method Needs confirmation)",
+        "Trace the algorithm expression and runtime configuration at each evidenced call."
+      ],
+      "compatibility_checks": [
+        "Confirm these calls execute in the deployed application before scheduling migration.",
+        "Confirm deployed provider/library version, supported parameters and peer compatibility.",
+        "Confirm ownership, key storage/rotation, protocol or serialized-format constraints and rollback policy."
+      ],
+      "validation_tests": [
+        "Add regression coverage for spring-security-main/crypto/src/main/java/org/springframework/security/crypto/encrypt/CipherUtils.java:59 (SecretKeyFactory, method Needs confirmation); spring-security-main/crypto/src/main/java/org/springframework/security/crypto/encrypt/CipherUtils.java:75 (Cipher, method Needs confirmation). Establish current behavior before changing these calls.",
+        "Exercise each supported configuration and record selected algorithms/providers.",
+        "Test missing, unsupported and malformed algorithm configuration."
+      ],
+      "dependencies": [],
+      "dependency_evidence": [],
+      "qes": "Needs confirmation",
+      "target_date": "Needs confirmation",
+      "inventory_status": "Needs confirmation \u2014 verify deployed assets, exposure, retention, criticality, lead time, effort, capacity and dependencies.",
+      "evidence": [
+        {
+          "finding_id": "F0036",
+          "path": "spring-security-main/crypto/src/main/java/org/springframework/security/crypto/encrypt/CipherUtils.java",
+          "line": 59,
+          "algorithm": "<dynamic>",
+          "api": "SecretKeyFactory",
+          "snippet": "58: \t\ttry {\n59: \t\t\tSecretKeyFactory factory = SecretKeyFactory.getInstance(algorithm);\n60: \t\t\treturn factory.generateSecret(keySpec);\n61: \t\t}",
+          "snippet_start_line": 58,
+          "enclosing_method": null,
+          "context_confidence": "Needs confirmation",
+          "receiver": "factory",
+          "endpoint_clues": [],
+          "source_offset": 1808,
+          "scope_start_offset": 0,
+          "scope_end_offset": 4359,
+          "scope_start_line": 1,
+          "scope_end_line": 149
+        },
+        {
+          "finding_id": "F0037",
+          "path": "spring-security-main/crypto/src/main/java/org/springframework/security/crypto/encrypt/CipherUtils.java",
+          "line": 75,
+          "algorithm": "<dynamic>",
+          "api": "Cipher",
+          "snippet": "74: \t\ttry {\n75: \t\t\treturn Cipher.getInstance(algorithm);\n76: \t\t}\n77: \t\tcatch (NoSuchAlgorithmException ex) {",
+          "snippet_start_line": 74,
+          "enclosing_method": null,
+          "context_confidence": "Needs confirmation",
+          "receiver": null,
+          "endpoint_clues": [],
+          "source_offset": 2237,
+          "scope_start_offset": 0,
+          "scope_end_offset": 4359,
+          "scope_start_line": 1,
+          "scope_end_line": 149
+        }
+      ],
+      "sequence_wave": 1,
+      "order_status": "Needs confirmation \u2014 no proven prerequisites; no relative priority implied",
+      "priority": {
+        "scope": "possible production candidates",
+        "order": null,
+        "tied": false,
+        "label": "Priority needs confirmation",
+        "reason": "Algorithm or quantum relevance unresolved; confirm before selecting a migration.No directly associated endpoint annotation was detected; this is not evidence of no exposure.",
+        "evidence_key": [
+          2,
+          1
+        ],
+        "effective_key": [
+          2,
+          1
+        ],
+        "endpoint_clues": [],
+        "quantum_relevance": "Needs confirmation",
+        "production_evidence": "Application source path only; deployed execution is unverified.",
+        "confidence": "provisional source evidence; deployment and business priority unverified",
+        "confirmations_needed": [
+          "Confirm deployed execution and asset ownership.",
+          "Confirm actual algorithm, purpose and provider.",
+          "Confirm endpoint reachability, authentication and deployment configuration.",
+          "Confirm runtime dependencies and compatibility before rollout.",
+          "Supply verified retention, criticality, exposure and effort only if using the optional QES planner."
+        ]
+      }
+    },
+    {
+      "task_id": "M003",
+      "path": "spring-security-main/crypto/src/main/java/org/springframework/security/crypto/encrypt/KeyStoreKeyFactory.java",
+      "context": "application/config; deployment unverified",
+      "kind": "resolve evidence",
+      "scope_action": "Confirm these calls execute in the deployed application before scheduling migration.",
+      "title": "Key lifecycle: RSA",
+      "algorithms": [
+        "RSA"
+      ],
+      "purpose": "key lifecycle",
+      "purpose_confidence": "low for final key purpose",
+      "purpose_evidence": "KeyFactory creates or loads keys; signing versus key establishment is not established.",
+      "replacement": "Needs confirmation \u2014 establish the key\u2019s signing or key-establishment role before selecting a replacement.",
+      "components_to_change": [
+        "Review and adapt these evidenced components: spring-security-main/crypto/src/main/java/org/springframework/security/crypto/encrypt/KeyStoreKeyFactory.java:91 (KeyFactory, method getKeyPair)",
+        "Trace consumers of the evidenced key generation/loading calls.",
+        "After purpose confirmation, plan compatible generation, import/export, storage and rotation."
+      ],
+      "compatibility_checks": [
+        "Confirm these calls execute in the deployed application before scheduling migration.",
+        "Confirm deployed provider/library version, supported parameters and peer compatibility.",
+        "Confirm ownership, key storage/rotation, protocol or serialized-format constraints and rollback policy."
+      ],
+      "validation_tests": [
+        "Add regression coverage for spring-security-main/crypto/src/main/java/org/springframework/security/crypto/encrypt/KeyStoreKeyFactory.java:91 (KeyFactory, method getKeyPair). Establish current behavior before changing these calls.",
+        "Test key generation/import/export and error handling with the chosen provider after role confirmation.",
+        "Regression-test every confirmed key consumer and historical data/signatures."
+      ],
+      "dependencies": [],
+      "dependency_evidence": [],
+      "qes": "Needs confirmation",
+      "target_date": "Needs confirmation",
+      "inventory_status": "Needs confirmation \u2014 verify deployed assets, exposure, retention, criticality, lead time, effort, capacity and dependencies.",
+      "evidence": [
+        {
+          "finding_id": "F0038",
+          "path": "spring-security-main/crypto/src/main/java/org/springframework/security/crypto/encrypt/KeyStoreKeyFactory.java",
+          "line": 91,
+          "algorithm": "RSA",
+          "api": "KeyFactory",
+          "snippet": "90: \t\t\t\tRSAPublicKeySpec spec = new RSAPublicKeySpec(key.getModulus(), key.getPublicExponent());\n91: \t\t\t\tpublicKey = KeyFactory.getInstance(\"RSA\").generatePublic(spec);\n92: \t\t\t}\n93: \t\t\treturn new KeyPair(publicKey, key);",
+          "snippet_start_line": 90,
+          "enclosing_method": "getKeyPair",
+          "context_confidence": "lexical method boundary",
+          "receiver": "publicKey",
+          "endpoint_clues": [],
+          "source_offset": 2729,
+          "scope_start_offset": 1989,
+          "scope_end_offset": 2949,
+          "scope_start_line": 71,
+          "scope_end_line": 98
+        }
+      ],
+      "sequence_wave": 1,
+      "order_status": "Needs confirmation \u2014 no proven prerequisites; no relative priority implied",
+      "priority": {
+        "scope": "possible production candidates",
+        "order": 1,
+        "tied": true,
+        "label": "Priority 1 \u2014 tied; relative priority needs confirmation",
+        "reason": "Known classical key material, but its final use needs investigation.No directly associated endpoint annotation was detected; this is not evidence of no exposure.",
+        "evidence_key": [
+          1,
+          1
+        ],
+        "effective_key": [
+          1,
+          1
+        ],
+        "endpoint_clues": [],
+        "quantum_relevance": "classical public-key candidate",
+        "production_evidence": "Application source path only; deployed execution is unverified.",
+        "confidence": "provisional source evidence; deployment and business priority unverified",
+        "confirmations_needed": [
+          "Confirm deployed execution and asset ownership.",
+          "Confirm actual algorithm, purpose and provider.",
+          "Confirm endpoint reachability, authentication and deployment configuration.",
+          "Confirm runtime dependencies and compatibility before rollout.",
+          "Supply verified retention, criticality, exposure and effort only if using the optional QES planner."
+        ]
+      }
+    },
+    {
+      "task_id": "M004",
+      "path": "spring-security-main/crypto/src/main/java/org/springframework/security/crypto/encrypt/RsaKeyHelper.java",
+      "context": "application/config; deployment unverified",
+      "kind": "resolve evidence",
+      "scope_action": "Confirm these calls execute in the deployed application before scheduling migration.",
+      "title": "Key lifecycle: RSA",
+      "algorithms": [
+        "RSA"
+      ],
+      "purpose": "key lifecycle",
+      "purpose_confidence": "low for final key purpose",
+      "purpose_evidence": "KeyFactory creates or loads keys; signing versus key establishment is not established.",
+      "replacement": "Needs confirmation \u2014 establish the key\u2019s signing or key-establishment role before selecting a replacement.",
+      "components_to_change": [
+        "Review and adapt these evidenced components: spring-security-main/crypto/src/main/java/org/springframework/security/crypto/encrypt/RsaKeyHelper.java:93 (KeyFactory, method Needs confirmation); spring-security-main/crypto/src/main/java/org/springframework/security/crypto/encrypt/RsaKeyHelper.java:156 (KeyPairGenerator, method Needs confirmation); spring-security-main/crypto/src/main/java/org/springframework/security/crypto/encrypt/RsaKeyHelper.java:249 (KeyFactory, method Needs confirmation)",
+        "Trace consumers of the evidenced key generation/loading calls.",
+        "After purpose confirmation, plan compatible generation, import/export, storage and rotation."
+      ],
+      "compatibility_checks": [
+        "Confirm these calls execute in the deployed application before scheduling migration.",
+        "Confirm deployed provider/library version, supported parameters and peer compatibility.",
+        "Confirm ownership, key storage/rotation, protocol or serialized-format constraints and rollback policy."
+      ],
+      "validation_tests": [
+        "Add regression coverage for spring-security-main/crypto/src/main/java/org/springframework/security/crypto/encrypt/RsaKeyHelper.java:93 (KeyFactory, method Needs confirmation); spring-security-main/crypto/src/main/java/org/springframework/security/crypto/encrypt/RsaKeyHelper.java:156 (KeyPairGenerator, method Needs confirmation); spring-security-main/crypto/src/main/java/org/springframework/security/crypto/encrypt/RsaKeyHelper.java:249 (KeyFactory, method Needs confirmation). Establish current behavior before changing these calls.",
+        "Test key generation/import/export and error handling with the chosen provider after role confirmation.",
+        "Regression-test every confirmed key consumer and historical data/signatures."
+      ],
+      "dependencies": [],
+      "dependency_evidence": [],
+      "qes": "Needs confirmation",
+      "target_date": "Needs confirmation",
+      "inventory_status": "Needs confirmation \u2014 verify deployed assets, exposure, retention, criticality, lead time, effort, capacity and dependencies.",
+      "evidence": [
+        {
+          "finding_id": "F0039",
+          "path": "spring-security-main/crypto/src/main/java/org/springframework/security/crypto/encrypt/RsaKeyHelper.java",
+          "line": 93,
+          "algorithm": "RSA",
+          "api": "KeyFactory",
+          "snippet": "92: \t\ttry {\n93: \t\t\tKeyFactory fact = KeyFactory.getInstance(\"RSA\");\n94: \t\t\tswitch (type) {\n95: \t\t\t\tcase \"[redacted]\" -> {",
+          "snippet_start_line": 92,
+          "enclosing_method": null,
+          "context_confidence": "Needs confirmation",
+          "receiver": "fact",
+          "endpoint_clues": [],
+          "source_offset": 2904,
+          "scope_start_offset": 0,
+          "scope_end_offset": 8623,
+          "scope_start_line": 1,
+          "scope_end_line": 286
+        },
+        {
+          "finding_id": "F0040",
+          "path": "spring-security-main/crypto/src/main/java/org/springframework/security/crypto/encrypt/RsaKeyHelper.java",
+          "line": 156,
+          "algorithm": "RSA",
+          "api": "KeyPairGenerator",
+          "snippet": "155: \t\ttry {\n156: \t\t\tfinal KeyPairGenerator keyGen = KeyPairGenerator.getInstance(\"RSA\");\n157: \t\t\tkeyGen.initialize(1024);\n158: \t\t\treturn keyGen.generateKeyPair();",
+          "snippet_start_line": 155,
+          "enclosing_method": null,
+          "context_confidence": "Needs confirmation",
+          "receiver": "keyGen",
+          "endpoint_clues": [],
+          "source_offset": 5228,
+          "scope_start_offset": 0,
+          "scope_end_offset": 8623,
+          "scope_start_line": 1,
+          "scope_end_line": 286
+        },
+        {
+          "finding_id": "F0041",
+          "path": "spring-security-main/crypto/src/main/java/org/springframework/security/crypto/encrypt/RsaKeyHelper.java",
+          "line": 249,
+          "algorithm": "RSA",
+          "api": "KeyFactory",
+          "snippet": "248: \t\ttry {\n249: \t\t\treturn (RSAPublicKey) KeyFactory.getInstance(\"RSA\").generatePublic(new RSAPublicKeySpec(n, e));\n250: \t\t}\n251: \t\tcatch (Exception ex) {",
+          "snippet_start_line": 248,
+          "enclosing_method": null,
+          "context_confidence": "Needs confirmation",
+          "receiver": null,
+          "endpoint_clues": [],
+          "source_offset": 7650,
+          "scope_start_offset": 0,
+          "scope_end_offset": 8623,
+          "scope_start_line": 1,
+          "scope_end_line": 286
+        }
+      ],
+      "sequence_wave": 1,
+      "order_status": "Needs confirmation \u2014 no proven prerequisites; no relative priority implied",
+      "priority": {
+        "scope": "possible production candidates",
+        "order": 1,
+        "tied": true,
+        "label": "Priority 1 \u2014 tied; relative priority needs confirmation",
+        "reason": "Known classical key material, but its final use needs investigation.No directly associated endpoint annotation was detected; this is not evidence of no exposure.",
+        "evidence_key": [
+          1,
+          1
+        ],
+        "effective_key": [
+          1,
+          1
+        ],
+        "endpoint_clues": [],
+        "quantum_relevance": "classical public-key candidate",
+        "production_evidence": "Application source path only; deployed execution is unverified.",
+        "confidence": "provisional source evidence; deployment and business priority unverified",
+        "confirmations_needed": [
+          "Confirm deployed execution and asset ownership.",
+          "Confirm actual algorithm, purpose and provider.",
+          "Confirm endpoint reachability, authentication and deployment configuration.",
+          "Confirm runtime dependencies and compatibility before rollout.",
+          "Supply verified retention, criticality, exposure and effort only if using the optional QES planner."
+        ]
+      }
+    },
+    {
+      "task_id": "M005",
+      "path": "spring-security-main/crypto/src/main/java/org/springframework/security/crypto/encrypt/RsaRawEncryptor.java",
+      "context": "application/config; deployment unverified",
+      "kind": "resolve evidence",
+      "scope_action": "Confirm these calls execute in the deployed application before scheduling migration.",
+      "title": "Resolve algorithm: <dynamic>",
+      "algorithms": [
+        "<dynamic>"
+      ],
+      "purpose": "resolve algorithm",
+      "purpose_confidence": "low; API known, algorithm unresolved",
+      "purpose_evidence": "Cipher is detected, but its algorithm/provider must be resolved before selecting a migration.",
+      "replacement": "Needs confirmation \u2014 resolve the algorithm/provider before choosing a replacement.",
+      "components_to_change": [
+        "Review and adapt these evidenced components: spring-security-main/crypto/src/main/java/org/springframework/security/crypto/encrypt/RsaRawEncryptor.java:122 (Cipher, method encrypt); spring-security-main/crypto/src/main/java/org/springframework/security/crypto/encrypt/RsaRawEncryptor.java:146 (Cipher, method decrypt)",
+        "Trace the algorithm expression and runtime configuration at each evidenced call."
+      ],
+      "compatibility_checks": [
+        "Confirm these calls execute in the deployed application before scheduling migration.",
+        "Confirm deployed provider/library version, supported parameters and peer compatibility.",
+        "Confirm ownership, key storage/rotation, protocol or serialized-format constraints and rollback policy."
+      ],
+      "validation_tests": [
+        "Add regression coverage for spring-security-main/crypto/src/main/java/org/springframework/security/crypto/encrypt/RsaRawEncryptor.java:122 (Cipher, method encrypt); spring-security-main/crypto/src/main/java/org/springframework/security/crypto/encrypt/RsaRawEncryptor.java:146 (Cipher, method decrypt). Establish current behavior before changing these calls.",
+        "Exercise each supported configuration and record selected algorithms/providers.",
+        "Test missing, unsupported and malformed algorithm configuration."
+      ],
+      "dependencies": [],
+      "dependency_evidence": [],
+      "qes": "Needs confirmation",
+      "target_date": "Needs confirmation",
+      "inventory_status": "Needs confirmation \u2014 verify deployed assets, exposure, retention, criticality, lead time, effort, capacity and dependencies.",
+      "evidence": [
+        {
+          "finding_id": "F0042",
+          "path": "spring-security-main/crypto/src/main/java/org/springframework/security/crypto/encrypt/RsaRawEncryptor.java",
+          "line": 122,
+          "algorithm": "<dynamic>",
+          "api": "Cipher",
+          "snippet": "121: \t\ttry {\n122: \t\t\tfinal Cipher cipher = Cipher.getInstance(alg.getJceName());\n123: \t\t\tint limit = Math.min(text.length, alg.getMaxLength());\n124: \t\t\tint pos = 0;",
+          "snippet_start_line": 121,
+          "enclosing_method": "encrypt",
+          "context_confidence": "lexical method boundary",
+          "receiver": "cipher",
+          "endpoint_clues": [],
+          "source_offset": 3713,
+          "scope_start_offset": 3529,
+          "scope_end_offset": 4276,
+          "scope_start_line": 119,
+          "scope_end_line": 141
+        },
+        {
+          "finding_id": "F0043",
+          "path": "spring-security-main/crypto/src/main/java/org/springframework/security/crypto/encrypt/RsaRawEncryptor.java",
+          "line": 146,
+          "algorithm": "<dynamic>",
+          "api": "Cipher",
+          "snippet": "145: \t\ttry {\n146: \t\t\tfinal Cipher cipher = Cipher.getInstance(alg.getJceName());\n147: \t\t\tint maxLength = getByteLength(key);\n148: \t\t\tint pos = 0;",
+          "snippet_start_line": 145,
+          "enclosing_method": "decrypt",
+          "context_confidence": "lexical method boundary",
+          "receiver": "cipher",
+          "endpoint_clues": [],
+          "source_offset": 4477,
+          "scope_start_offset": 4279,
+          "scope_end_offset": 5016,
+          "scope_start_line": 143,
+          "scope_end_line": 165
+        }
+      ],
+      "sequence_wave": 1,
+      "order_status": "Needs confirmation \u2014 no proven prerequisites; no relative priority implied",
+      "priority": {
+        "scope": "possible production candidates",
+        "order": null,
+        "tied": false,
+        "label": "Priority needs confirmation",
+        "reason": "Algorithm or quantum relevance unresolved; confirm before selecting a migration.No directly associated endpoint annotation was detected; this is not evidence of no exposure.",
+        "evidence_key": [
+          2,
+          1
+        ],
+        "effective_key": [
+          2,
+          1
+        ],
+        "endpoint_clues": [],
+        "quantum_relevance": "Needs confirmation",
+        "production_evidence": "Application source path only; deployed execution is unverified.",
+        "confidence": "provisional source evidence; deployment and business priority unverified",
+        "confirmations_needed": [
+          "Confirm deployed execution and asset ownership.",
+          "Confirm actual algorithm, purpose and provider.",
+          "Confirm endpoint reachability, authentication and deployment configuration.",
+          "Confirm runtime dependencies and compatibility before rollout.",
+          "Supply verified retention, criticality, exposure and effort only if using the optional QES planner."
+        ]
+      }
+    },
+    {
+      "task_id": "M006",
+      "path": "spring-security-main/crypto/src/main/java/org/springframework/security/crypto/encrypt/RsaSecretEncryptor.java",
+      "context": "application/config; deployment unverified",
+      "kind": "resolve evidence",
+      "scope_action": "Confirm these calls execute in the deployed application before scheduling migration.",
+      "title": "Resolve algorithm: <dynamic>",
+      "algorithms": [
+        "<dynamic>"
+      ],
+      "purpose": "resolve algorithm",
+      "purpose_confidence": "low; API known, algorithm unresolved",
+      "purpose_evidence": "Cipher is detected, but its algorithm/provider must be resolved before selecting a migration.",
+      "replacement": "Needs confirmation \u2014 resolve the algorithm/provider before choosing a replacement.",
+      "components_to_change": [
+        "Review and adapt these evidenced components: spring-security-main/crypto/src/main/java/org/springframework/security/crypto/encrypt/RsaSecretEncryptor.java:184 (Cipher, method encrypt); spring-security-main/crypto/src/main/java/org/springframework/security/crypto/encrypt/RsaSecretEncryptor.java:221 (Cipher, method decrypt)",
+        "Trace the algorithm expression and runtime configuration at each evidenced call."
+      ],
+      "compatibility_checks": [
+        "Confirm these calls execute in the deployed application before scheduling migration.",
+        "Confirm deployed provider/library version, supported parameters and peer compatibility.",
+        "Confirm ownership, key storage/rotation, protocol or serialized-format constraints and rollback policy."
+      ],
+      "validation_tests": [
+        "Add regression coverage for spring-security-main/crypto/src/main/java/org/springframework/security/crypto/encrypt/RsaSecretEncryptor.java:184 (Cipher, method encrypt); spring-security-main/crypto/src/main/java/org/springframework/security/crypto/encrypt/RsaSecretEncryptor.java:221 (Cipher, method decrypt). Establish current behavior before changing these calls.",
+        "Exercise each supported configuration and record selected algorithms/providers.",
+        "Test missing, unsupported and malformed algorithm configuration."
+      ],
+      "dependencies": [],
+      "dependency_evidence": [],
+      "qes": "Needs confirmation",
+      "target_date": "Needs confirmation",
+      "inventory_status": "Needs confirmation \u2014 verify deployed assets, exposure, retention, criticality, lead time, effort, capacity and dependencies.",
+      "evidence": [
+        {
+          "finding_id": "F0044",
+          "path": "spring-security-main/crypto/src/main/java/org/springframework/security/crypto/encrypt/RsaSecretEncryptor.java",
+          "line": 184,
+          "algorithm": "<dynamic>",
+          "api": "Cipher",
+          "snippet": "183: \t\ttry {\n184: \t\t\tfinal Cipher cipher = Cipher.getInstance(alg.getJceName());\n185: \t\t\tcipher.init(Cipher.ENCRYPT_MODE, key);\n186: \t\t\tbyte[] secret = cipher.doFinal(random);",
+          "snippet_start_line": 183,
+          "enclosing_method": "encrypt",
+          "context_confidence": "lexical method boundary",
+          "receiver": "cipher",
+          "endpoint_clues": [],
+          "source_offset": 6209,
+          "scope_start_offset": 5856,
+          "scope_end_offset": 6682,
+          "scope_start_line": 179,
+          "scope_end_line": 199
+        },
+        {
+          "finding_id": "F0045",
+          "path": "spring-security-main/crypto/src/main/java/org/springframework/security/crypto/encrypt/RsaSecretEncryptor.java",
+          "line": 221,
+          "algorithm": "<dynamic>",
+          "api": "Cipher",
+          "snippet": "220: \t\t\tinput.read(random);\n221: \t\t\tfinal Cipher cipher = Cipher.getInstance(alg.getJceName());\n222: \t\t\tcipher.init(Cipher.DECRYPT_MODE, key);\n223: \t\t\tString secret = new String(Hex.encode(cipher.doFinal(random)));",
+          "snippet_start_line": 220,
+          "enclosing_method": "decrypt",
+          "context_confidence": "lexical method boundary",
+          "receiver": "cipher",
+          "endpoint_clues": [],
+          "source_offset": 7461,
+          "scope_start_offset": 7085,
+          "scope_end_offset": 8006,
+          "scope_start_line": 214,
+          "scope_end_line": 236
+        }
+      ],
+      "sequence_wave": 1,
+      "order_status": "Needs confirmation \u2014 no proven prerequisites; no relative priority implied",
+      "priority": {
+        "scope": "possible production candidates",
+        "order": null,
+        "tied": false,
+        "label": "Priority needs confirmation",
+        "reason": "Algorithm or quantum relevance unresolved; confirm before selecting a migration.No directly associated endpoint annotation was detected; this is not evidence of no exposure.",
+        "evidence_key": [
+          2,
+          1
+        ],
+        "effective_key": [
+          2,
+          1
+        ],
+        "endpoint_clues": [],
+        "quantum_relevance": "Needs confirmation",
+        "production_evidence": "Application source path only; deployed execution is unverified.",
+        "confidence": "provisional source evidence; deployment and business priority unverified",
+        "confirmations_needed": [
+          "Confirm deployed execution and asset ownership.",
+          "Confirm actual algorithm, purpose and provider.",
+          "Confirm endpoint reachability, authentication and deployment configuration.",
+          "Confirm runtime dependencies and compatibility before rollout.",
+          "Supply verified retention, criticality, exposure and effort only if using the optional QES planner."
+        ]
+      }
+    },
+    {
+      "task_id": "M007",
+      "path": "spring-security-main/crypto/src/main/java/org/springframework/security/crypto/password/Digester.java",
+      "context": "application/config; deployment unverified",
+      "kind": "resolve evidence",
+      "scope_action": "Confirm these calls execute in the deployed application before scheduling migration.",
+      "title": "Resolve algorithm: <dynamic>",
+      "algorithms": [
+        "<dynamic>"
+      ],
+      "purpose": "resolve algorithm",
+      "purpose_confidence": "low; API known, algorithm unresolved",
+      "purpose_evidence": "MessageDigest is detected, but its algorithm/provider must be resolved before selecting a migration.",
+      "replacement": "Needs confirmation \u2014 resolve the algorithm/provider before choosing a replacement.",
+      "components_to_change": [
+        "Review and adapt these evidenced components: spring-security-main/crypto/src/main/java/org/springframework/security/crypto/password/Digester.java:66 (MessageDigest, method createDigest)",
+        "Trace the algorithm expression and runtime configuration at each evidenced call."
+      ],
+      "compatibility_checks": [
+        "Confirm these calls execute in the deployed application before scheduling migration.",
+        "Confirm deployed provider/library version, supported parameters and peer compatibility.",
+        "Confirm ownership, key storage/rotation, protocol or serialized-format constraints and rollback policy."
+      ],
+      "validation_tests": [
+        "Add regression coverage for spring-security-main/crypto/src/main/java/org/springframework/security/crypto/password/Digester.java:66 (MessageDigest, method createDigest). Establish current behavior before changing these calls.",
+        "Exercise each supported configuration and record selected algorithms/providers.",
+        "Test missing, unsupported and malformed algorithm configuration."
+      ],
+      "dependencies": [],
+      "dependency_evidence": [],
+      "qes": "Needs confirmation",
+      "target_date": "Needs confirmation",
+      "inventory_status": "Needs confirmation \u2014 verify deployed assets, exposure, retention, criticality, lead time, effort, capacity and dependencies.",
+      "evidence": [
+        {
+          "finding_id": "F0047",
+          "path": "spring-security-main/crypto/src/main/java/org/springframework/security/crypto/password/Digester.java",
+          "line": 66,
+          "algorithm": "<dynamic>",
+          "api": "MessageDigest",
+          "snippet": "65: \t\ttry {\n66: \t\t\treturn MessageDigest.getInstance(algorithm);\n67: \t\t}\n68: \t\tcatch (NoSuchAlgorithmException ex) {",
+          "snippet_start_line": 65,
+          "enclosing_method": "createDigest",
+          "context_confidence": "lexical method boundary",
+          "receiver": null,
+          "endpoint_clues": [],
+          "source_offset": 1941,
+          "scope_start_offset": 1861,
+          "scope_end_offset": 2098,
+          "scope_start_line": 64,
+          "scope_end_line": 71
+        }
+      ],
+      "sequence_wave": 1,
+      "order_status": "Needs confirmation \u2014 no proven prerequisites; no relative priority implied",
+      "priority": {
+        "scope": "possible production candidates",
+        "order": null,
+        "tied": false,
+        "label": "Priority needs confirmation",
+        "reason": "Algorithm or quantum relevance unresolved; confirm before selecting a migration.No directly associated endpoint annotation was detected; this is not evidence of no exposure.",
+        "evidence_key": [
+          2,
+          1
+        ],
+        "effective_key": [
+          2,
+          1
+        ],
+        "endpoint_clues": [],
+        "quantum_relevance": "Needs confirmation",
+        "production_evidence": "Application source path only; deployed execution is unverified.",
+        "confidence": "provisional source evidence; deployment and business priority unverified",
+        "confirmations_needed": [
+          "Confirm deployed execution and asset ownership.",
+          "Confirm actual algorithm, purpose and provider.",
+          "Confirm endpoint reachability, authentication and deployment configuration.",
+          "Confirm runtime dependencies and compatibility before rollout.",
+          "Supply verified retention, criticality, exposure and effort only if using the optional QES planner."
+        ]
+      }
+    },
+    {
+      "task_id": "M008",
+      "path": "spring-security-main/crypto/src/main/java/org/springframework/security/crypto/password/Pbkdf2PasswordEncoder.java",
+      "context": "application/config; deployment unverified",
+      "kind": "resolve evidence",
+      "scope_action": "Confirm these calls execute in the deployed application before scheduling migration.",
+      "title": "Resolve algorithm: <dynamic>",
+      "algorithms": [
+        "<dynamic>"
+      ],
+      "purpose": "resolve algorithm",
+      "purpose_confidence": "low; API known, algorithm unresolved",
+      "purpose_evidence": "SecretKeyFactory is detected, but its algorithm/provider must be resolved before selecting a migration.",
+      "replacement": "Needs confirmation \u2014 resolve the algorithm/provider before choosing a replacement.",
+      "components_to_change": [
+        "Review and adapt these evidenced components: spring-security-main/crypto/src/main/java/org/springframework/security/crypto/password/Pbkdf2PasswordEncoder.java:174 (SecretKeyFactory, method setAlgorithm); spring-security-main/crypto/src/main/java/org/springframework/security/crypto/password/Pbkdf2PasswordEncoder.java:228 (SecretKeyFactory, method encodedNonNullPassword)",
+        "Trace the algorithm expression and runtime configuration at each evidenced call."
+      ],
+      "compatibility_checks": [
+        "Confirm these calls execute in the deployed application before scheduling migration.",
+        "Confirm deployed provider/library version, supported parameters and peer compatibility.",
+        "Confirm ownership, key storage/rotation, protocol or serialized-format constraints and rollback policy."
+      ],
+      "validation_tests": [
+        "Add regression coverage for spring-security-main/crypto/src/main/java/org/springframework/security/crypto/password/Pbkdf2PasswordEncoder.java:174 (SecretKeyFactory, method setAlgorithm); spring-security-main/crypto/src/main/java/org/springframework/security/crypto/password/Pbkdf2PasswordEncoder.java:228 (SecretKeyFactory, method encodedNonNullPassword). Establish current behavior before changing these calls.",
+        "Exercise each supported configuration and record selected algorithms/providers.",
+        "Test missing, unsupported and malformed algorithm configuration."
+      ],
+      "dependencies": [],
+      "dependency_evidence": [],
+      "qes": "Needs confirmation",
+      "target_date": "Needs confirmation",
+      "inventory_status": "Needs confirmation \u2014 verify deployed assets, exposure, retention, criticality, lead time, effort, capacity and dependencies.",
+      "evidence": [
+        {
+          "finding_id": "F0049",
+          "path": "spring-security-main/crypto/src/main/java/org/springframework/security/crypto/password/Pbkdf2PasswordEncoder.java",
+          "line": 174,
+          "algorithm": "<dynamic>",
+          "api": "SecretKeyFactory",
+          "snippet": "173: \t\ttry {\n174: \t\t\tSecretKeyFactory.getInstance(algorithmName);\n175: \t\t\tthis.algorithm = algorithmName;\n176: \t\t}",
+          "snippet_start_line": 173,
+          "enclosing_method": "setAlgorithm",
+          "context_confidence": "lexical method boundary",
+          "receiver": null,
+          "endpoint_clues": [],
+          "source_offset": 6799,
+          "scope_start_offset": 6519,
+          "scope_end_offset": 7260,
+          "scope_start_line": 168,
+          "scope_end_line": 184
+        },
+        {
+          "finding_id": "F0050",
+          "path": "spring-security-main/crypto/src/main/java/org/springframework/security/crypto/password/Pbkdf2PasswordEncoder.java",
+          "line": 228,
+          "algorithm": "<dynamic>",
+          "api": "SecretKeyFactory",
+          "snippet": "227: \t\t\t\t\tEncodingUtils.concatenate(salt, this.secret), this.iterations, this.hashWidth);\n228: \t\t\tSecretKeyFactory skf = SecretKeyFactory.getInstance(this.algorithm);\n229: \t\t\treturn EncodingUtils.concatenate(salt, skf.generateSecret(spec).getEncoded());\n230: \t\t}",
+          "snippet_start_line": 227,
+          "enclosing_method": "encodedNonNullPassword",
+          "context_confidence": "lexical method boundary",
+          "receiver": "skf",
+          "endpoint_clues": [],
+          "source_offset": 8791,
+          "scope_start_offset": 8519,
+          "scope_end_offset": 9034,
+          "scope_start_line": 224,
+          "scope_end_line": 234
+        }
+      ],
+      "sequence_wave": 1,
+      "order_status": "Needs confirmation \u2014 no proven prerequisites; no relative priority implied",
+      "priority": {
+        "scope": "possible production candidates",
+        "order": null,
+        "tied": false,
+        "label": "Priority needs confirmation",
+        "reason": "Algorithm or quantum relevance unresolved; confirm before selecting a migration.No directly associated endpoint annotation was detected; this is not evidence of no exposure.",
+        "evidence_key": [
+          2,
+          1
+        ],
+        "effective_key": [
+          2,
+          1
+        ],
+        "endpoint_clues": [],
+        "quantum_relevance": "Needs confirmation",
+        "production_evidence": "Application source path only; deployed execution is unverified.",
+        "confidence": "provisional source evidence; deployment and business priority unverified",
+        "confirmations_needed": [
+          "Confirm deployed execution and asset ownership.",
+          "Confirm actual algorithm, purpose and provider.",
+          "Confirm endpoint reachability, authentication and deployment configuration.",
+          "Confirm runtime dependencies and compatibility before rollout.",
+          "Supply verified retention, criticality, exposure and effort only if using the optional QES planner."
+        ]
+      }
+    },
+    {
+      "task_id": "M009",
+      "path": "spring-security-main/web/src/main/java/org/springframework/security/web/authentication/rememberme/TokenBasedRememberMeServices.java",
+      "context": "application/config; deployment unverified",
+      "kind": "resolve evidence",
+      "scope_action": "Confirm these calls execute in the deployed application before scheduling migration.",
+      "title": "Resolve algorithm: <dynamic>",
+      "algorithms": [
+        "<dynamic>"
+      ],
+      "purpose": "resolve algorithm",
+      "purpose_confidence": "low; API known, algorithm unresolved",
+      "purpose_evidence": "MessageDigest is detected, but its algorithm/provider must be resolved before selecting a migration.",
+      "replacement": "Needs confirmation \u2014 resolve the algorithm/provider before choosing a replacement.",
+      "components_to_change": [
+        "Review and adapt these evidenced components: spring-security-main/web/src/main/java/org/springframework/security/web/authentication/rememberme/TokenBasedRememberMeServices.java:186 (MessageDigest, method makeTokenSignature); spring-security-main/web/src/main/java/org/springframework/security/web/authentication/rememberme/TokenBasedRememberMeServices.java:202 (MessageDigest, method makeTokenSignature)",
+        "Trace the algorithm expression and runtime configuration at each evidenced call."
+      ],
+      "compatibility_checks": [
+        "Confirm these calls execute in the deployed application before scheduling migration.",
+        "Confirm deployed provider/library version, supported parameters and peer compatibility.",
+        "Confirm ownership, key storage/rotation, protocol or serialized-format constraints and rollback policy."
+      ],
+      "validation_tests": [
+        "Add regression coverage for spring-security-main/web/src/main/java/org/springframework/security/web/authentication/rememberme/TokenBasedRememberMeServices.java:186 (MessageDigest, method makeTokenSignature); spring-security-main/web/src/main/java/org/springframework/security/web/authentication/rememberme/TokenBasedRememberMeServices.java:202 (MessageDigest, method makeTokenSignature). Establish current behavior before changing these calls.",
+        "Exercise each supported configuration and record selected algorithms/providers.",
+        "Test missing, unsupported and malformed algorithm configuration."
+      ],
+      "dependencies": [],
+      "dependency_evidence": [],
+      "qes": "Needs confirmation",
+      "target_date": "Needs confirmation",
+      "inventory_status": "Needs confirmation \u2014 verify deployed assets, exposure, retention, criticality, lead time, effort, capacity and dependencies.",
+      "evidence": [
+        {
+          "finding_id": "F0137",
+          "path": "spring-security-main/web/src/main/java/org/springframework/security/web/authentication/rememberme/TokenBasedRememberMeServices.java",
+          "line": 186,
+          "algorithm": "<dynamic>",
+          "api": "MessageDigest",
+          "snippet": "185: \t\ttry {\n186: \t\t\tMessageDigest digest = MessageDigest.getInstance(this.encodingAlgorithm.getDigestAlgorithm());\n187: \t\t\treturn new String(Hex.encode(digest.digest(data.getBytes())));\n188: \t\t}",
+          "snippet_start_line": 185,
+          "enclosing_method": "makeTokenSignature",
+          "context_confidence": "lexical method boundary",
+          "receiver": "digest",
+          "endpoint_clues": [],
+          "source_offset": 9033,
+          "scope_start_offset": 8821,
+          "scope_end_offset": 9322,
+          "scope_start_line": 183,
+          "scope_end_line": 192
+        },
+        {
+          "finding_id": "F0138",
+          "path": "spring-security-main/web/src/main/java/org/springframework/security/web/authentication/rememberme/TokenBasedRememberMeServices.java",
+          "line": 202,
+          "algorithm": "<dynamic>",
+          "api": "MessageDigest",
+          "snippet": "201: \t\ttry {\n202: \t\t\tMessageDigest digest = MessageDigest.getInstance(algorithm.getDigestAlgorithm());\n203: \t\t\treturn new String(Hex.encode(digest.digest(data.getBytes())));\n204: \t\t}",
+          "snippet_start_line": 201,
+          "enclosing_method": "makeTokenSignature",
+          "context_confidence": "lexical method boundary",
+          "receiver": "digest",
+          "endpoint_clues": [],
+          "source_offset": 9673,
+          "scope_start_offset": 9412,
+          "scope_end_offset": 9936,
+          "scope_start_line": 198,
+          "scope_end_line": 208
+        }
+      ],
+      "sequence_wave": 1,
+      "order_status": "Needs confirmation \u2014 no proven prerequisites; no relative priority implied",
+      "priority": {
+        "scope": "possible production candidates",
+        "order": null,
+        "tied": false,
+        "label": "Priority needs confirmation",
+        "reason": "Algorithm or quantum relevance unresolved; confirm before selecting a migration.No directly associated endpoint annotation was detected; this is not evidence of no exposure.",
+        "evidence_key": [
+          2,
+          1
+        ],
+        "effective_key": [
+          2,
+          1
+        ],
+        "endpoint_clues": [],
+        "quantum_relevance": "Needs confirmation",
+        "production_evidence": "Application source path only; deployed execution is unverified.",
+        "confidence": "provisional source evidence; deployment and business priority unverified",
+        "confirmations_needed": [
+          "Confirm deployed execution and asset ownership.",
+          "Confirm actual algorithm, purpose and provider.",
+          "Confirm endpoint reachability, authentication and deployment configuration.",
+          "Confirm runtime dependencies and compatibility before rollout.",
+          "Supply verified retention, criticality, exposure and effort only if using the optional QES planner."
+        ]
+      }
+    },
+    {
+      "task_id": "M010",
+      "path": "spring-security-main/config/src/test/java/org/springframework/security/config/annotation/web/configurers/oauth2/client/OidcLogoutConfigurerTests.java",
+      "context": "test",
+      "kind": "resolve evidence",
+      "scope_action": "Confirm fixture purpose and maintain coverage for both legacy and migrated behavior; this is not a production vulnerability.",
+      "title": "Key lifecycle: RSA",
+      "algorithms": [
+        "RSA"
+      ],
+      "purpose": "key lifecycle",
+      "purpose_confidence": "low for final key purpose",
+      "purpose_evidence": "KeyPairGenerator creates or loads keys; signing versus key establishment is not established.",
+      "replacement": "Needs confirmation \u2014 establish the key\u2019s signing or key-establishment role before selecting a replacement.",
+      "components_to_change": [
+        "Review and adapt these evidenced components: spring-security-main/config/src/test/java/org/springframework/security/config/annotation/web/configurers/oauth2/client/OidcLogoutConfigurerTests.java:603 (KeyPairGenerator, method key)",
+        "Trace consumers of the evidenced key generation/loading calls.",
+        "After purpose confirmation, plan compatible generation, import/export, storage and rotation."
+      ],
+      "compatibility_checks": [
+        "Confirm fixture purpose and maintain coverage for both legacy and migrated behavior; this is not a production vulnerability.",
+        "Confirm deployed provider/library version, supported parameters and peer compatibility.",
+        "Confirm ownership, key storage/rotation, protocol or serialized-format constraints and rollback policy."
+      ],
+      "validation_tests": [
+        "Add regression coverage for spring-security-main/config/src/test/java/org/springframework/security/config/annotation/web/configurers/oauth2/client/OidcLogoutConfigurerTests.java:603 (KeyPairGenerator, method key). Establish current behavior before changing these calls.",
+        "Test key generation/import/export and error handling with the chosen provider after role confirmation.",
+        "Regression-test every confirmed key consumer and historical data/signatures."
+      ],
+      "dependencies": [],
+      "dependency_evidence": [],
+      "qes": "Needs confirmation",
+      "target_date": "Needs confirmation",
+      "inventory_status": "Needs confirmation \u2014 verify deployed assets, exposure, retention, criticality, lead time, effort, capacity and dependencies.",
+      "evidence": [
+        {
+          "finding_id": "F0011",
+          "path": "spring-security-main/config/src/test/java/org/springframework/security/config/annotation/web/configurers/oauth2/client/OidcLogoutConfigurerTests.java",
+          "line": 603,
+          "algorithm": "RSA",
+          "api": "KeyPairGenerator",
+          "snippet": "602: \t\t\ttry {\n603: \t\t\t\tKeyPair pair = KeyPairGenerator.getInstance(\"RSA\").generateKeyPair();\n604: \t\t\t\treturn new RSAKey.Builder((RSAPublicKey) pair.getPublic()).privateKey(pair.getPrivate()).build();\n605: \t\t\t}",
+          "snippet_start_line": 602,
+          "enclosing_method": "key",
+          "context_confidence": "lexical method boundary",
+          "receiver": "pair",
+          "endpoint_clues": [],
+          "source_offset": 22553,
+          "scope_start_offset": 22495,
+          "scope_end_offset": 22785,
+          "scope_start_line": 601,
+          "scope_end_line": 609
+        }
+      ],
+      "sequence_wave": 1,
+      "order_status": "Needs confirmation \u2014 no proven prerequisites; no relative priority implied",
+      "priority": {
+        "scope": "tests",
+        "order": 2,
+        "tied": true,
+        "label": "Priority 2 \u2014 tied; relative priority needs confirmation",
+        "reason": "Known classical key material, but its final use needs investigation.No directly associated endpoint annotation was detected; this is not evidence of no exposure.",
+        "evidence_key": [
+          1,
+          1
+        ],
+        "effective_key": [
+          1,
+          1
+        ],
+        "endpoint_clues": [],
+        "quantum_relevance": "classical public-key candidate",
+        "production_evidence": "Test/educational path; not a confirmed production asset.",
+        "confidence": "provisional source evidence; deployment and business priority unverified",
+        "confirmations_needed": [
+          "Confirm deployed execution and asset ownership.",
+          "Confirm actual algorithm, purpose and provider.",
+          "Confirm endpoint reachability, authentication and deployment configuration.",
+          "Confirm runtime dependencies and compatibility before rollout.",
+          "Supply verified retention, criticality, exposure and effort only if using the optional QES planner."
+        ]
+      }
+    },
+    {
+      "task_id": "M011",
+      "path": "spring-security-main/config/src/test/java/org/springframework/security/config/annotation/web/configurers/oauth2/server/resource/OAuth2ResourceServerConfigurerTests.java",
+      "context": "test",
+      "kind": "resolve evidence",
+      "scope_action": "Confirm fixture purpose and maintain coverage for both legacy and migrated behavior; this is not a production vulnerability.",
+      "title": "Key lifecycle: RSA",
+      "algorithms": [
+        "RSA"
+      ],
+      "purpose": "key lifecycle",
+      "purpose_confidence": "low for final key purpose",
+      "purpose_evidence": "KeyFactory creates or loads keys; signing versus key establishment is not established.",
+      "replacement": "Needs confirmation \u2014 establish the key\u2019s signing or key-establishment role before selecting a replacement.",
+      "components_to_change": [
+        "Review and adapt these evidenced components: spring-security-main/config/src/test/java/org/springframework/security/config/annotation/web/configurers/oauth2/server/resource/OAuth2ResourceServerConfigurerTests.java:2346 (KeyFactory, method Needs confirmation)",
+        "Trace consumers of the evidenced key generation/loading calls.",
+        "After purpose confirmation, plan compatible generation, import/export, storage and rotation."
+      ],
+      "compatibility_checks": [
+        "Confirm fixture purpose and maintain coverage for both legacy and migrated behavior; this is not a production vulnerability.",
+        "Confirm deployed provider/library version, supported parameters and peer compatibility.",
+        "Confirm ownership, key storage/rotation, protocol or serialized-format constraints and rollback policy."
+      ],
+      "validation_tests": [
+        "Add regression coverage for spring-security-main/config/src/test/java/org/springframework/security/config/annotation/web/configurers/oauth2/server/resource/OAuth2ResourceServerConfigurerTests.java:2346 (KeyFactory, method Needs confirmation). Establish current behavior before changing these calls.",
+        "Test key generation/import/export and error handling with the chosen provider after role confirmation.",
+        "Regression-test every confirmed key consumer and historical data/signatures."
+      ],
+      "dependencies": [],
+      "dependency_evidence": [],
+      "qes": "Needs confirmation",
+      "target_date": "Needs confirmation",
+      "inventory_status": "Needs confirmation \u2014 verify deployed assets, exposure, retention, criticality, lead time, effort, capacity and dependencies.",
+      "evidence": [
+        {
+          "finding_id": "F0014",
+          "path": "spring-security-main/config/src/test/java/org/springframework/security/config/annotation/web/configurers/oauth2/server/resource/OAuth2ResourceServerConfigurerTests.java",
+          "line": 2346,
+          "algorithm": "RSA",
+          "api": "KeyFactory",
+          "snippet": "2345: \t\tJwtDecoder decoder() throws Exception {\n2346: \t\t\tRSAPublicKey publicKey = (RSAPublicKey) KeyFactory.getInstance(\"RSA\")\n2347: \t\t\t\t.generatePublic(new X509EncodedKeySpec(this.spec));\n2348: \t\t\treturn NimbusJwtDecoder.withPublicKey(publicKey).build();",
+          "snippet_start_line": 2345,
+          "enclosing_method": null,
+          "context_confidence": "Needs confirmation",
+          "receiver": null,
+          "endpoint_clues": [],
+          "source_offset": 93046,
+          "scope_start_offset": 0,
+          "scope_end_offset": 104318,
+          "scope_start_line": 1,
+          "scope_end_line": 2798
+        }
+      ],
+      "sequence_wave": 1,
+      "order_status": "Needs confirmation \u2014 no proven prerequisites; no relative priority implied",
+      "priority": {
+        "scope": "tests",
+        "order": 2,
+        "tied": true,
+        "label": "Priority 2 \u2014 tied; relative priority needs confirmation",
+        "reason": "Known classical key material, but its final use needs investigation.No directly associated endpoint annotation was detected; this is not evidence of no exposure.",
+        "evidence_key": [
+          1,
+          1
+        ],
+        "effective_key": [
+          1,
+          1
+        ],
+        "endpoint_clues": [],
+        "quantum_relevance": "classical public-key candidate",
+        "production_evidence": "Test/educational path; not a confirmed production asset.",
+        "confidence": "provisional source evidence; deployment and business priority unverified",
+        "confirmations_needed": [
+          "Confirm deployed execution and asset ownership.",
+          "Confirm actual algorithm, purpose and provider.",
+          "Confirm endpoint reachability, authentication and deployment configuration.",
+          "Confirm runtime dependencies and compatibility before rollout.",
+          "Supply verified retention, criticality, exposure and effort only if using the optional QES planner."
+        ]
+      }
+    },
+    {
+      "task_id": "M012",
+      "path": "spring-security-main/config/src/test/java/org/springframework/security/config/web/server/OAuth2ResourceServerSpecTests.java",
+      "context": "test",
+      "kind": "resolve evidence",
+      "scope_action": "Confirm fixture purpose and maintain coverage for both legacy and migrated behavior; this is not a production vulnerability.",
+      "title": "Key lifecycle: RSA",
+      "algorithms": [
+        "RSA"
+      ],
+      "purpose": "key lifecycle",
+      "purpose_confidence": "low for final key purpose",
+      "purpose_evidence": "KeyFactory creates or loads keys; signing versus key establishment is not established.",
+      "replacement": "Needs confirmation \u2014 establish the key\u2019s signing or key-establishment role before selecting a replacement.",
+      "components_to_change": [
+        "Review and adapt these evidenced components: spring-security-main/config/src/test/java/org/springframework/security/config/web/server/OAuth2ResourceServerSpecTests.java:736 (KeyFactory, method publicKey)",
+        "Trace consumers of the evidenced key generation/loading calls.",
+        "After purpose confirmation, plan compatible generation, import/export, storage and rotation."
+      ],
+      "compatibility_checks": [
+        "Confirm fixture purpose and maintain coverage for both legacy and migrated behavior; this is not a production vulnerability.",
+        "Confirm deployed provider/library version, supported parameters and peer compatibility.",
+        "Confirm ownership, key storage/rotation, protocol or serialized-format constraints and rollback policy."
+      ],
+      "validation_tests": [
+        "Add regression coverage for spring-security-main/config/src/test/java/org/springframework/security/config/web/server/OAuth2ResourceServerSpecTests.java:736 (KeyFactory, method publicKey). Establish current behavior before changing these calls.",
+        "Test key generation/import/export and error handling with the chosen provider after role confirmation.",
+        "Regression-test every confirmed key consumer and historical data/signatures."
+      ],
+      "dependencies": [],
+      "dependency_evidence": [],
+      "qes": "Needs confirmation",
+      "target_date": "Needs confirmation",
+      "inventory_status": "Needs confirmation \u2014 verify deployed assets, exposure, retention, criticality, lead time, effort, capacity and dependencies.",
+      "evidence": [
+        {
+          "finding_id": "F0016",
+          "path": "spring-security-main/config/src/test/java/org/springframework/security/config/web/server/OAuth2ResourceServerSpecTests.java",
+          "line": 736,
+          "algorithm": "RSA",
+          "api": "KeyFactory",
+          "snippet": "735: \t\ttry {\n736: \t\t\tKeyFactory factory = KeyFactory.getInstance(\"RSA\");\n737: \t\t\trsaPublicKey = (RSAPublicKey) factory.generatePublic(spec);\n738: \t\t}",
+          "snippet_start_line": 735,
+          "enclosing_method": "publicKey",
+          "context_confidence": "lexical method boundary",
+          "receiver": "factory",
+          "endpoint_clues": [],
+          "source_offset": 32470,
+          "scope_start_offset": 31592,
+          "scope_end_offset": 32688,
+          "scope_start_line": 730,
+          "scope_end_line": 743
+        }
+      ],
+      "sequence_wave": 1,
+      "order_status": "Needs confirmation \u2014 no proven prerequisites; no relative priority implied",
+      "priority": {
+        "scope": "tests",
+        "order": 2,
+        "tied": true,
+        "label": "Priority 2 \u2014 tied; relative priority needs confirmation",
+        "reason": "Known classical key material, but its final use needs investigation.No directly associated endpoint annotation was detected; this is not evidence of no exposure.",
+        "evidence_key": [
+          1,
+          1
+        ],
+        "effective_key": [
+          1,
+          1
+        ],
+        "endpoint_clues": [],
+        "quantum_relevance": "classical public-key candidate",
+        "production_evidence": "Test/educational path; not a confirmed production asset.",
+        "confidence": "provisional source evidence; deployment and business priority unverified",
+        "confirmations_needed": [
+          "Confirm deployed execution and asset ownership.",
+          "Confirm actual algorithm, purpose and provider.",
+          "Confirm endpoint reachability, authentication and deployment configuration.",
+          "Confirm runtime dependencies and compatibility before rollout.",
+          "Supply verified retention, criticality, exposure and effort only if using the optional QES planner."
+        ]
+      }
+    },
+    {
+      "task_id": "M013",
+      "path": "spring-security-main/config/src/test/java/org/springframework/security/config/web/server/OidcLogoutSpecTests.java",
+      "context": "test",
+      "kind": "resolve evidence",
+      "scope_action": "Confirm fixture purpose and maintain coverage for both legacy and migrated behavior; this is not a production vulnerability.",
+      "title": "Key lifecycle: RSA",
+      "algorithms": [
+        "RSA"
+      ],
+      "purpose": "key lifecycle",
+      "purpose_confidence": "low for final key purpose",
+      "purpose_evidence": "KeyPairGenerator creates or loads keys; signing versus key establishment is not established.",
+      "replacement": "Needs confirmation \u2014 establish the key\u2019s signing or key-establishment role before selecting a replacement.",
+      "components_to_change": [
+        "Review and adapt these evidenced components: spring-security-main/config/src/test/java/org/springframework/security/config/web/server/OidcLogoutSpecTests.java:724 (KeyPairGenerator, method key)",
+        "Trace consumers of the evidenced key generation/loading calls.",
+        "After purpose confirmation, plan compatible generation, import/export, storage and rotation."
+      ],
+      "compatibility_checks": [
+        "Confirm fixture purpose and maintain coverage for both legacy and migrated behavior; this is not a production vulnerability.",
+        "Confirm deployed provider/library version, supported parameters and peer compatibility.",
+        "Confirm ownership, key storage/rotation, protocol or serialized-format constraints and rollback policy."
+      ],
+      "validation_tests": [
+        "Add regression coverage for spring-security-main/config/src/test/java/org/springframework/security/config/web/server/OidcLogoutSpecTests.java:724 (KeyPairGenerator, method key). Establish current behavior before changing these calls.",
+        "Test key generation/import/export and error handling with the chosen provider after role confirmation.",
+        "Regression-test every confirmed key consumer and historical data/signatures."
+      ],
+      "dependencies": [],
+      "dependency_evidence": [],
+      "qes": "Needs confirmation",
+      "target_date": "Needs confirmation",
+      "inventory_status": "Needs confirmation \u2014 verify deployed assets, exposure, retention, criticality, lead time, effort, capacity and dependencies.",
+      "evidence": [
+        {
+          "finding_id": "F0017",
+          "path": "spring-security-main/config/src/test/java/org/springframework/security/config/web/server/OidcLogoutSpecTests.java",
+          "line": 724,
+          "algorithm": "RSA",
+          "api": "KeyPairGenerator",
+          "snippet": "723: \t\t\ttry {\n724: \t\t\t\tKeyPair pair = KeyPairGenerator.getInstance(\"RSA\").generateKeyPair();\n725: \t\t\t\treturn new RSAKey.Builder((RSAPublicKey) pair.getPublic()).privateKey(pair.getPrivate()).build();\n726: \t\t\t}",
+          "snippet_start_line": 723,
+          "enclosing_method": "key",
+          "context_confidence": "lexical method boundary",
+          "receiver": "pair",
+          "endpoint_clues": [],
+          "source_offset": 25483,
+          "scope_start_offset": 25425,
+          "scope_end_offset": 25715,
+          "scope_start_line": 722,
+          "scope_end_line": 730
+        }
+      ],
+      "sequence_wave": 1,
+      "order_status": "Needs confirmation \u2014 no proven prerequisites; no relative priority implied",
+      "priority": {
+        "scope": "tests",
+        "order": 2,
+        "tied": true,
+        "label": "Priority 2 \u2014 tied; relative priority needs confirmation",
+        "reason": "Known classical key material, but its final use needs investigation.No directly associated endpoint annotation was detected; this is not evidence of no exposure.",
+        "evidence_key": [
+          1,
+          1
+        ],
+        "effective_key": [
+          1,
+          1
+        ],
+        "endpoint_clues": [],
+        "quantum_relevance": "classical public-key candidate",
+        "production_evidence": "Test/educational path; not a confirmed production asset.",
+        "confidence": "provisional source evidence; deployment and business priority unverified",
+        "confirmations_needed": [
+          "Confirm deployed execution and asset ownership.",
+          "Confirm actual algorithm, purpose and provider.",
+          "Confirm endpoint reachability, authentication and deployment configuration.",
+          "Confirm runtime dependencies and compatibility before rollout.",
+          "Supply verified retention, criticality, exposure and effort only if using the optional QES planner."
+        ]
+      }
+    },
+    {
+      "task_id": "M014",
+      "path": "spring-security-main/crypto/src/test/java/org/springframework/security/crypto/encrypt/CryptoAssumptions.java",
+      "context": "test",
+      "kind": "resolve evidence",
+      "scope_action": "Confirm fixture purpose and maintain coverage for both legacy and migrated behavior; this is not a production vulnerability.",
+      "title": "Resolve algorithm: <dynamic>",
+      "algorithms": [
+        "<dynamic>"
+      ],
+      "purpose": "resolve algorithm",
+      "purpose_confidence": "low; API known, algorithm unresolved",
+      "purpose_evidence": "Cipher is detected, but its algorithm/provider must be resolved before selecting a migration.",
+      "replacement": "Needs confirmation \u2014 resolve the algorithm/provider before choosing a replacement.",
+      "components_to_change": [
+        "Review and adapt these evidenced components: spring-security-main/crypto/src/test/java/org/springframework/security/crypto/encrypt/CryptoAssumptions.java:43 (Cipher, method assumeAes256)",
+        "Trace the algorithm expression and runtime configuration at each evidenced call."
+      ],
+      "compatibility_checks": [
+        "Confirm fixture purpose and maintain coverage for both legacy and migrated behavior; this is not a production vulnerability.",
+        "Confirm deployed provider/library version, supported parameters and peer compatibility.",
+        "Confirm ownership, key storage/rotation, protocol or serialized-format constraints and rollback policy."
+      ],
+      "validation_tests": [
+        "Add regression coverage for spring-security-main/crypto/src/test/java/org/springframework/security/crypto/encrypt/CryptoAssumptions.java:43 (Cipher, method assumeAes256). Establish current behavior before changing these calls.",
+        "Exercise each supported configuration and record selected algorithms/providers.",
+        "Test missing, unsupported and malformed algorithm configuration."
+      ],
+      "dependencies": [],
+      "dependency_evidence": [],
+      "qes": "Needs confirmation",
+      "target_date": "Needs confirmation",
+      "inventory_status": "Needs confirmation \u2014 verify deployed assets, exposure, retention, criticality, lead time, effort, capacity and dependencies.",
+      "evidence": [
+        {
+          "finding_id": "F0086",
+          "path": "spring-security-main/crypto/src/test/java/org/springframework/security/crypto/encrypt/CryptoAssumptions.java",
+          "line": 43,
+          "algorithm": "<dynamic>",
+          "api": "Cipher",
+          "snippet": "42: \t\ttry {\n43: \t\t\tCipher.getInstance(cipherAlgorithm);\n44: \t\t\taes256Available = Cipher.getMaxAllowedKeyLength(\"[redacted]\") >= 256;\n45: \t\t}",
+          "snippet_start_line": 42,
+          "enclosing_method": "assumeAes256",
+          "context_confidence": "lexical method boundary",
+          "receiver": null,
+          "endpoint_clues": [],
+          "source_offset": 1197,
+          "scope_start_offset": 1092,
+          "scope_end_offset": 1675,
+          "scope_start_line": 40,
+          "scope_end_line": 53
+        }
+      ],
+      "sequence_wave": 1,
+      "order_status": "Needs confirmation \u2014 no proven prerequisites; no relative priority implied",
+      "priority": {
+        "scope": "tests",
+        "order": null,
+        "tied": false,
+        "label": "Priority needs confirmation",
+        "reason": "Algorithm or quantum relevance unresolved; confirm before selecting a migration.No directly associated endpoint annotation was detected; this is not evidence of no exposure.",
+        "evidence_key": [
+          2,
+          1
+        ],
+        "effective_key": [
+          2,
+          1
+        ],
+        "endpoint_clues": [],
+        "quantum_relevance": "Needs confirmation",
+        "production_evidence": "Test/educational path; not a confirmed production asset.",
+        "confidence": "provisional source evidence; deployment and business priority unverified",
+        "confirmations_needed": [
+          "Confirm deployed execution and asset ownership.",
+          "Confirm actual algorithm, purpose and provider.",
+          "Confirm endpoint reachability, authentication and deployment configuration.",
+          "Confirm runtime dependencies and compatibility before rollout.",
+          "Supply verified retention, criticality, exposure and effort only if using the optional QES planner."
+        ]
+      }
+    },
+    {
+      "task_id": "M015",
+      "path": "spring-security-main/oauth2/oauth2-authorization-server/src/test/java/org/springframework/security/oauth2/server/authorization/util/X509CertificateUtils.java",
+      "context": "test",
+      "kind": "resolve evidence",
+      "scope_action": "Confirm fixture purpose and maintain coverage for both legacy and migrated behavior; this is not a production vulnerability.",
+      "title": "Key lifecycle: RSA",
+      "algorithms": [
+        "RSA"
+      ],
+      "purpose": "key lifecycle",
+      "purpose_confidence": "low for final key purpose",
+      "purpose_evidence": "KeyPairGenerator creates or loads keys; signing versus key establishment is not established.",
+      "replacement": "Needs confirmation \u2014 establish the key\u2019s signing or key-establishment role before selecting a replacement.",
+      "components_to_change": [
+        "Review and adapt these evidenced components: spring-security-main/oauth2/oauth2-authorization-server/src/test/java/org/springframework/security/oauth2/server/authorization/util/X509CertificateUtils.java:75 (KeyPairGenerator, method generateRSAKeyPair)",
+        "Trace consumers of the evidenced key generation/loading calls.",
+        "After purpose confirmation, plan compatible generation, import/export, storage and rotation."
+      ],
+      "compatibility_checks": [
+        "Confirm fixture purpose and maintain coverage for both legacy and migrated behavior; this is not a production vulnerability.",
+        "Confirm deployed provider/library version, supported parameters and peer compatibility.",
+        "Confirm ownership, key storage/rotation, protocol or serialized-format constraints and rollback policy."
+      ],
+      "validation_tests": [
+        "Add regression coverage for spring-security-main/oauth2/oauth2-authorization-server/src/test/java/org/springframework/security/oauth2/server/authorization/util/X509CertificateUtils.java:75 (KeyPairGenerator, method generateRSAKeyPair). Establish current behavior before changing these calls.",
+        "Test key generation/import/export and error handling with the chosen provider after role confirmation.",
+        "Regression-test every confirmed key consumer and historical data/signatures."
+      ],
+      "dependencies": [],
+      "dependency_evidence": [],
+      "qes": "Needs confirmation",
+      "target_date": "Needs confirmation",
+      "inventory_status": "Needs confirmation \u2014 verify deployed assets, exposure, retention, criticality, lead time, effort, capacity and dependencies.",
+      "evidence": [
+        {
+          "finding_id": "F0114",
+          "path": "spring-security-main/oauth2/oauth2-authorization-server/src/test/java/org/springframework/security/oauth2/server/authorization/util/X509CertificateUtils.java",
+          "line": 75,
+          "algorithm": "RSA",
+          "api": "KeyPairGenerator",
+          "snippet": "74: \t\ttry {\n75: \t\t\tKeyPairGenerator keyPairGenerator = KeyPairGenerator.getInstance(\"RSA\", BC_PROVIDER);\n76: \t\t\tkeyPairGenerator.initialize(new RSAKeyGenParameterSpec(2048, RSAKeyGenParameterSpec.F4));\n77: \t\t\tkeyPair = keyPairGenerator.generateKeyPair();",
+          "snippet_start_line": 74,
+          "enclosing_method": "generateRSAKeyPair",
+          "context_confidence": "lexical method boundary",
+          "receiver": "keyPairGenerator",
+          "endpoint_clues": [],
+          "source_offset": 2484,
+          "scope_start_offset": 2373,
+          "scope_end_offset": 2769,
+          "scope_start_line": 72,
+          "scope_end_line": 83
+        }
+      ],
+      "sequence_wave": 1,
+      "order_status": "Needs confirmation \u2014 no proven prerequisites; no relative priority implied",
+      "priority": {
+        "scope": "tests",
+        "order": 2,
+        "tied": true,
+        "label": "Priority 2 \u2014 tied; relative priority needs confirmation",
+        "reason": "Known classical key material, but its final use needs investigation.No directly associated endpoint annotation was detected; this is not evidence of no exposure.",
+        "evidence_key": [
+          1,
+          1
+        ],
+        "effective_key": [
+          1,
+          1
+        ],
+        "endpoint_clues": [],
+        "quantum_relevance": "classical public-key candidate",
+        "production_evidence": "Test/educational path; not a confirmed production asset.",
+        "confidence": "provisional source evidence; deployment and business priority unverified",
+        "confirmations_needed": [
+          "Confirm deployed execution and asset ownership.",
+          "Confirm actual algorithm, purpose and provider.",
+          "Confirm endpoint reachability, authentication and deployment configuration.",
+          "Confirm runtime dependencies and compatibility before rollout.",
+          "Supply verified retention, criticality, exposure and effort only if using the optional QES planner."
+        ]
+      }
+    },
+    {
+      "task_id": "M016",
+      "path": "spring-security-main/oauth2/oauth2-client/src/test/java/org/springframework/security/oauth2/client/endpoint/NimbusJwtClientAuthenticationParametersConverterTests.java",
+      "context": "test",
+      "kind": "resolve evidence",
+      "scope_action": "Confirm fixture purpose and maintain coverage for both legacy and migrated behavior; this is not a production vulnerability.",
+      "title": "Key lifecycle: RSA",
+      "algorithms": [
+        "RSA"
+      ],
+      "purpose": "key lifecycle",
+      "purpose_confidence": "low for final key purpose",
+      "purpose_evidence": "KeyPairGenerator creates or loads keys; signing versus key establishment is not established.",
+      "replacement": "Needs confirmation \u2014 establish the key\u2019s signing or key-establishment role before selecting a replacement.",
+      "components_to_change": [
+        "Review and adapt these evidenced components: spring-security-main/oauth2/oauth2-client/src/test/java/org/springframework/security/oauth2/client/endpoint/NimbusJwtClientAuthenticationParametersConverterTests.java:266 (KeyPairGenerator, method generateRsaJwk)",
+        "Trace consumers of the evidenced key generation/loading calls.",
+        "After purpose confirmation, plan compatible generation, import/export, storage and rotation."
+      ],
+      "compatibility_checks": [
+        "Confirm fixture purpose and maintain coverage for both legacy and migrated behavior; this is not a production vulnerability.",
+        "Confirm deployed provider/library version, supported parameters and peer compatibility.",
+        "Confirm ownership, key storage/rotation, protocol or serialized-format constraints and rollback policy."
+      ],
+      "validation_tests": [
+        "Add regression coverage for spring-security-main/oauth2/oauth2-client/src/test/java/org/springframework/security/oauth2/client/endpoint/NimbusJwtClientAuthenticationParametersConverterTests.java:266 (KeyPairGenerator, method generateRsaJwk). Establish current behavior before changing these calls.",
+        "Test key generation/import/export and error handling with the chosen provider after role confirmation.",
+        "Regression-test every confirmed key consumer and historical data/signatures."
+      ],
+      "dependencies": [],
+      "dependency_evidence": [],
+      "qes": "Needs confirmation",
+      "target_date": "Needs confirmation",
+      "inventory_status": "Needs confirmation \u2014 verify deployed assets, exposure, retention, criticality, lead time, effort, capacity and dependencies.",
+      "evidence": [
+        {
+          "finding_id": "F0120",
+          "path": "spring-security-main/oauth2/oauth2-client/src/test/java/org/springframework/security/oauth2/client/endpoint/NimbusJwtClientAuthenticationParametersConverterTests.java",
+          "line": 266,
+          "algorithm": "RSA",
+          "api": "KeyPairGenerator",
+          "snippet": "265: \t\ttry {\n266: \t\t\tKeyPairGenerator keyPairGenerator = KeyPairGenerator.getInstance(\"RSA\");\n267: \t\t\tkeyPairGenerator.initialize(2048);\n268: \t\t\tkeyPair = keyPairGenerator.generateKeyPair();",
+          "snippet_start_line": 265,
+          "enclosing_method": "generateRsaJwk",
+          "context_confidence": "lexical method boundary",
+          "receiver": "keyPairGenerator",
+          "endpoint_clues": [],
+          "source_offset": 12011,
+          "scope_start_offset": 11904,
+          "scope_end_offset": 12501,
+          "scope_start_line": 263,
+          "scope_end_line": 281
+        }
+      ],
+      "sequence_wave": 1,
+      "order_status": "Needs confirmation \u2014 no proven prerequisites; no relative priority implied",
+      "priority": {
+        "scope": "tests",
+        "order": 2,
+        "tied": true,
+        "label": "Priority 2 \u2014 tied; relative priority needs confirmation",
+        "reason": "Known classical key material, but its final use needs investigation.No directly associated endpoint annotation was detected; this is not evidence of no exposure.",
+        "evidence_key": [
+          1,
+          1
+        ],
+        "effective_key": [
+          1,
+          1
+        ],
+        "endpoint_clues": [],
+        "quantum_relevance": "classical public-key candidate",
+        "production_evidence": "Test/educational path; not a confirmed production asset.",
+        "confidence": "provisional source evidence; deployment and business priority unverified",
+        "confirmations_needed": [
+          "Confirm deployed execution and asset ownership.",
+          "Confirm actual algorithm, purpose and provider.",
+          "Confirm endpoint reachability, authentication and deployment configuration.",
+          "Confirm runtime dependencies and compatibility before rollout.",
+          "Supply verified retention, criticality, exposure and effort only if using the optional QES planner."
+        ]
+      }
+    },
+    {
+      "task_id": "M017",
+      "path": "spring-security-main/oauth2/oauth2-jose/src/test/java/org/springframework/security/oauth2/jose/TestJwks.java",
+      "context": "test",
+      "kind": "resolve evidence",
+      "scope_action": "Confirm fixture purpose and maintain coverage for both legacy and migrated behavior; this is not a production vulnerability.",
+      "title": "Key lifecycle: RSA",
+      "algorithms": [
+        "RSA"
+      ],
+      "purpose": "key lifecycle",
+      "purpose_confidence": "low for final key purpose",
+      "purpose_evidence": "KeyPairGenerator creates or loads keys; signing versus key establishment is not established.",
+      "replacement": "Needs confirmation \u2014 establish the key\u2019s signing or key-establishment role before selecting a replacement.",
+      "components_to_change": [
+        "Review and adapt these evidenced components: spring-security-main/oauth2/oauth2-jose/src/test/java/org/springframework/security/oauth2/jose/TestJwks.java:42 (KeyPairGenerator, method Needs confirmation)",
+        "Trace consumers of the evidenced key generation/loading calls.",
+        "After purpose confirmation, plan compatible generation, import/export, storage and rotation."
+      ],
+      "compatibility_checks": [
+        "Confirm fixture purpose and maintain coverage for both legacy and migrated behavior; this is not a production vulnerability.",
+        "Confirm deployed provider/library version, supported parameters and peer compatibility.",
+        "Confirm ownership, key storage/rotation, protocol or serialized-format constraints and rollback policy."
+      ],
+      "validation_tests": [
+        "Add regression coverage for spring-security-main/oauth2/oauth2-jose/src/test/java/org/springframework/security/oauth2/jose/TestJwks.java:42 (KeyPairGenerator, method Needs confirmation). Establish current behavior before changing these calls.",
+        "Test key generation/import/export and error handling with the chosen provider after role confirmation.",
+        "Regression-test every confirmed key consumer and historical data/signatures."
+      ],
+      "dependencies": [],
+      "dependency_evidence": [],
+      "qes": "Needs confirmation",
+      "target_date": "Needs confirmation",
+      "inventory_status": "Needs confirmation \u2014 verify deployed assets, exposure, retention, criticality, lead time, effort, capacity and dependencies.",
+      "evidence": [
+        {
+          "finding_id": "F0124",
+          "path": "spring-security-main/oauth2/oauth2-jose/src/test/java/org/springframework/security/oauth2/jose/TestJwks.java",
+          "line": 42,
+          "algorithm": "RSA",
+          "api": "KeyPairGenerator",
+          "snippet": "41: \t\ttry {\n42: \t\t\trsaKeyPairGenerator = KeyPairGenerator.getInstance(\"RSA\");\n43: \t\t\trsaKeyPairGenerator.initialize(2048);\n44: \t\t}",
+          "snippet_start_line": 41,
+          "enclosing_method": null,
+          "context_confidence": "Needs confirmation",
+          "receiver": "rsaKeyPairGenerator",
+          "endpoint_clues": [],
+          "source_offset": 1308,
+          "scope_start_offset": 0,
+          "scope_end_offset": 3217,
+          "scope_start_line": 1,
+          "scope_end_line": 115
+        }
+      ],
+      "sequence_wave": 1,
+      "order_status": "Needs confirmation \u2014 no proven prerequisites; no relative priority implied",
+      "priority": {
+        "scope": "tests",
+        "order": 2,
+        "tied": true,
+        "label": "Priority 2 \u2014 tied; relative priority needs confirmation",
+        "reason": "Known classical key material, but its final use needs investigation.No directly associated endpoint annotation was detected; this is not evidence of no exposure.",
+        "evidence_key": [
+          1,
+          1
+        ],
+        "effective_key": [
+          1,
+          1
+        ],
+        "endpoint_clues": [],
+        "quantum_relevance": "classical public-key candidate",
+        "production_evidence": "Test/educational path; not a confirmed production asset.",
+        "confidence": "provisional source evidence; deployment and business priority unverified",
+        "confirmations_needed": [
+          "Confirm deployed execution and asset ownership.",
+          "Confirm actual algorithm, purpose and provider.",
+          "Confirm endpoint reachability, authentication and deployment configuration.",
+          "Confirm runtime dependencies and compatibility before rollout.",
+          "Supply verified retention, criticality, exposure and effort only if using the optional QES planner."
+        ]
+      }
+    },
+    {
+      "task_id": "M018",
+      "path": "spring-security-main/oauth2/oauth2-jose/src/test/java/org/springframework/security/oauth2/jose/TestKeys.java",
+      "context": "test",
+      "kind": "resolve evidence",
+      "scope_action": "Confirm fixture purpose and maintain coverage for both legacy and migrated behavior; this is not a production vulnerability.",
+      "title": "Key lifecycle: EC",
+      "algorithms": [
+        "EC"
+      ],
+      "purpose": "key lifecycle",
+      "purpose_confidence": "low for final key purpose",
+      "purpose_evidence": "KeyPairGenerator creates or loads keys; signing versus key establishment is not established.",
+      "replacement": "Needs confirmation \u2014 establish the key\u2019s signing or key-establishment role before selecting a replacement.",
+      "components_to_change": [
+        "Review and adapt these evidenced components: spring-security-main/oauth2/oauth2-jose/src/test/java/org/springframework/security/oauth2/jose/TestKeys.java:137 (KeyPairGenerator, method Needs confirmation)",
+        "Trace consumers of the evidenced key generation/loading calls.",
+        "After purpose confirmation, plan compatible generation, import/export, storage and rotation."
+      ],
+      "compatibility_checks": [
+        "Confirm fixture purpose and maintain coverage for both legacy and migrated behavior; this is not a production vulnerability.",
+        "Confirm deployed provider/library version, supported parameters and peer compatibility.",
+        "Confirm ownership, key storage/rotation, protocol or serialized-format constraints and rollback policy."
+      ],
+      "validation_tests": [
+        "Add regression coverage for spring-security-main/oauth2/oauth2-jose/src/test/java/org/springframework/security/oauth2/jose/TestKeys.java:137 (KeyPairGenerator, method Needs confirmation). Establish current behavior before changing these calls.",
+        "Test key generation/import/export and error handling with the chosen provider after role confirmation.",
+        "Regression-test every confirmed key consumer and historical data/signatures."
+      ],
+      "dependencies": [],
+      "dependency_evidence": [],
+      "qes": "Needs confirmation",
+      "target_date": "Needs confirmation",
+      "inventory_status": "Needs confirmation \u2014 verify deployed assets, exposure, retention, criticality, lead time, effort, capacity and dependencies.",
+      "evidence": [
+        {
+          "finding_id": "F0126",
+          "path": "spring-security-main/oauth2/oauth2-jose/src/test/java/org/springframework/security/oauth2/jose/TestKeys.java",
+          "line": 137,
+          "algorithm": "EC",
+          "api": "KeyPairGenerator",
+          "snippet": "136: \t\ttry {\n137: \t\t\tKeyPairGenerator keyPairGenerator = KeyPairGenerator.getInstance(\"EC\");\n138: \t\t\tkeyPairGenerator.initialize(ecParameterSpec);\n139: \t\t\tkeyPair = keyPairGenerator.generateKeyPair();",
+          "snippet_start_line": 136,
+          "enclosing_method": null,
+          "context_confidence": "Needs confirmation",
+          "receiver": "keyPairGenerator",
+          "endpoint_clues": [],
+          "source_offset": 6072,
+          "scope_start_offset": 0,
+          "scope_end_offset": 6329,
+          "scope_start_line": 1,
+          "scope_end_line": 151
+        }
+      ],
+      "sequence_wave": 1,
+      "order_status": "Needs confirmation \u2014 no proven prerequisites; no relative priority implied",
+      "priority": {
+        "scope": "tests",
+        "order": 2,
+        "tied": true,
+        "label": "Priority 2 \u2014 tied; relative priority needs confirmation",
+        "reason": "Known classical key material, but its final use needs investigation.No directly associated endpoint annotation was detected; this is not evidence of no exposure.",
+        "evidence_key": [
+          1,
+          1
+        ],
+        "effective_key": [
+          1,
+          1
+        ],
+        "endpoint_clues": [],
+        "quantum_relevance": "classical public-key candidate",
+        "production_evidence": "Test/educational path; not a confirmed production asset.",
+        "confidence": "provisional source evidence; deployment and business priority unverified",
+        "confirmations_needed": [
+          "Confirm deployed execution and asset ownership.",
+          "Confirm actual algorithm, purpose and provider.",
+          "Confirm endpoint reachability, authentication and deployment configuration.",
+          "Confirm runtime dependencies and compatibility before rollout.",
+          "Supply verified retention, criticality, exposure and effort only if using the optional QES planner."
+        ]
+      }
+    },
+    {
+      "task_id": "M019",
+      "path": "spring-security-main/oauth2/oauth2-jose/src/test/java/org/springframework/security/oauth2/jose/TestKeys.java",
+      "context": "test",
+      "kind": "resolve evidence",
+      "scope_action": "Confirm fixture purpose and maintain coverage for both legacy and migrated behavior; this is not a production vulnerability.",
+      "title": "Key lifecycle: RSA",
+      "algorithms": [
+        "RSA"
+      ],
+      "purpose": "key lifecycle",
+      "purpose_confidence": "low for final key purpose",
+      "purpose_evidence": "KeyFactory creates or loads keys; signing versus key establishment is not established.",
+      "replacement": "Needs confirmation \u2014 establish the key\u2019s signing or key-establishment role before selecting a replacement.",
+      "components_to_change": [
+        "Review and adapt these evidenced components: spring-security-main/oauth2/oauth2-jose/src/test/java/org/springframework/security/oauth2/jose/TestKeys.java:47 (KeyFactory, method Needs confirmation)",
+        "Trace consumers of the evidenced key generation/loading calls.",
+        "After purpose confirmation, plan compatible generation, import/export, storage and rotation."
+      ],
+      "compatibility_checks": [
+        "Confirm fixture purpose and maintain coverage for both legacy and migrated behavior; this is not a production vulnerability.",
+        "Confirm deployed provider/library version, supported parameters and peer compatibility.",
+        "Confirm ownership, key storage/rotation, protocol or serialized-format constraints and rollback policy."
+      ],
+      "validation_tests": [
+        "Add regression coverage for spring-security-main/oauth2/oauth2-jose/src/test/java/org/springframework/security/oauth2/jose/TestKeys.java:47 (KeyFactory, method Needs confirmation). Establish current behavior before changing these calls.",
+        "Test key generation/import/export and error handling with the chosen provider after role confirmation.",
+        "Regression-test every confirmed key consumer and historical data/signatures."
+      ],
+      "dependencies": [],
+      "dependency_evidence": [],
+      "qes": "Needs confirmation",
+      "target_date": "Needs confirmation",
+      "inventory_status": "Needs confirmation \u2014 verify deployed assets, exposure, retention, criticality, lead time, effort, capacity and dependencies.",
+      "evidence": [
+        {
+          "finding_id": "F0125",
+          "path": "spring-security-main/oauth2/oauth2-jose/src/test/java/org/springframework/security/oauth2/jose/TestKeys.java",
+          "line": 47,
+          "algorithm": "RSA",
+          "api": "KeyFactory",
+          "snippet": "46: \t\ttry {\n47: \t\t\tkf = KeyFactory.getInstance(\"RSA\");\n48: \t\t}\n49: \t\tcatch (NoSuchAlgorithmException ex) {",
+          "snippet_start_line": 46,
+          "enclosing_method": null,
+          "context_confidence": "Needs confirmation",
+          "receiver": "kf",
+          "endpoint_clues": [],
+          "source_offset": 1484,
+          "scope_start_offset": 0,
+          "scope_end_offset": 6329,
+          "scope_start_line": 1,
+          "scope_end_line": 151
+        }
+      ],
+      "sequence_wave": 1,
+      "order_status": "Needs confirmation \u2014 no proven prerequisites; no relative priority implied",
+      "priority": {
+        "scope": "tests",
+        "order": 2,
+        "tied": true,
+        "label": "Priority 2 \u2014 tied; relative priority needs confirmation",
+        "reason": "Known classical key material, but its final use needs investigation.No directly associated endpoint annotation was detected; this is not evidence of no exposure.",
+        "evidence_key": [
+          1,
+          1
+        ],
+        "effective_key": [
+          1,
+          1
+        ],
+        "endpoint_clues": [],
+        "quantum_relevance": "classical public-key candidate",
+        "production_evidence": "Test/educational path; not a confirmed production asset.",
+        "confidence": "provisional source evidence; deployment and business priority unverified",
+        "confirmations_needed": [
+          "Confirm deployed execution and asset ownership.",
+          "Confirm actual algorithm, purpose and provider.",
+          "Confirm endpoint reachability, authentication and deployment configuration.",
+          "Confirm runtime dependencies and compatibility before rollout.",
+          "Supply verified retention, criticality, exposure and effort only if using the optional QES planner."
+        ]
+      }
+    },
+    {
+      "task_id": "M020",
+      "path": "spring-security-main/oauth2/oauth2-jose/src/test/java/org/springframework/security/oauth2/jose/X509CertificateUtils.java",
+      "context": "test",
+      "kind": "resolve evidence",
+      "scope_action": "Confirm fixture purpose and maintain coverage for both legacy and migrated behavior; this is not a production vulnerability.",
+      "title": "Key lifecycle: RSA",
+      "algorithms": [
+        "RSA"
+      ],
+      "purpose": "key lifecycle",
+      "purpose_confidence": "low for final key purpose",
+      "purpose_evidence": "KeyPairGenerator creates or loads keys; signing versus key establishment is not established.",
+      "replacement": "Needs confirmation \u2014 establish the key\u2019s signing or key-establishment role before selecting a replacement.",
+      "components_to_change": [
+        "Review and adapt these evidenced components: spring-security-main/oauth2/oauth2-jose/src/test/java/org/springframework/security/oauth2/jose/X509CertificateUtils.java:76 (KeyPairGenerator, method Needs confirmation)",
+        "Trace consumers of the evidenced key generation/loading calls.",
+        "After purpose confirmation, plan compatible generation, import/export, storage and rotation."
+      ],
+      "compatibility_checks": [
+        "Confirm fixture purpose and maintain coverage for both legacy and migrated behavior; this is not a production vulnerability.",
+        "Confirm deployed provider/library version, supported parameters and peer compatibility.",
+        "Confirm ownership, key storage/rotation, protocol or serialized-format constraints and rollback policy."
+      ],
+      "validation_tests": [
+        "Add regression coverage for spring-security-main/oauth2/oauth2-jose/src/test/java/org/springframework/security/oauth2/jose/X509CertificateUtils.java:76 (KeyPairGenerator, method Needs confirmation). Establish current behavior before changing these calls.",
+        "Test key generation/import/export and error handling with the chosen provider after role confirmation.",
+        "Regression-test every confirmed key consumer and historical data/signatures."
+      ],
+      "dependencies": [],
+      "dependency_evidence": [],
+      "qes": "Needs confirmation",
+      "target_date": "Needs confirmation",
+      "inventory_status": "Needs confirmation \u2014 verify deployed assets, exposure, retention, criticality, lead time, effort, capacity and dependencies.",
+      "evidence": [
+        {
+          "finding_id": "F0127",
+          "path": "spring-security-main/oauth2/oauth2-jose/src/test/java/org/springframework/security/oauth2/jose/X509CertificateUtils.java",
+          "line": 76,
+          "algorithm": "RSA",
+          "api": "KeyPairGenerator",
+          "snippet": "75: \t\ttry {\n76: \t\t\tKeyPairGenerator keyPairGenerator = KeyPairGenerator.getInstance(\"RSA\", BC_PROVIDER);\n77: \t\t\tkeyPairGenerator.initialize(new RSAKeyGenParameterSpec(2048, RSAKeyGenParameterSpec.F4));\n78: \t\t\tkeyPair = keyPairGenerator.generateKeyPair();",
+          "snippet_start_line": 75,
+          "enclosing_method": null,
+          "context_confidence": "Needs confirmation",
+          "receiver": "keyPairGenerator",
+          "endpoint_clues": [],
+          "source_offset": 2463,
+          "scope_start_offset": 0,
+          "scope_end_offset": 6862,
+          "scope_start_line": 1,
+          "scope_end_line": 166
+        }
+      ],
+      "sequence_wave": 1,
+      "order_status": "Needs confirmation \u2014 no proven prerequisites; no relative priority implied",
+      "priority": {
+        "scope": "tests",
+        "order": 2,
+        "tied": true,
+        "label": "Priority 2 \u2014 tied; relative priority needs confirmation",
+        "reason": "Known classical key material, but its final use needs investigation.No directly associated endpoint annotation was detected; this is not evidence of no exposure.",
+        "evidence_key": [
+          1,
+          1
+        ],
+        "effective_key": [
+          1,
+          1
+        ],
+        "endpoint_clues": [],
+        "quantum_relevance": "classical public-key candidate",
+        "production_evidence": "Test/educational path; not a confirmed production asset.",
+        "confidence": "provisional source evidence; deployment and business priority unverified",
+        "confirmations_needed": [
+          "Confirm deployed execution and asset ownership.",
+          "Confirm actual algorithm, purpose and provider.",
+          "Confirm endpoint reachability, authentication and deployment configuration.",
+          "Confirm runtime dependencies and compatibility before rollout.",
+          "Supply verified retention, criticality, exposure and effort only if using the optional QES planner."
+        ]
+      }
+    },
+    {
+      "task_id": "M021",
+      "path": "spring-security-main/oauth2/oauth2-jose/src/test/java/org/springframework/security/oauth2/jwt/NimbusJwtDecoderTests.java",
+      "context": "test",
+      "kind": "resolve evidence",
+      "scope_action": "Confirm fixture purpose and maintain coverage for both legacy and migrated behavior; this is not a production vulnerability.",
+      "title": "Key lifecycle: RSA",
+      "algorithms": [
+        "RSA"
+      ],
+      "purpose": "key lifecycle",
+      "purpose_confidence": "low for final key purpose",
+      "purpose_evidence": "KeyFactory creates or loads keys; signing versus key establishment is not established.",
+      "replacement": "Needs confirmation \u2014 establish the key\u2019s signing or key-establishment role before selecting a replacement.",
+      "components_to_change": [
+        "Review and adapt these evidenced components: spring-security-main/oauth2/oauth2-jose/src/test/java/org/springframework/security/oauth2/jwt/NimbusJwtDecoderTests.java:141 (KeyFactory, method keyFactory)",
+        "Trace consumers of the evidenced key generation/loading calls.",
+        "After purpose confirmation, plan compatible generation, import/export, storage and rotation."
+      ],
+      "compatibility_checks": [
+        "Confirm fixture purpose and maintain coverage for both legacy and migrated behavior; this is not a production vulnerability.",
+        "Confirm deployed provider/library version, supported parameters and peer compatibility.",
+        "Confirm ownership, key storage/rotation, protocol or serialized-format constraints and rollback policy."
+      ],
+      "validation_tests": [
+        "Add regression coverage for spring-security-main/oauth2/oauth2-jose/src/test/java/org/springframework/security/oauth2/jwt/NimbusJwtDecoderTests.java:141 (KeyFactory, method keyFactory). Establish current behavior before changing these calls.",
+        "Test key generation/import/export and error handling with the chosen provider after role confirmation.",
+        "Regression-test every confirmed key consumer and historical data/signatures."
+      ],
+      "dependencies": [],
+      "dependency_evidence": [],
+      "qes": "Needs confirmation",
+      "target_date": "Needs confirmation",
+      "inventory_status": "Needs confirmation \u2014 verify deployed assets, exposure, retention, criticality, lead time, effort, capacity and dependencies.",
+      "evidence": [
+        {
+          "finding_id": "F0128",
+          "path": "spring-security-main/oauth2/oauth2-jose/src/test/java/org/springframework/security/oauth2/jwt/NimbusJwtDecoderTests.java",
+          "line": 141,
+          "algorithm": "RSA",
+          "api": "KeyFactory",
+          "snippet": "140: \tpublic static void keyFactory() throws NoSuchAlgorithmException {\n141: \t\tkf = KeyFactory.getInstance(\"RSA\");\n142: \t}\n143: ",
+          "snippet_start_line": 140,
+          "enclosing_method": "keyFactory",
+          "context_confidence": "lexical method boundary",
+          "receiver": "kf",
+          "endpoint_clues": [],
+          "source_offset": 9568,
+          "scope_start_offset": 9495,
+          "scope_end_offset": 9601,
+          "scope_start_line": 140,
+          "scope_end_line": 142
+        }
+      ],
+      "sequence_wave": 1,
+      "order_status": "Needs confirmation \u2014 no proven prerequisites; no relative priority implied",
+      "priority": {
+        "scope": "tests",
+        "order": 2,
+        "tied": true,
+        "label": "Priority 2 \u2014 tied; relative priority needs confirmation",
+        "reason": "Known classical key material, but its final use needs investigation.No directly associated endpoint annotation was detected; this is not evidence of no exposure.",
+        "evidence_key": [
+          1,
+          1
+        ],
+        "effective_key": [
+          1,
+          1
+        ],
+        "endpoint_clues": [],
+        "quantum_relevance": "classical public-key candidate",
+        "production_evidence": "Test/educational path; not a confirmed production asset.",
+        "confidence": "provisional source evidence; deployment and business priority unverified",
+        "confirmations_needed": [
+          "Confirm deployed execution and asset ownership.",
+          "Confirm actual algorithm, purpose and provider.",
+          "Confirm endpoint reachability, authentication and deployment configuration.",
+          "Confirm runtime dependencies and compatibility before rollout.",
+          "Supply verified retention, criticality, exposure and effort only if using the optional QES planner."
+        ]
+      }
+    },
+    {
+      "task_id": "M022",
+      "path": "spring-security-main/oauth2/oauth2-jose/src/test/java/org/springframework/security/oauth2/jwt/NimbusJwtEncoderDecoderTests.java",
+      "context": "test",
+      "kind": "resolve evidence",
+      "scope_action": "Confirm fixture purpose and maintain coverage for both legacy and migrated behavior; this is not a production vulnerability.",
+      "title": "Key lifecycle: EC",
+      "algorithms": [
+        "EC"
+      ],
+      "purpose": "key lifecycle",
+      "purpose_confidence": "low for final key purpose",
+      "purpose_evidence": "KeyPairGenerator creates or loads keys; signing versus key establishment is not established.",
+      "replacement": "Needs confirmation \u2014 establish the key\u2019s signing or key-establishment role before selecting a replacement.",
+      "components_to_change": [
+        "Review and adapt these evidenced components: spring-security-main/oauth2/oauth2-jose/src/test/java/org/springframework/security/oauth2/jwt/NimbusJwtEncoderDecoderTests.java:90 (KeyPairGenerator, method Needs confirmation)",
+        "Trace consumers of the evidenced key generation/loading calls.",
+        "After purpose confirmation, plan compatible generation, import/export, storage and rotation."
+      ],
+      "compatibility_checks": [
+        "Confirm fixture purpose and maintain coverage for both legacy and migrated behavior; this is not a production vulnerability.",
+        "Confirm deployed provider/library version, supported parameters and peer compatibility.",
+        "Confirm ownership, key storage/rotation, protocol or serialized-format constraints and rollback policy."
+      ],
+      "validation_tests": [
+        "Add regression coverage for spring-security-main/oauth2/oauth2-jose/src/test/java/org/springframework/security/oauth2/jwt/NimbusJwtEncoderDecoderTests.java:90 (KeyPairGenerator, method Needs confirmation). Establish current behavior before changing these calls.",
+        "Test key generation/import/export and error handling with the chosen provider after role confirmation.",
+        "Regression-test every confirmed key consumer and historical data/signatures."
+      ],
+      "dependencies": [],
+      "dependency_evidence": [],
+      "qes": "Needs confirmation",
+      "target_date": "Needs confirmation",
+      "inventory_status": "Needs confirmation \u2014 verify deployed assets, exposure, retention, criticality, lead time, effort, capacity and dependencies.",
+      "evidence": [
+        {
+          "finding_id": "F0131",
+          "path": "spring-security-main/oauth2/oauth2-jose/src/test/java/org/springframework/security/oauth2/jwt/NimbusJwtEncoderDecoderTests.java",
+          "line": 90,
+          "algorithm": "EC",
+          "api": "KeyPairGenerator",
+          "snippet": "89: \tvoid encodeAndDecodeES256() throws GeneralSecurityException, JOSEException {\n90: \t\tKeyPairGenerator keyPairGenerator = KeyPairGenerator.getInstance(\"EC\");\n91: \t\tkeyPairGenerator.initialize(new ECGenParameterSpec(\"[redacted]\"));\n92: \t\tKeyPair keyPair = keyPairGenerator.generateKeyPair();",
+          "snippet_start_line": 89,
+          "enclosing_method": null,
+          "context_confidence": "Needs confirmation",
+          "receiver": "keyPairGenerator",
+          "endpoint_clues": [],
+          "source_offset": 3369,
+          "scope_start_offset": 0,
+          "scope_end_offset": 4492,
+          "scope_start_line": 1,
+          "scope_end_line": 115
+        }
+      ],
+      "sequence_wave": 1,
+      "order_status": "Needs confirmation \u2014 no proven prerequisites; no relative priority implied",
+      "priority": {
+        "scope": "tests",
+        "order": 2,
+        "tied": true,
+        "label": "Priority 2 \u2014 tied; relative priority needs confirmation",
+        "reason": "Known classical key material, but its final use needs investigation.No directly associated endpoint annotation was detected; this is not evidence of no exposure.",
+        "evidence_key": [
+          1,
+          1
+        ],
+        "effective_key": [
+          1,
+          1
+        ],
+        "endpoint_clues": [],
+        "quantum_relevance": "classical public-key candidate",
+        "production_evidence": "Test/educational path; not a confirmed production asset.",
+        "confidence": "provisional source evidence; deployment and business priority unverified",
+        "confirmations_needed": [
+          "Confirm deployed execution and asset ownership.",
+          "Confirm actual algorithm, purpose and provider.",
+          "Confirm endpoint reachability, authentication and deployment configuration.",
+          "Confirm runtime dependencies and compatibility before rollout.",
+          "Supply verified retention, criticality, exposure and effort only if using the optional QES planner."
+        ]
+      }
+    },
+    {
+      "task_id": "M023",
+      "path": "spring-security-main/oauth2/oauth2-jose/src/test/java/org/springframework/security/oauth2/jwt/NimbusJwtEncoderDecoderTests.java",
+      "context": "test",
+      "kind": "resolve evidence",
+      "scope_action": "Confirm fixture purpose and maintain coverage for both legacy and migrated behavior; this is not a production vulnerability.",
+      "title": "Key lifecycle: RSA",
+      "algorithms": [
+        "RSA"
+      ],
+      "purpose": "key lifecycle",
+      "purpose_confidence": "low for final key purpose",
+      "purpose_evidence": "KeyPairGenerator creates or loads keys; signing versus key establishment is not established.",
+      "replacement": "Needs confirmation \u2014 establish the key\u2019s signing or key-establishment role before selecting a replacement.",
+      "components_to_change": [
+        "Review and adapt these evidenced components: spring-security-main/oauth2/oauth2-jose/src/test/java/org/springframework/security/oauth2/jwt/NimbusJwtEncoderDecoderTests.java:72 (KeyPairGenerator, method Needs confirmation)",
+        "Trace consumers of the evidenced key generation/loading calls.",
+        "After purpose confirmation, plan compatible generation, import/export, storage and rotation."
+      ],
+      "compatibility_checks": [
+        "Confirm fixture purpose and maintain coverage for both legacy and migrated behavior; this is not a production vulnerability.",
+        "Confirm deployed provider/library version, supported parameters and peer compatibility.",
+        "Confirm ownership, key storage/rotation, protocol or serialized-format constraints and rollback policy."
+      ],
+      "validation_tests": [
+        "Add regression coverage for spring-security-main/oauth2/oauth2-jose/src/test/java/org/springframework/security/oauth2/jwt/NimbusJwtEncoderDecoderTests.java:72 (KeyPairGenerator, method Needs confirmation). Establish current behavior before changing these calls.",
+        "Test key generation/import/export and error handling with the chosen provider after role confirmation.",
+        "Regression-test every confirmed key consumer and historical data/signatures."
+      ],
+      "dependencies": [],
+      "dependency_evidence": [],
+      "qes": "Needs confirmation",
+      "target_date": "Needs confirmation",
+      "inventory_status": "Needs confirmation \u2014 verify deployed assets, exposure, retention, criticality, lead time, effort, capacity and dependencies.",
+      "evidence": [
+        {
+          "finding_id": "F0130",
+          "path": "spring-security-main/oauth2/oauth2-jose/src/test/java/org/springframework/security/oauth2/jwt/NimbusJwtEncoderDecoderTests.java",
+          "line": 72,
+          "algorithm": "RSA",
+          "api": "KeyPairGenerator",
+          "snippet": "71: \tvoid encodeAndDecodeRS256() throws GeneralSecurityException {\n72: \t\tKeyPairGenerator keyPairGenerator = KeyPairGenerator.getInstance(\"RSA\");\n73: \t\tkeyPairGenerator.initialize(2048);\n74: \t\tKeyPair keyPair = keyPairGenerator.generateKeyPair();",
+          "snippet_start_line": 71,
+          "enclosing_method": null,
+          "context_confidence": "Needs confirmation",
+          "receiver": "keyPairGenerator",
+          "endpoint_clues": [],
+          "source_offset": 2549,
+          "scope_start_offset": 0,
+          "scope_end_offset": 4492,
+          "scope_start_line": 1,
+          "scope_end_line": 115
+        }
+      ],
+      "sequence_wave": 1,
+      "order_status": "Needs confirmation \u2014 no proven prerequisites; no relative priority implied",
+      "priority": {
+        "scope": "tests",
+        "order": 2,
+        "tied": true,
+        "label": "Priority 2 \u2014 tied; relative priority needs confirmation",
+        "reason": "Known classical key material, but its final use needs investigation.No directly associated endpoint annotation was detected; this is not evidence of no exposure.",
+        "evidence_key": [
+          1,
+          1
+        ],
+        "effective_key": [
+          1,
+          1
+        ],
+        "endpoint_clues": [],
+        "quantum_relevance": "classical public-key candidate",
+        "production_evidence": "Test/educational path; not a confirmed production asset.",
+        "confidence": "provisional source evidence; deployment and business priority unverified",
+        "confirmations_needed": [
+          "Confirm deployed execution and asset ownership.",
+          "Confirm actual algorithm, purpose and provider.",
+          "Confirm endpoint reachability, authentication and deployment configuration.",
+          "Confirm runtime dependencies and compatibility before rollout.",
+          "Supply verified retention, criticality, exposure and effort only if using the optional QES planner."
+        ]
+      }
+    },
+    {
+      "task_id": "M024",
+      "path": "spring-security-main/oauth2/oauth2-jose/src/test/java/org/springframework/security/oauth2/jwt/NimbusReactiveJwtDecoderTests.java",
+      "context": "test",
+      "kind": "resolve evidence",
+      "scope_action": "Confirm fixture purpose and maintain coverage for both legacy and migrated behavior; this is not a production vulnerability.",
+      "title": "Key lifecycle: RSA",
+      "algorithms": [
+        "RSA"
+      ],
+      "purpose": "key lifecycle",
+      "purpose_confidence": "low for final key purpose",
+      "purpose_evidence": "KeyFactory creates or loads keys; signing versus key establishment is not established.",
+      "replacement": "Needs confirmation \u2014 establish the key\u2019s signing or key-establishment role before selecting a replacement.",
+      "components_to_change": [
+        "Review and adapt these evidenced components: spring-security-main/oauth2/oauth2-jose/src/test/java/org/springframework/security/oauth2/jwt/NimbusReactiveJwtDecoderTests.java:127 (KeyFactory, method keyFactory); spring-security-main/oauth2/oauth2-jose/src/test/java/org/springframework/security/oauth2/jwt/NimbusReactiveJwtDecoderTests.java:163 (KeyFactory, method decodeWhenRSAPublicKeyThenSuccess)",
+        "Trace consumers of the evidenced key generation/loading calls.",
+        "After purpose confirmation, plan compatible generation, import/export, storage and rotation."
+      ],
+      "compatibility_checks": [
+        "Confirm fixture purpose and maintain coverage for both legacy and migrated behavior; this is not a production vulnerability.",
+        "Confirm deployed provider/library version, supported parameters and peer compatibility.",
+        "Confirm ownership, key storage/rotation, protocol or serialized-format constraints and rollback policy."
+      ],
+      "validation_tests": [
+        "Add regression coverage for spring-security-main/oauth2/oauth2-jose/src/test/java/org/springframework/security/oauth2/jwt/NimbusReactiveJwtDecoderTests.java:127 (KeyFactory, method keyFactory); spring-security-main/oauth2/oauth2-jose/src/test/java/org/springframework/security/oauth2/jwt/NimbusReactiveJwtDecoderTests.java:163 (KeyFactory, method decodeWhenRSAPublicKeyThenSuccess). Establish current behavior before changing these calls.",
+        "Test key generation/import/export and error handling with the chosen provider after role confirmation.",
+        "Regression-test every confirmed key consumer and historical data/signatures."
+      ],
+      "dependencies": [],
+      "dependency_evidence": [],
+      "qes": "Needs confirmation",
+      "target_date": "Needs confirmation",
+      "inventory_status": "Needs confirmation \u2014 verify deployed assets, exposure, retention, criticality, lead time, effort, capacity and dependencies.",
+      "evidence": [
+        {
+          "finding_id": "F0132",
+          "path": "spring-security-main/oauth2/oauth2-jose/src/test/java/org/springframework/security/oauth2/jwt/NimbusReactiveJwtDecoderTests.java",
+          "line": 127,
+          "algorithm": "RSA",
+          "api": "KeyFactory",
+          "snippet": "126: \tpublic static void keyFactory() throws NoSuchAlgorithmException {\n127: \t\tkf = KeyFactory.getInstance(\"RSA\");\n128: \t}\n129: ",
+          "snippet_start_line": 126,
+          "enclosing_method": "keyFactory",
+          "context_confidence": "lexical method boundary",
+          "receiver": "kf",
+          "endpoint_clues": [],
+          "source_offset": 6889,
+          "scope_start_offset": 6816,
+          "scope_end_offset": 6922,
+          "scope_start_line": 126,
+          "scope_end_line": 128
+        },
+        {
+          "finding_id": "F0133",
+          "path": "spring-security-main/oauth2/oauth2-jose/src/test/java/org/springframework/security/oauth2/jwt/NimbusReactiveJwtDecoderTests.java",
+          "line": 163,
+          "algorithm": "RSA",
+          "api": "KeyFactory",
+          "snippet": "162: \t\t\t.decode(\"[redacted]\");\n163: \t\tRSAPublicKey publicKey = (RSAPublicKey) KeyFactory.getInstance(\"RSA\")\n164: \t\t\t.generatePublic(new X509EncodedKeySpec(bytes));\n165: \t\tthis.decoder = new NimbusReactiveJwtDecoder(publicKey);",
+          "snippet_start_line": 162,
+          "enclosing_method": "decodeWhenRSAPublicKeyThenSuccess",
+          "context_confidence": "lexical method boundary",
+          "receiver": null,
+          "endpoint_clues": [],
+          "source_offset": 8369,
+          "scope_start_offset": 7815,
+          "scope_end_offset": 8984,
+          "scope_start_line": 160,
+          "scope_end_line": 168
+        }
+      ],
+      "sequence_wave": 1,
+      "order_status": "Needs confirmation \u2014 no proven prerequisites; no relative priority implied",
+      "priority": {
+        "scope": "tests",
+        "order": 2,
+        "tied": true,
+        "label": "Priority 2 \u2014 tied; relative priority needs confirmation",
+        "reason": "Known classical key material, but its final use needs investigation.No directly associated endpoint annotation was detected; this is not evidence of no exposure.",
+        "evidence_key": [
+          1,
+          1
+        ],
+        "effective_key": [
+          1,
+          1
+        ],
+        "endpoint_clues": [],
+        "quantum_relevance": "classical public-key candidate",
+        "production_evidence": "Test/educational path; not a confirmed production asset.",
+        "confidence": "provisional source evidence; deployment and business priority unverified",
+        "confirmations_needed": [
+          "Confirm deployed execution and asset ownership.",
+          "Confirm actual algorithm, purpose and provider.",
+          "Confirm endpoint reachability, authentication and deployment configuration.",
+          "Confirm runtime dependencies and compatibility before rollout.",
+          "Supply verified retention, criticality, exposure and effort only if using the optional QES planner."
+        ]
+      }
+    },
+    {
+      "task_id": "M025",
+      "path": "spring-security-main/web/src/test/java/org/springframework/security/test/web/CodecTestUtils.java",
+      "context": "test",
+      "kind": "resolve evidence",
+      "scope_action": "Confirm fixture purpose and maintain coverage for both legacy and migrated behavior; this is not a production vulnerability.",
+      "title": "Resolve algorithm: <dynamic>",
+      "algorithms": [
+        "<dynamic>"
+      ],
+      "purpose": "resolve algorithm",
+      "purpose_confidence": "low; API known, algorithm unresolved",
+      "purpose_evidence": "MessageDigest is detected, but its algorithm/provider must be resolved before selecting a migration.",
+      "replacement": "Needs confirmation \u2014 resolve the algorithm/provider before choosing a replacement.",
+      "components_to_change": [
+        "Review and adapt these evidenced components: spring-security-main/web/src/test/java/org/springframework/security/test/web/CodecTestUtils.java:60 (MessageDigest, method algorithmHex)",
+        "Trace the algorithm expression and runtime configuration at each evidenced call."
+      ],
+      "compatibility_checks": [
+        "Confirm fixture purpose and maintain coverage for both legacy and migrated behavior; this is not a production vulnerability.",
+        "Confirm deployed provider/library version, supported parameters and peer compatibility.",
+        "Confirm ownership, key storage/rotation, protocol or serialized-format constraints and rollback policy."
+      ],
+      "validation_tests": [
+        "Add regression coverage for spring-security-main/web/src/test/java/org/springframework/security/test/web/CodecTestUtils.java:60 (MessageDigest, method algorithmHex). Establish current behavior before changing these calls.",
+        "Exercise each supported configuration and record selected algorithms/providers.",
+        "Test missing, unsupported and malformed algorithm configuration."
+      ],
+      "dependencies": [],
+      "dependency_evidence": [],
+      "qes": "Needs confirmation",
+      "target_date": "Needs confirmation",
+      "inventory_status": "Needs confirmation \u2014 verify deployed assets, exposure, retention, criticality, lead time, effort, capacity and dependencies.",
+      "evidence": [
+        {
+          "finding_id": "F0140",
+          "path": "spring-security-main/web/src/test/java/org/springframework/security/test/web/CodecTestUtils.java",
+          "line": 60,
+          "algorithm": "<dynamic>",
+          "api": "MessageDigest",
+          "snippet": "59: \t\ttry {\n60: \t\t\tMessageDigest digest = MessageDigest.getInstance(algorithmName);\n61: \t\t\treturn new String(Hex.encode(digest.digest(data.getBytes())));\n62: \t\t}",
+          "snippet_start_line": 59,
+          "enclosing_method": "algorithmHex",
+          "context_confidence": "lexical method boundary",
+          "receiver": "digest",
+          "endpoint_clues": [],
+          "source_offset": 1695,
+          "scope_start_offset": 1590,
+          "scope_end_offset": 1938,
+          "scope_start_line": 58,
+          "scope_end_line": 66
+        }
+      ],
+      "sequence_wave": 1,
+      "order_status": "Needs confirmation \u2014 no proven prerequisites; no relative priority implied",
+      "priority": {
+        "scope": "tests",
+        "order": null,
+        "tied": false,
+        "label": "Priority needs confirmation",
+        "reason": "Algorithm or quantum relevance unresolved; confirm before selecting a migration.No directly associated endpoint annotation was detected; this is not evidence of no exposure.",
+        "evidence_key": [
+          2,
+          1
+        ],
+        "effective_key": [
+          2,
+          1
+        ],
+        "endpoint_clues": [],
+        "quantum_relevance": "Needs confirmation",
+        "production_evidence": "Test/educational path; not a confirmed production asset.",
+        "confidence": "provisional source evidence; deployment and business priority unverified",
+        "confirmations_needed": [
+          "Confirm deployed execution and asset ownership.",
+          "Confirm actual algorithm, purpose and provider.",
+          "Confirm endpoint reachability, authentication and deployment configuration.",
+          "Confirm runtime dependencies and compatibility before rollout.",
+          "Supply verified retention, criticality, exposure and effort only if using the optional QES planner."
+        ]
+      }
+    },
+    {
+      "task_id": "M026",
+      "path": "spring-security-main/webauthn/src/test/java/org/springframework/security/web/webauthn/management/Webauthn4jRelyingPartyOperationsTests.java",
+      "context": "test",
+      "kind": "resolve evidence",
+      "scope_action": "Confirm fixture purpose and maintain coverage for both legacy and migrated behavior; this is not a production vulnerability.",
+      "title": "Key lifecycle: EC",
+      "algorithms": [
+        "EC"
+      ],
+      "purpose": "key lifecycle",
+      "purpose_confidence": "low for final key purpose",
+      "purpose_evidence": "KeyPairGenerator creates or loads keys; signing versus key establishment is not established.",
+      "replacement": "Needs confirmation \u2014 establish the key\u2019s signing or key-establishment role before selecting a replacement.",
+      "components_to_change": [
+        "Review and adapt these evidenced components: spring-security-main/webauthn/src/test/java/org/springframework/security/web/webauthn/management/Webauthn4jRelyingPartyOperationsTests.java:728 (KeyPairGenerator, method generateEcKeyPair)",
+        "Trace consumers of the evidenced key generation/loading calls.",
+        "After purpose confirmation, plan compatible generation, import/export, storage and rotation."
+      ],
+      "compatibility_checks": [
+        "Confirm fixture purpose and maintain coverage for both legacy and migrated behavior; this is not a production vulnerability.",
+        "Confirm deployed provider/library version, supported parameters and peer compatibility.",
+        "Confirm ownership, key storage/rotation, protocol or serialized-format constraints and rollback policy."
+      ],
+      "validation_tests": [
+        "Add regression coverage for spring-security-main/webauthn/src/test/java/org/springframework/security/web/webauthn/management/Webauthn4jRelyingPartyOperationsTests.java:728 (KeyPairGenerator, method generateEcKeyPair). Establish current behavior before changing these calls.",
+        "Test key generation/import/export and error handling with the chosen provider after role confirmation.",
+        "Regression-test every confirmed key consumer and historical data/signatures."
+      ],
+      "dependencies": [],
+      "dependency_evidence": [],
+      "qes": "Needs confirmation",
+      "target_date": "Needs confirmation",
+      "inventory_status": "Needs confirmation \u2014 verify deployed assets, exposure, retention, criticality, lead time, effort, capacity and dependencies.",
+      "evidence": [
+        {
+          "finding_id": "F0141",
+          "path": "spring-security-main/webauthn/src/test/java/org/springframework/security/web/webauthn/management/Webauthn4jRelyingPartyOperationsTests.java",
+          "line": 728,
+          "algorithm": "EC",
+          "api": "KeyPairGenerator",
+          "snippet": "727: \tprivate static KeyPair generateEcKeyPair() throws Exception {\n728: \t\tKeyPairGenerator keyPairGenerator = KeyPairGenerator.getInstance(\"EC\");\n729: \t\tkeyPairGenerator.initialize(new ECGenParameterSpec(\"[redacted]\"));\n730: \t\treturn keyPairGenerator.generateKeyPair();",
+          "snippet_start_line": 727,
+          "enclosing_method": "generateEcKeyPair",
+          "context_confidence": "lexical method boundary",
+          "receiver": "keyPairGenerator",
+          "endpoint_clues": [],
+          "source_offset": 35631,
+          "scope_start_offset": 35531,
+          "scope_end_offset": 35782,
+          "scope_start_line": 727,
+          "scope_end_line": 731
+        }
+      ],
+      "sequence_wave": 1,
+      "order_status": "Needs confirmation \u2014 no proven prerequisites; no relative priority implied",
+      "priority": {
+        "scope": "tests",
+        "order": 2,
+        "tied": true,
+        "label": "Priority 2 \u2014 tied; relative priority needs confirmation",
+        "reason": "Known classical key material, but its final use needs investigation.No directly associated endpoint annotation was detected; this is not evidence of no exposure.",
+        "evidence_key": [
+          1,
+          1
+        ],
+        "effective_key": [
+          1,
+          1
+        ],
+        "endpoint_clues": [],
+        "quantum_relevance": "classical public-key candidate",
+        "production_evidence": "Test/educational path; not a confirmed production asset.",
+        "confidence": "provisional source evidence; deployment and business priority unverified",
+        "confirmations_needed": [
+          "Confirm deployed execution and asset ownership.",
+          "Confirm actual algorithm, purpose and provider.",
+          "Confirm endpoint reachability, authentication and deployment configuration.",
+          "Confirm runtime dependencies and compatibility before rollout.",
+          "Supply verified retention, criticality, exposure and effort only if using the optional QES planner."
+        ]
+      }
+    },
+    {
+      "task_id": "M027",
+      "path": "spring-security-main/webauthn/src/test/java/org/springframework/security/web/webauthn/management/Webauthn4jRelyingPartyOperationsTests.java",
+      "context": "test",
+      "kind": "migration candidate",
+      "scope_action": "Confirm fixture purpose and maintain coverage for both legacy and migrated behavior; this is not a production vulnerability.",
+      "title": "Signature: SHA256withECDSA",
+      "algorithms": [
+        "SHA256withECDSA"
+      ],
+      "purpose": "signature",
+      "purpose_confidence": "high for API purpose; runtime use unverified",
+      "purpose_evidence": "Signature.getInstance is a signing/verification API.",
+      "replacement": "Evaluate ML-DSA or SLH-DSA only where the signature protocol and all verifiers support it; no direct string substitution.",
+      "components_to_change": [
+        "Review and adapt these evidenced components: spring-security-main/webauthn/src/test/java/org/springframework/security/web/webauthn/management/Webauthn4jRelyingPartyOperationsTests.java:806 (Signature, method assertionWithSignCount)",
+        "Update the evidenced signature creation/verification calls and their key-loading interfaces.",
+        "Version signature encodings and coordinate signing and verifying consumers."
+      ],
+      "compatibility_checks": [
+        "Confirm fixture purpose and maintain coverage for both legacy and migrated behavior; this is not a production vulnerability.",
+        "Confirm deployed provider/library version, supported parameters and peer compatibility.",
+        "Confirm ownership, key storage/rotation, protocol or serialized-format constraints and rollback policy."
+      ],
+      "validation_tests": [
+        "Add regression coverage for spring-security-main/webauthn/src/test/java/org/springframework/security/web/webauthn/management/Webauthn4jRelyingPartyOperationsTests.java:806 (Signature, method assertionWithSignCount). Establish current behavior before changing these calls.",
+        "Sign and verify representative payloads with the proposed provider; reject modified payloads, signatures and wrong keys.",
+        "Test existing signature verification during transition, unsupported algorithm rejection, key rotation, payload sizes and latency."
+      ],
+      "dependencies": [],
+      "dependency_evidence": [],
+      "qes": "Needs confirmation",
+      "target_date": "Needs confirmation",
+      "inventory_status": "Needs confirmation \u2014 verify deployed assets, exposure, retention, criticality, lead time, effort, capacity and dependencies.",
+      "evidence": [
+        {
+          "finding_id": "F0143",
+          "path": "spring-security-main/webauthn/src/test/java/org/springframework/security/web/webauthn/management/Webauthn4jRelyingPartyOperationsTests.java",
+          "line": 806,
+          "algorithm": "SHA256withECDSA",
+          "api": "Signature",
+          "snippet": "805: \n806: \t\tSignature ecdsa = Signature.getInstance(\"SHA256withECDSA\");\n807: \t\tecdsa.initSign(keyPair.getPrivate());\n808: \t\tecdsa.update(authenticatorDataBytes);",
+          "snippet_start_line": 805,
+          "enclosing_method": "assertionWithSignCount",
+          "context_confidence": "lexical method boundary",
+          "receiver": "ecdsa",
+          "endpoint_clues": [],
+          "source_offset": 40207,
+          "scope_start_offset": 39497,
+          "scope_end_offset": 40842,
+          "scope_start_line": 797,
+          "scope_end_line": 823
+        }
+      ],
+      "sequence_wave": 1,
+      "order_status": "Needs confirmation \u2014 no proven prerequisites; no relative priority implied",
+      "priority": {
+        "scope": "tests",
+        "order": 1,
+        "tied": false,
+        "label": "Priority 1 \u2014 provisional",
+        "reason": "Known classical public-key algorithm with an identifiable signature purpose.No directly associated endpoint annotation was detected; this is not evidence of no exposure.",
+        "evidence_key": [
+          0,
+          1
+        ],
+        "effective_key": [
+          0,
+          1
+        ],
+        "endpoint_clues": [],
+        "quantum_relevance": "classical public-key candidate",
+        "production_evidence": "Test/educational path; not a confirmed production asset.",
+        "confidence": "provisional source evidence; deployment and business priority unverified",
+        "confirmations_needed": [
+          "Confirm deployed execution and asset ownership.",
+          "Confirm actual algorithm, purpose and provider.",
+          "Confirm endpoint reachability, authentication and deployment configuration.",
+          "Confirm runtime dependencies and compatibility before rollout.",
+          "Supply verified retention, criticality, exposure and effort only if using the optional QES planner."
+        ]
+      }
+    }
+  ],
+  "priority_order": {
+    "method": "Source-only policy v1: keep scopes separate. Within each scope, known classical public-key operations with an identifiable purpose precede key-lifecycle investigation, while unresolved algorithms remain unranked pending confirmation. Within the same class, directly annotated endpoint methods precede calls without that clue. These are investigation/migration preparation priorities, not measured risk. Promote prerequisites to the earliest dependent tier and order them first. Equal evidence stays tied. Filenames and occurrence counts never break ties. No criticality, retention, internet exposure, effort, QES or dates are inferred.",
+    "confirmed_production_count": 0,
+    "production_status": "No confirmed production PQ migration candidates",
+    "confirmation_note": "A source ZIP alone cannot confirm production deployment. Possible candidates are provisional; empty confirmed scope is not a safety verdict.",
+    "configuration_clues": [],
+    "configuration_note": "Configuration clues are archive-level context only. No link to a particular task or effective deployment is established, so they do not increase priority."
+  },
+  "scope_counts": {
+    "application/config; deployment unverified": 9,
+    "test": 18
+  },
+  "note": "Work packages group same-file, same-family, same-purpose findings. Deployment and asset boundaries need confirmation. Lessons/examples/tests are separate from production candidates. QES and dates require verified inventory; use the existing CSV planner.",
+  "training_application": false,
+  "ordering": "Only evidenced direct local key flow creates prerequisite edges. Cross-file calls, aliases, dynamic dispatch and external dependencies need confirmation."
+}

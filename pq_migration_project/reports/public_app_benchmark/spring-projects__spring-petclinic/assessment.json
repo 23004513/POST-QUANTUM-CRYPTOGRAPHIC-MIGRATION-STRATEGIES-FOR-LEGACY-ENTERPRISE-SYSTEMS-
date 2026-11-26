@@ -1,0 +1,244 @@
+{
+  "scanner_version": "1.0",
+  "archive": "spring-projects/spring-petclinic@refs/heads/main.zip",
+  "sha256": "fe6a0cf4ea6642239972d030bd72f838bdb1a712ce33f4e9fa4b725632a7670c",
+  "verdict": "INSUFFICIENT_EVIDENCE",
+  "quantum_crackability": "UNKNOWN_FROM_SOURCE_SCAN",
+  "potential_public_key_occurrences": 0,
+  "quantum_safe_certified": false,
+  "migration_feasibility": "NOT_ESTABLISHED_BY_STATIC_SCAN",
+  "training_application": false,
+  "files_scanned": 77,
+  "java_files_scanned": 50,
+  "counts_by_category": {},
+  "counts_by_context": {},
+  "findings": [],
+  "skipped_files": [
+    {
+      "path": "spring-petclinic-main/.devcontainer/Dockerfile",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/.devcontainer/devcontainer.json",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/.editorconfig",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/.gitattributes",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/.gitignore",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/LICENSE.txt",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/build.gradle",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/gradle/wrapper/gradle-wrapper.jar",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/gradlew",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/gradlew.bat",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/mvnw",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/mvnw.cmd",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/settings.gradle",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/src/main/resources/banner.txt",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/src/main/resources/db/h2/data.sql",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/src/main/resources/db/h2/schema.sql",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/src/main/resources/db/mysql/data.sql",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/src/main/resources/db/mysql/petclinic_db_setup_mysql.txt",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/src/main/resources/db/mysql/schema.sql",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/src/main/resources/db/mysql/user.sql",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/src/main/resources/db/postgres/data.sql",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/src/main/resources/db/postgres/petclinic_db_setup_postgres.txt",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/src/main/resources/db/postgres/schema.sql",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/src/main/resources/static/resources/css/petclinic.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/src/main/resources/static/resources/fonts/montserrat-webfont.eot",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/src/main/resources/static/resources/fonts/montserrat-webfont.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/src/main/resources/static/resources/fonts/montserrat-webfont.ttf",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/src/main/resources/static/resources/fonts/montserrat-webfont.woff",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/src/main/resources/static/resources/fonts/varela_round-webfont.eot",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/src/main/resources/static/resources/fonts/varela_round-webfont.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/src/main/resources/static/resources/fonts/varela_round-webfont.ttf",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/src/main/resources/static/resources/fonts/varela_round-webfont.woff",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/src/main/resources/static/resources/images/favicon.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/src/main/resources/static/resources/images/pets.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/src/main/resources/static/resources/images/spring-logo-dataflow-mobile.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/src/main/resources/static/resources/images/spring-logo-dataflow.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/src/main/resources/static/resources/images/spring-logo.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/src/main/resources/templates/error.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/src/main/resources/templates/fragments/inputField.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/src/main/resources/templates/fragments/layout.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/src/main/resources/templates/fragments/selectField.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/src/main/resources/templates/owners/createOrUpdateOwnerForm.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/src/main/resources/templates/owners/findOwners.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/src/main/resources/templates/owners/ownerDetails.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/src/main/resources/templates/owners/ownersList.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/src/main/resources/templates/pets/createOrUpdatePetForm.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/src/main/resources/templates/pets/createOrUpdateVisitForm.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/src/main/resources/templates/vets/vetList.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/src/main/resources/templates/welcome.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/src/main/scss/header.scss",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/src/main/scss/petclinic.scss",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/src/main/scss/responsive.scss",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/src/main/scss/typography.scss",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "spring-petclinic-main/src/test/jmeter/petclinic_test_plan.jmx",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    }
+  ],
+  "limitations": [
+    "Pattern-based Java/config triage; no dataflow or call-graph analysis.",
+    "No application execution, dependency resolution, binary/keystore inspection or live TLS test.",
+    "Dynamic algorithms, indirect calls, other languages and external services may be missed.",
+    "Findings are source occurrences, not distinct deployed assets.",
+    "Absence of a detected issue or presence of a PQC reference is not proof of security.",
+    "Archive contents are input data, never instructions to execute."
+  ],
+  "source_repository": "https://github.com/spring-projects/spring-petclinic",
+  "source_commit": null
+}

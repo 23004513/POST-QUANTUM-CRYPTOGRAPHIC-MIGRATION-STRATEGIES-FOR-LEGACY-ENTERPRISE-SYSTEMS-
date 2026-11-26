@@ -1,0 +1,81 @@
+{
+  "folders": [
+    {
+      "name": "Planner",
+      "path": "."
+    },
+    {
+      "name": "Legacy examples",
+      "path": "../legacy_enterprise_system"
+    }
+  ],
+  "settings": {
+    "python.defaultInterpreterPath": "${workspaceFolder:Planner}/venv/Scripts/python.exe"
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "Migration demo",
+        "type": "debugpy",
+        "request": "launch",
+        "program": "${workspaceFolder:Planner}/pq_migration_project/run_demo.py",
+        "console": "integratedTerminal"
+      },
+      {
+        "name": "Legacy input/output demo",
+        "type": "debugpy",
+        "request": "launch",
+        "program": "${workspaceFolder:Legacy examples}/run_demo.py",
+        "console": "integratedTerminal"
+      },
+      {
+        "name": "CSV planner",
+        "type": "debugpy",
+        "request": "launch",
+        "program": "${workspaceFolder:Planner}/pq_migration_project/run_on_csv.py",
+        "console": "integratedTerminal"
+      },
+      {
+        "name": "Planner tests",
+        "type": "debugpy",
+        "request": "launch",
+        "module": "unittest",
+        "args": [
+          "discover",
+          "-s",
+          "pq_migration_project",
+          "-v"
+        ],
+        "cwd": "${workspaceFolder:Planner}",
+        "console": "integratedTerminal"
+      },
+      {
+        "name": "Legacy crypto tests",
+        "type": "debugpy",
+        "request": "launch",
+        "module": "unittest",
+        "args": [
+          "discover",
+          "-s",
+          "../legacy_enterprise_system",
+          "-v"
+        ],
+        "cwd": "${workspaceFolder:Planner}",
+        "console": "integratedTerminal"
+      },
+      {
+        "name": "Scan application ZIP",
+        "type": "debugpy",
+        "request": "launch",
+        "program": "${workspaceFolder:Planner}/pq_migration_project/scan_application.py",
+        "args": [
+          "${workspaceFolder:Planner}/inputs/WebGoat-main.zip",
+          "--output",
+          "${workspaceFolder:Planner}/reports/webgoat"
+        ],
+        "console": "integratedTerminal"
+      }
+    ]
+  }
+}

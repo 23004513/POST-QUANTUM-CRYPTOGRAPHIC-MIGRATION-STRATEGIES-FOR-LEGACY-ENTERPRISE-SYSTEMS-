@@ -1,0 +1,242 @@
+[
+  {
+    "repository": "apache/fineract",
+    "application_type": "Banking platform",
+    "expected_stack": "Java",
+    "default_branch": "develop",
+    "commit": "c20329359e9013eb8dfcd64a3f94c9c3ac5d6a2a",
+    "repository_size_kb": 134241,
+    "status": "SCANNED",
+    "archive_size_bytes": 28010102,
+    "files_scanned": 8019,
+    "java_files_scanned": 7400,
+    "skipped_files": 832,
+    "findings": 7,
+    "categories": {
+      "hash/mac/key-review": 2,
+      "unresolved": 2,
+      "password-storage-review": 1,
+      "tls-configuration-review": 2
+    },
+    "contexts": {
+      "application/config; deployment unverified": 5,
+      "test": 2
+    },
+    "verdict": "REVIEW_REQUIRED",
+    "report_directory": "reports/public_app_benchmark/apache__fineract",
+    "note": "Occurrences found; each requires source and deployment review."
+  },
+  {
+    "repository": "openmrs/openmrs-core",
+    "application_type": "Healthcare records platform",
+    "expected_stack": "Java",
+    "default_branch": "master",
+    "commit": "a93b6293c9060256f0f4248830cc5f18fb56d8b1",
+    "repository_size_kb": 247544,
+    "status": "SCANNED",
+    "archive_size_bytes": 6322600,
+    "files_scanned": 1773,
+    "java_files_scanned": 1479,
+    "skipped_files": 249,
+    "findings": 7,
+    "categories": {
+      "password-storage-review": 3,
+      "unresolved": 4
+    },
+    "contexts": {
+      "application/config; deployment unverified": 5,
+      "test": 2
+    },
+    "verdict": "REVIEW_REQUIRED",
+    "report_directory": "reports/public_app_benchmark/openmrs__openmrs-core",
+    "note": "Occurrences found; each requires source and deployment review."
+  },
+  {
+    "repository": "hapifhir/hapi-fhir-jpaserver-starter",
+    "application_type": "Healthcare interoperability server",
+    "expected_stack": "Java",
+    "default_branch": "master",
+    "commit": "8db622874c2d1e3d26fe636978e00d77b75c0d2b",
+    "repository_size_kb": 6554,
+    "status": "SCANNED",
+    "archive_size_bytes": 3998191,
+    "files_scanned": 149,
+    "java_files_scanned": 109,
+    "skipped_files": 61,
+    "findings": 0,
+    "categories": {},
+    "contexts": {},
+    "verdict": "INSUFFICIENT_EVIDENCE",
+    "report_directory": "reports/public_app_benchmark/hapifhir__hapi-fhir-jpaserver-starter",
+    "note": "Supported files were read but no recognized patterns matched; this is not a safety result."
+  },
+  {
+    "repository": "dhis2/dhis2-core",
+    "application_type": "Public-health information system",
+    "expected_stack": "Java",
+    "default_branch": "master",
+    "commit": "",
+    "source_ref_type": "branch snapshot",
+    "note": "Occurrences found; each requires source and deployment review.",
+    "status": "SCANNED",
+    "archive_size_bytes": 29121097,
+    "files_scanned": 7078,
+    "java_files_scanned": 6661,
+    "skipped_files": 3205,
+    "findings": 24,
+    "categories": {
+      "classical-crypto-review": 8,
+      "unresolved": 2,
+      "public-key-review": 7,
+      "password-storage-review": 2,
+      "hash/mac/key-review": 5
+    },
+    "contexts": {
+      "application/config; deployment unverified": 9,
+      "test": 15
+    },
+    "verdict": "REVIEW_REQUIRED",
+    "report_directory": "reports/public_app_benchmark/dhis2__dhis2-core"
+  },
+  {
+    "repository": "jpos/jpos",
+    "application_type": "Payments transaction framework",
+    "expected_stack": "Java",
+    "default_branch": "main",
+    "commit": "",
+    "source_ref_type": "branch snapshot",
+    "note": "Occurrences found; each requires source and deployment review.",
+    "status": "SCANNED",
+    "archive_size_bytes": 5755992,
+    "files_scanned": 1249,
+    "java_files_scanned": 1172,
+    "skipped_files": 333,
+    "findings": 24,
+    "categories": {
+      "classical-crypto-review": 12,
+      "hash/mac/key-review": 5,
+      "unresolved": 6,
+      "public-key-review": 1
+    },
+    "contexts": {
+      "application/config; deployment unverified": 16,
+      "test": 8
+    },
+    "verdict": "REVIEW_REQUIRED",
+    "report_directory": "reports/public_app_benchmark/jpos__jpos"
+  },
+  {
+    "repository": "spring-projects/spring-petclinic",
+    "application_type": "Healthcare demo application",
+    "expected_stack": "Java",
+    "default_branch": "main",
+    "commit": "",
+    "source_ref_type": "branch snapshot",
+    "note": "Supported files were read but no recognized patterns matched; this is not a safety result.",
+    "status": "SCANNED",
+    "archive_size_bytes": 529036,
+    "files_scanned": 77,
+    "java_files_scanned": 50,
+    "skipped_files": 54,
+    "findings": 0,
+    "categories": {},
+    "contexts": {},
+    "verdict": "INSUFFICIENT_EVIDENCE",
+    "report_directory": "reports/public_app_benchmark/spring-projects__spring-petclinic"
+  },
+  {
+    "repository": "apache/ofbiz-framework",
+    "application_type": "Business / finance ERP",
+    "expected_stack": "Java",
+    "default_branch": "trunk",
+    "commit": "",
+    "source_ref_type": "branch snapshot",
+    "note": "Occurrences found; each requires source and deployment review.",
+    "status": "SCANNED",
+    "archive_size_bytes": 22919378,
+    "files_scanned": 2329,
+    "java_files_scanned": 1220,
+    "skipped_files": 4135,
+    "findings": 18,
+    "categories": {
+      "symmetric-review": 1,
+      "hash/mac/key-review": 2,
+      "unresolved": 7,
+      "public-key-review": 8
+    },
+    "contexts": {
+      "application/config; deployment unverified": 12,
+      "test": 6
+    },
+    "verdict": "REVIEW_REQUIRED",
+    "report_directory": "reports/public_app_benchmark/apache__ofbiz-framework"
+  },
+  {
+    "repository": "keycloak/keycloak",
+    "application_type": "Identity and access platform",
+    "expected_stack": "Java",
+    "default_branch": "main",
+    "commit": "",
+    "source_ref_type": "branch snapshot",
+    "note": "Occurrences found; each requires source and deployment review.",
+    "status": "SCANNED",
+    "archive_size_bytes": 63586173,
+    "files_scanned": 9731,
+    "java_files_scanned": 8750,
+    "skipped_files": 3867,
+    "findings": 164,
+    "categories": {
+      "public-key-review": 80,
+      "unresolved": 53,
+      "symmetric-review": 8,
+      "password-storage-review": 3,
+      "hash/mac/key-review": 12,
+      "classical-crypto-review": 6,
+      "pqc-reference": 2
+    },
+    "contexts": {
+      "application/config; deployment unverified": 84,
+      "test": 80
+    },
+    "verdict": "REVIEW_REQUIRED",
+    "report_directory": "reports/public_app_benchmark/keycloak__keycloak"
+  },
+  {
+    "repository": "openemr/openemr",
+    "application_type": "Healthcare records platform",
+    "expected_stack": "PHP",
+    "default_branch": "master",
+    "commit": "",
+    "source_ref_type": "branch snapshot",
+    "note": "Supported files were read but no recognized patterns matched; this is not a safety result.",
+    "status": "SCANNED",
+    "archive_size_bytes": 51775348,
+    "files_scanned": 13,
+    "java_files_scanned": 0,
+    "skipped_files": 6044,
+    "findings": 0,
+    "categories": {},
+    "contexts": {},
+    "verdict": "INSUFFICIENT_EVIDENCE",
+    "report_directory": "reports/public_app_benchmark/openemr__openemr"
+  },
+  {
+    "repository": "juice-shop/juice-shop",
+    "application_type": "Intentionally vulnerable training shop",
+    "expected_stack": "JavaScript / TypeScript",
+    "default_branch": "master",
+    "commit": "",
+    "source_ref_type": "branch snapshot",
+    "note": "Supported files were read but no recognized patterns matched; this is not a safety result.",
+    "status": "SCANNED",
+    "archive_size_bytes": 21067103,
+    "files_scanned": 108,
+    "java_files_scanned": 0,
+    "skipped_files": 1388,
+    "findings": 0,
+    "categories": {},
+    "contexts": {},
+    "verdict": "INSUFFICIENT_EVIDENCE",
+    "report_directory": "reports/public_app_benchmark/juice-shop__juice-shop"
+  }
+]

@@ -1,0 +1,3440 @@
+{
+  "scanner_version": "1.0",
+  "archive": "WebGoat-main.zip",
+  "sha256": "ab57ceb2afbe22b9daec1dfc2401254a5043f271671f4cfa7388f943a0599402",
+  "verdict": "REVIEW_REQUIRED",
+  "quantum_crackability": "UNKNOWN_FROM_SOURCE_SCAN",
+  "potential_public_key_occurrences": 11,
+  "quantum_safe_certified": false,
+  "migration_feasibility": "NOT_ESTABLISHED_BY_STATIC_SCAN",
+  "training_application": true,
+  "files_scanned": 656,
+  "java_files_scanned": 498,
+  "counts_by_category": {
+    "public-key-review": 11,
+    "classical-crypto-review": 2,
+    "unresolved": 2,
+    "hash/mac/key-review": 6,
+    "password-storage-review": 1,
+    "tls-configuration-review": 1
+  },
+  "counts_by_context": {
+    "test": 2,
+    "lesson/example": 20,
+    "application/config; deployment unverified": 1
+  },
+  "findings": [
+    {
+      "path": "WebGoat-main/src/it/java/org/owasp/webgoat/integration/JWTLessonIntegrationTest.java",
+      "line": 252,
+      "context": "test",
+      "api": "KeyPairGenerator",
+      "algorithm": "RSA",
+      "category": "public-key-review",
+      "recommendation": "Classical public-key reference: review role and parameters. Evaluate ML-DSA/SLH-DSA for signatures or a supported ML-KEM-based key-establishment protocol; these are not drop-in replacements.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0001",
+      "decision": {
+        "status": "replace",
+        "label": "PQ replacement candidate",
+        "target": "Confirm signing vs key-establishment role first",
+        "explanation": "Plan migration if this classical algorithm is used in the deployed system. Confirm protocol and provider support; this is not a drop-in code replacement.",
+        "plain_target": "Ask whether this code checks who sent a message or helps computers agree on a shared secret. The answer determines the replacement."
+      },
+      "plain_name": "RSA public-key method",
+      "plain_meaning": "RSA is an older public-key method. It may be used for signatures or to set up encryption, so check its job in this part of the code before choosing a replacement."
+    },
+    {
+      "path": "WebGoat-main/src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5.java",
+      "line": 30,
+      "context": "lesson/example",
+      "api": "Custom digest implementation",
+      "algorithm": "MD5",
+      "category": "classical-crypto-review",
+      "recommendation": "Review existing classical weaknesses first; PQ migration does not fix insecure modes or weak hashes.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0002",
+      "decision": {
+        "status": "modernize",
+        "label": "Modernize existing cryptography",
+        "target": "Purpose-appropriate modern hash or authenticated encryption",
+        "explanation": "This is a classical security review, separate from PQ migration. Confirm how the primitive is used before choosing its replacement.",
+        "plain_target": "This older method needs a normal security review. Choose its replacement based on why the code uses it."
+      },
+      "plain_name": "MD5 message fingerprint",
+      "plain_meaning": "A short fingerprint used to compare data. MD5 is considered outdated for security checks. This is a normal security issue, separate from quantum migration."
+    },
+    {
+      "path": "WebGoat-main/src/main/java/org/owasp/webgoat/lessons/cryptography/CryptoUtil.java",
+      "line": 39,
+      "context": "lesson/example",
+      "api": "KeyPairGenerator",
+      "algorithm": "RSA",
+      "category": "public-key-review",
+      "recommendation": "Classical public-key reference: review role and parameters. Evaluate ML-DSA/SLH-DSA for signatures or a supported ML-KEM-based key-establishment protocol; these are not drop-in replacements.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0003",
+      "decision": {
+        "status": "replace",
+        "label": "PQ replacement candidate",
+        "target": "Confirm signing vs key-establishment role first",
+        "explanation": "Plan migration if this classical algorithm is used in the deployed system. Confirm protocol and provider support; this is not a drop-in code replacement.",
+        "plain_target": "Ask whether this code checks who sent a message or helps computers agree on a shared secret. The answer determines the replacement."
+      },
+      "plain_name": "RSA public-key method",
+      "plain_meaning": "RSA is an older public-key method. It may be used for signatures or to set up encryption, so check its job in this part of the code before choosing a replacement."
+    },
+    {
+      "path": "WebGoat-main/src/main/java/org/owasp/webgoat/lessons/cryptography/CryptoUtil.java",
+      "line": 67,
+      "context": "lesson/example",
+      "api": "Signature",
+      "algorithm": "SHA256withRSA",
+      "category": "public-key-review",
+      "recommendation": "Classical public-key reference: review role and parameters. Evaluate ML-DSA/SLH-DSA for signatures or a supported ML-KEM-based key-establishment protocol; these are not drop-in replacements.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0004",
+      "decision": {
+        "status": "replace",
+        "label": "PQ replacement candidate",
+        "target": "ML-DSA / SLH-DSA signatures",
+        "explanation": "Plan migration if this classical algorithm is used in the deployed system. Confirm protocol and provider support; this is not a drop-in code replacement.",
+        "plain_target": "Plan to move this signing job to a quantum-resistant signature method, such as ML-DSA."
+      },
+      "plain_name": "Digital signature method",
+      "plain_meaning": "A digital signature helps check who created a message and whether it changed. This is a public-key feature that could need a quantum-resistant signature method."
+    },
+    {
+      "path": "WebGoat-main/src/main/java/org/owasp/webgoat/lessons/cryptography/CryptoUtil.java",
+      "line": 96,
+      "context": "lesson/example",
+      "api": "Signature",
+      "algorithm": "SHA256withRSA",
+      "category": "public-key-review",
+      "recommendation": "Classical public-key reference: review role and parameters. Evaluate ML-DSA/SLH-DSA for signatures or a supported ML-KEM-based key-establishment protocol; these are not drop-in replacements.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0005",
+      "decision": {
+        "status": "replace",
+        "label": "PQ replacement candidate",
+        "target": "ML-DSA / SLH-DSA signatures",
+        "explanation": "Plan migration if this classical algorithm is used in the deployed system. Confirm protocol and provider support; this is not a drop-in code replacement.",
+        "plain_target": "Plan to move this signing job to a quantum-resistant signature method, such as ML-DSA."
+      },
+      "plain_name": "Digital signature method",
+      "plain_meaning": "A digital signature helps check who created a message and whether it changed. This is a public-key feature that could need a quantum-resistant signature method."
+    },
+    {
+      "path": "WebGoat-main/src/main/java/org/owasp/webgoat/lessons/cryptography/CryptoUtil.java",
+      "line": 144,
+      "context": "lesson/example",
+      "api": "KeyFactory",
+      "algorithm": "RSA",
+      "category": "public-key-review",
+      "recommendation": "Classical public-key reference: review role and parameters. Evaluate ML-DSA/SLH-DSA for signatures or a supported ML-KEM-based key-establishment protocol; these are not drop-in replacements.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0006",
+      "decision": {
+        "status": "replace",
+        "label": "PQ replacement candidate",
+        "target": "Confirm signing vs key-establishment role first",
+        "explanation": "Plan migration if this classical algorithm is used in the deployed system. Confirm protocol and provider support; this is not a drop-in code replacement.",
+        "plain_target": "Ask whether this code checks who sent a message or helps computers agree on a shared secret. The answer determines the replacement."
+      },
+      "plain_name": "RSA public-key method",
+      "plain_meaning": "RSA is an older public-key method. It may be used for signatures or to set up encryption, so check its job in this part of the code before choosing a replacement."
+    },
+    {
+      "path": "WebGoat-main/src/main/java/org/owasp/webgoat/lessons/cryptography/HashingAssignment.java",
+      "line": 39,
+      "context": "lesson/example",
+      "api": "MessageDigest",
+      "algorithm": "MD5",
+      "category": "classical-crypto-review",
+      "recommendation": "Review existing classical weaknesses first; PQ migration does not fix insecure modes or weak hashes.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0007",
+      "decision": {
+        "status": "modernize",
+        "label": "Modernize existing cryptography",
+        "target": "Purpose-appropriate modern hash or authenticated encryption",
+        "explanation": "This is a classical security review, separate from PQ migration. Confirm how the primitive is used before choosing its replacement.",
+        "plain_target": "This older method needs a normal security review. Choose its replacement based on why the code uses it."
+      },
+      "plain_name": "MD5 message fingerprint",
+      "plain_meaning": "A short fingerprint used to compare data. MD5 is considered outdated for security checks. This is a normal security issue, separate from quantum migration."
+    },
+    {
+      "path": "WebGoat-main/src/main/java/org/owasp/webgoat/lessons/cryptography/HashingAssignment.java",
+      "line": 84,
+      "context": "lesson/example",
+      "api": "MessageDigest",
+      "algorithm": "<dynamic>",
+      "category": "unresolved",
+      "recommendation": "Resolve the algorithm expression and provider at runtime.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0008",
+      "decision": {
+        "status": "review",
+        "label": "More evidence needed",
+        "target": "Resolve runtime algorithm or deployment configuration",
+        "explanation": "Source evidence does not establish the effective algorithm or protocol. Inspect the deployment before making a replacement decision.",
+        "plain_target": "Ask a developer what this setting or method does in the running application."
+      },
+      "plain_name": "Algorithm chosen by the program",
+      "plain_meaning": "The program chooses this method while running. The source scan cannot tell which one it picks."
+    },
+    {
+      "path": "WebGoat-main/src/main/java/org/owasp/webgoat/lessons/cryptography/timing/TimingAttackSessionState.java",
+      "line": 40,
+      "context": "lesson/example",
+      "api": "Mac",
+      "algorithm": "HmacSHA256",
+      "category": "hash/mac/key-review",
+      "recommendation": "Verify purpose, parameters and key handling; this reference alone does not establish security.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0009",
+      "decision": {
+        "status": "review",
+        "label": "Review parameters and purpose",
+        "target": "No automatic PQ substitution",
+        "explanation": "These primitives have a different role from public-key cryptography. Check key strength, modes, KDF parameters and key management; this is not a safe/unsafe certification.",
+        "plain_target": "Ask a developer what this setting or method does in the running application."
+      },
+      "plain_name": "Secret-key message check",
+      "plain_meaning": "This uses a shared secret to check whether a message came from someone who knows that secret and whether the message changed. It does a different job from quantum-resistant key setup or signatures."
+    },
+    {
+      "path": "WebGoat-main/src/main/java/org/owasp/webgoat/lessons/missingac/DisplayUser.java",
+      "line": 33,
+      "context": "lesson/example",
+      "api": "MessageDigest",
+      "algorithm": "SHA-256",
+      "category": "hash/mac/key-review",
+      "recommendation": "Verify purpose, parameters and key handling; this reference alone does not establish security.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0010",
+      "decision": {
+        "status": "review",
+        "label": "Review parameters and purpose",
+        "target": "No automatic PQ substitution",
+        "explanation": "These primitives have a different role from public-key cryptography. Check key strength, modes, KDF parameters and key management; this is not a safe/unsafe certification.",
+        "plain_target": "Ask a developer what this setting or method does in the running application."
+      },
+      "plain_name": "SHA-256 message fingerprint or check",
+      "plain_meaning": "A hash creates a short check value for data. Whether this use is safe depends on its purpose; password storage needs a password-specific method."
+    },
+    {
+      "path": "WebGoat-main/src/main/java/org/owasp/webgoat/lessons/passwordstorage/PasswordStorageService.java",
+      "line": 131,
+      "context": "lesson/example",
+      "api": "MessageDigest",
+      "algorithm": "SHA-256",
+      "category": "hash/mac/key-review",
+      "recommendation": "Verify purpose, parameters and key handling; this reference alone does not establish security.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0011",
+      "decision": {
+        "status": "review",
+        "label": "Review parameters and purpose",
+        "target": "No automatic PQ substitution",
+        "explanation": "These primitives have a different role from public-key cryptography. Check key strength, modes, KDF parameters and key management; this is not a safe/unsafe certification.",
+        "plain_target": "Ask a developer what this setting or method does in the running application."
+      },
+      "plain_name": "SHA-256 message fingerprint or check",
+      "plain_meaning": "A hash creates a short check value for data. Whether this use is safe depends on its purpose; password storage needs a password-specific method."
+    },
+    {
+      "path": "WebGoat-main/src/main/java/org/owasp/webgoat/lessons/passwordstorage/PasswordStorageService.java",
+      "line": 141,
+      "context": "lesson/example",
+      "api": "MessageDigest",
+      "algorithm": "SHA-256",
+      "category": "hash/mac/key-review",
+      "recommendation": "Verify purpose, parameters and key handling; this reference alone does not establish security.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0012",
+      "decision": {
+        "status": "review",
+        "label": "Review parameters and purpose",
+        "target": "No automatic PQ substitution",
+        "explanation": "These primitives have a different role from public-key cryptography. Check key strength, modes, KDF parameters and key management; this is not a safe/unsafe certification.",
+        "plain_target": "Ask a developer what this setting or method does in the running application."
+      },
+      "plain_name": "SHA-256 message fingerprint or check",
+      "plain_meaning": "A hash creates a short check value for data. Whether this use is safe depends on its purpose; password storage needs a password-specific method."
+    },
+    {
+      "path": "WebGoat-main/src/main/java/org/owasp/webgoat/lessons/passwordstorage/PasswordStorageService.java",
+      "line": 169,
+      "context": "lesson/example",
+      "api": "Mac",
+      "algorithm": "HmacSHA256",
+      "category": "hash/mac/key-review",
+      "recommendation": "Verify purpose, parameters and key handling; this reference alone does not establish security.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0013",
+      "decision": {
+        "status": "review",
+        "label": "Review parameters and purpose",
+        "target": "No automatic PQ substitution",
+        "explanation": "These primitives have a different role from public-key cryptography. Check key strength, modes, KDF parameters and key management; this is not a safe/unsafe certification.",
+        "plain_target": "Ask a developer what this setting or method does in the running application."
+      },
+      "plain_name": "Secret-key message check",
+      "plain_meaning": "This uses a shared secret to check whether a message came from someone who knows that secret and whether the message changed. It does a different job from quantum-resistant key setup or signatures."
+    },
+    {
+      "path": "WebGoat-main/src/main/java/org/owasp/webgoat/lessons/passwordstorage/PasswordStorageService.java",
+      "line": 159,
+      "context": "lesson/example",
+      "api": "PasswordEncoder",
+      "algorithm": "Argon2BytesGenerator",
+      "category": "password-storage-review",
+      "recommendation": "Verify password KDF parameters and salt handling; password hashing is separate from PQ public-key migration.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0014",
+      "decision": {
+        "status": "review",
+        "label": "Review parameters and purpose",
+        "target": "No automatic PQ substitution",
+        "explanation": "These primitives have a different role from public-key cryptography. Check key strength, modes, KDF parameters and key management; this is not a safe/unsafe certification.",
+        "plain_target": "Ask a developer what this setting or method does in the running application."
+      },
+      "plain_name": "Password-protection method",
+      "plain_meaning": "This deliberately slows guesses at a password. Check its settings; post-quantum key exchange does not replace password storage."
+    },
+    {
+      "path": "WebGoat-main/src/main/java/org/owasp/webgoat/lessons/webauthn/VirtualAuthenticator.java",
+      "line": 48,
+      "context": "lesson/example",
+      "api": "KeyPairGenerator",
+      "algorithm": "EC",
+      "category": "public-key-review",
+      "recommendation": "Classical public-key reference: review role and parameters. Evaluate ML-DSA/SLH-DSA for signatures or a supported ML-KEM-based key-establishment protocol; these are not drop-in replacements.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0015",
+      "decision": {
+        "status": "replace",
+        "label": "PQ replacement candidate",
+        "target": "Confirm signing vs key-establishment role first",
+        "explanation": "Plan migration if this classical algorithm is used in the deployed system. Confirm protocol and provider support; this is not a drop-in code replacement.",
+        "plain_target": "Ask whether this code checks who sent a message or helps computers agree on a shared secret. The answer determines the replacement."
+      },
+      "plain_name": "Digital signature or public-key method",
+      "plain_meaning": "This kind of public-key method may be used for signatures. The match alone does not prove what job it performs in the running app."
+    },
+    {
+      "path": "WebGoat-main/src/main/java/org/owasp/webgoat/lessons/webauthn/VirtualAuthenticator.java",
+      "line": 165,
+      "context": "lesson/example",
+      "api": "Signature",
+      "algorithm": "SHA256withECDSA",
+      "category": "public-key-review",
+      "recommendation": "Classical public-key reference: review role and parameters. Evaluate ML-DSA/SLH-DSA for signatures or a supported ML-KEM-based key-establishment protocol; these are not drop-in replacements.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0016",
+      "decision": {
+        "status": "replace",
+        "label": "PQ replacement candidate",
+        "target": "ML-DSA / SLH-DSA signatures",
+        "explanation": "Plan migration if this classical algorithm is used in the deployed system. Confirm protocol and provider support; this is not a drop-in code replacement.",
+        "plain_target": "Plan to move this signing job to a quantum-resistant signature method, such as ML-DSA."
+      },
+      "plain_name": "Digital signature method",
+      "plain_meaning": "A digital signature helps check who created a message and whether it changed. This is a public-key feature that could need a quantum-resistant signature method."
+    },
+    {
+      "path": "WebGoat-main/src/main/java/org/owasp/webgoat/lessons/webauthn/WebAuthnSupport.java",
+      "line": 176,
+      "context": "lesson/example",
+      "api": "MessageDigest",
+      "algorithm": "SHA-256",
+      "category": "hash/mac/key-review",
+      "recommendation": "Verify purpose, parameters and key handling; this reference alone does not establish security.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0017",
+      "decision": {
+        "status": "review",
+        "label": "Review parameters and purpose",
+        "target": "No automatic PQ substitution",
+        "explanation": "These primitives have a different role from public-key cryptography. Check key strength, modes, KDF parameters and key management; this is not a safe/unsafe certification.",
+        "plain_target": "Ask a developer what this setting or method does in the running application."
+      },
+      "plain_name": "SHA-256 message fingerprint or check",
+      "plain_meaning": "A hash creates a short check value for data. Whether this use is safe depends on its purpose; password storage needs a password-specific method."
+    },
+    {
+      "path": "WebGoat-main/src/main/java/org/owasp/webgoat/lessons/webauthn/WebAuthnSupport.java",
+      "line": 290,
+      "context": "lesson/example",
+      "api": "KeyFactory",
+      "algorithm": "EC",
+      "category": "public-key-review",
+      "recommendation": "Classical public-key reference: review role and parameters. Evaluate ML-DSA/SLH-DSA for signatures or a supported ML-KEM-based key-establishment protocol; these are not drop-in replacements.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0018",
+      "decision": {
+        "status": "replace",
+        "label": "PQ replacement candidate",
+        "target": "Confirm signing vs key-establishment role first",
+        "explanation": "Plan migration if this classical algorithm is used in the deployed system. Confirm protocol and provider support; this is not a drop-in code replacement.",
+        "plain_target": "Ask whether this code checks who sent a message or helps computers agree on a shared secret. The answer determines the replacement."
+      },
+      "plain_name": "Digital signature or public-key method",
+      "plain_meaning": "This kind of public-key method may be used for signatures. The match alone does not prove what job it performs in the running app."
+    },
+    {
+      "path": "WebGoat-main/src/main/java/org/owasp/webgoat/lessons/webauthn/WebAuthnSupport.java",
+      "line": 298,
+      "context": "lesson/example",
+      "api": "KeyFactory",
+      "algorithm": "Ed25519",
+      "category": "public-key-review",
+      "recommendation": "Classical public-key reference: review role and parameters. Evaluate ML-DSA/SLH-DSA for signatures or a supported ML-KEM-based key-establishment protocol; these are not drop-in replacements.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0019",
+      "decision": {
+        "status": "replace",
+        "label": "PQ replacement candidate",
+        "target": "ML-DSA / SLH-DSA signatures",
+        "explanation": "Plan migration if this classical algorithm is used in the deployed system. Confirm protocol and provider support; this is not a drop-in code replacement.",
+        "plain_target": "Plan to move this signing job to a quantum-resistant signature method, such as ML-DSA."
+      },
+      "plain_name": "Digital signature or public-key method",
+      "plain_meaning": "This kind of public-key method may be used for signatures. The match alone does not prove what job it performs in the running app."
+    },
+    {
+      "path": "WebGoat-main/src/main/java/org/owasp/webgoat/lessons/webauthn/WebAuthnSupport.java",
+      "line": 303,
+      "context": "lesson/example",
+      "api": "KeyFactory",
+      "algorithm": "RSA",
+      "category": "public-key-review",
+      "recommendation": "Classical public-key reference: review role and parameters. Evaluate ML-DSA/SLH-DSA for signatures or a supported ML-KEM-based key-establishment protocol; these are not drop-in replacements.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0020",
+      "decision": {
+        "status": "replace",
+        "label": "PQ replacement candidate",
+        "target": "Confirm signing vs key-establishment role first",
+        "explanation": "Plan migration if this classical algorithm is used in the deployed system. Confirm protocol and provider support; this is not a drop-in code replacement.",
+        "plain_target": "Ask whether this code checks who sent a message or helps computers agree on a shared secret. The answer determines the replacement."
+      },
+      "plain_name": "RSA public-key method",
+      "plain_meaning": "RSA is an older public-key method. It may be used for signatures or to set up encryption, so check its job in this part of the code before choosing a replacement."
+    },
+    {
+      "path": "WebGoat-main/src/main/java/org/owasp/webgoat/lessons/webauthn/WebAuthnSupport.java",
+      "line": 316,
+      "context": "lesson/example",
+      "api": "Signature",
+      "algorithm": "<dynamic>",
+      "category": "unresolved",
+      "recommendation": "Resolve the algorithm expression and provider at runtime.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0021",
+      "decision": {
+        "status": "review",
+        "label": "More evidence needed",
+        "target": "Resolve runtime algorithm or deployment configuration",
+        "explanation": "Source evidence does not establish the effective algorithm or protocol. Inspect the deployment before making a replacement decision.",
+        "plain_target": "Ask a developer what this setting or method does in the running application."
+      },
+      "plain_name": "Algorithm chosen by the program",
+      "plain_meaning": "The program chooses this method while running. The source scan cannot tell which one it picks."
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/application-webgoat.properties",
+      "line": 16,
+      "context": "application/config; deployment unverified",
+      "api": "TLS configuration",
+      "algorithm": "TLS disabled/default false",
+      "category": "tls-configuration-review",
+      "recommendation": "Confirm effective deployment configuration, TLS termination and negotiated algorithms. Source defaults do not prove runtime TLS behavior.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0022",
+      "decision": {
+        "status": "review",
+        "label": "More evidence needed",
+        "target": "Resolve runtime algorithm or deployment configuration",
+        "explanation": "Source evidence does not establish the effective algorithm or protocol. Inspect the deployment before making a replacement decision.",
+        "plain_target": "Ask a developer what this setting or method does in the running application."
+      },
+      "plain_name": "Secure-connection setting in the source files",
+      "plain_meaning": "This is a default written in a settings file. The live app may override it or use a separate server, so inspect the actual running setup."
+    },
+    {
+      "path": "WebGoat-main/src/test/java/org/owasp/webgoat/lessons/jwt/claimmisuse/JWTHeaderJKUEndpointTest.java",
+      "line": 51,
+      "context": "test",
+      "api": "KeyPairGenerator",
+      "algorithm": "RSA",
+      "category": "public-key-review",
+      "recommendation": "Classical public-key reference: review role and parameters. Evaluate ML-DSA/SLH-DSA for signatures or a supported ML-KEM-based key-establishment protocol; these are not drop-in replacements.",
+      "confidence": "source-pattern; runtime use unverified",
+      "finding_id": "F0023",
+      "decision": {
+        "status": "replace",
+        "label": "PQ replacement candidate",
+        "target": "Confirm signing vs key-establishment role first",
+        "explanation": "Plan migration if this classical algorithm is used in the deployed system. Confirm protocol and provider support; this is not a drop-in code replacement.",
+        "plain_target": "Ask whether this code checks who sent a message or helps computers agree on a shared secret. The answer determines the replacement."
+      },
+      "plain_name": "RSA public-key method",
+      "plain_meaning": "RSA is an older public-key method. It may be used for signatures or to set up encryption, so check its job in this part of the code before choosing a replacement."
+    }
+  ],
+  "skipped_files": [
+    {
+      "path": "WebGoat-main/.dockerignore",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/.editorconfig",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/.github/workflows/branchbuild.txt",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/.gitignore",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/.mvn/wrapper/maven-wrapper.jar",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/AGENTS.md",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/CODE_OF_CONDUCT.md",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/CONTRIBUTING.md",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/COPYRIGHT.txt",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/CREATE_RELEASE.md",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/Dockerfile",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/Dockerfile_desktop",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/FAQ.md",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/LICENSE.txt",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/PULL_REQUEST_TEMPLATE.md",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/README_I18N.md",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/RELEASE_NOTES.md",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/WEBGOAT_IN_THE_AGE_OF_AI.md",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/config/desktop/WebGoat.txt",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/config/desktop/firefox-policies.json",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/config/desktop/start_webgoat.sh",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/config/desktop/start_zap.sh",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/config/license-headers/java",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/docs/images/webgoat.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/docs/index.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/mvn-debug",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/mvnw",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/mvnw.cmd",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/release-explained.md",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/banner-webgoat.txt",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/banner-webwolf.txt",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/db/container/V1__init.sql",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/db/container/V2__email_read_flag.sql",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/db/container/V3__allow_shared_assignments.sql",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/goatkeystore.pkcs12",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/authbypass/documentation/2fa-bypass.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/authbypass/documentation/2fa-bypass_es.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/authbypass/documentation/bypass-intro.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/authbypass/documentation/bypass-intro_es.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/authbypass/documentation/lesson-template-video.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/authbypass/documentation/lesson-template-video_es.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/authbypass/html/AuthBypass.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/authbypass/images/firefox-proxy-config.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/authbypass/images/paypal-2fa-bypass.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/authbypass/js/bypass.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/bypassrestrictions/css/bypass-restrictions.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/bypassrestrictions/documentation/BypassRestrictions_FieldRestrictions.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/bypassrestrictions/documentation/BypassRestrictions_FieldRestrictions_es.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/bypassrestrictions/documentation/BypassRestrictions_FrontendValidation.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/bypassrestrictions/documentation/BypassRestrictions_FrontendValidation_es.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/bypassrestrictions/documentation/BypassRestrictions_Intro.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/bypassrestrictions/documentation/BypassRestrictions_Intro_es.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/bypassrestrictions/html/BypassRestrictions.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/challenge7/git.zip",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/css/challenge-flag.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/css/challenge2.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/css/challenge6.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/css/challenge8.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/db/migration/V2018_09_26_1__users.sql",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/documentation/Challenge_1.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/documentation/Challenge_1_es.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/documentation/Challenge_5.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/documentation/Challenge_5_es.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/documentation/Challenge_6.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/documentation/Challenge_6_es.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/documentation/Challenge_7.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/documentation/Challenge_7_es.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/documentation/Challenge_8.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/documentation/Challenge_8_es.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/documentation/Challenge_introduction.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/documentation/Challenge_introduction_es.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/html/Challenge1.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/html/Challenge2.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/html/Challenge5.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/html/Challenge6.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/html/Challenge7.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/html/Challenge8.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/html/ChallengeIntro.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/images/avatar1.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/images/boss.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/images/challenge1-small.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/images/challenge1.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/images/challenge2-small.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/images/challenge2.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/images/challenge3-small.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/images/challenge3.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/images/challenge4-small.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/images/challenge4.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/images/challenge5-small.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/images/challenge5.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/images/hi-five-cat.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/images/user1.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/images/user2.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/images/user3.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/images/webgoat2.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/js/bootstrap.min.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/js/challenge2.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/js/challenge6.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/challenges/js/challenge8.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/chromedevtools/documentation/ChromeDevTools_Assignment.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/chromedevtools/documentation/ChromeDevTools_Assignment_Network.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/chromedevtools/documentation/ChromeDevTools_Assignment_Network_es.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/chromedevtools/documentation/ChromeDevTools_Assignment_es.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/chromedevtools/documentation/ChromeDevTools_console.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/chromedevtools/documentation/ChromeDevTools_console_es.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/chromedevtools/documentation/ChromeDevTools_elements.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/chromedevtools/documentation/ChromeDevTools_elements_es.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/chromedevtools/documentation/ChromeDevTools_intro.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/chromedevtools/documentation/ChromeDevTools_intro_es.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/chromedevtools/documentation/ChromeDevTools_sources.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/chromedevtools/documentation/ChromeDevTools_sources_es.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/chromedevtools/html/ChromeDevTools.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/chromedevtools/images/ChromeDev_Console_Clear.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/chromedevtools/images/ChromeDev_Console_Ex.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/chromedevtools/images/ChromeDev_Elements.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/chromedevtools/images/ChromeDev_Elements_CSS.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/chromedevtools/images/ChromeDev_Network.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/chromedevtools/images/ChromeDev_Sources.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/cia/documentation/CIA_availability.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/cia/documentation/CIA_confidentiality.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/cia/documentation/CIA_integrity.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/cia/documentation/CIA_intro.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/cia/documentation/CIA_quiz.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/cia/html/CIA.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/cia/js/questions_cia.json",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/clientsidefiltering/css/clientSideFiltering-stage1.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/clientsidefiltering/css/clientSideFilteringFree.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/clientsidefiltering/documentation/ClientSideFiltering_assignment.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/clientsidefiltering/documentation/ClientSideFiltering_final.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/clientsidefiltering/documentation/ClientSideFiltering_plan.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/clientsidefiltering/html/ClientSideFiltering.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/clientsidefiltering/images/lesson1_header.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/clientsidefiltering/images/lesson1_workspace.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/clientsidefiltering/images/samsung-black.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/clientsidefiltering/images/samsung-grey.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/clientsidefiltering/js/clientSideFiltering.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/clientsidefiltering/js/clientSideFilteringFree.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/clientsidefiltering/lessonSolutions/en/ClientSideFiltering.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/clientsidefiltering/lessonSolutions/en/ClientSideFiltering_files/clientside_firebug.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/commandinjection/documentation/CommandInjection_BestPractices.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/commandinjection/documentation/CommandInjection_Intro.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/commandinjection/documentation/CommandInjection_Safety.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/commandinjection/documentation/CommandInjection_Story.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/commandinjection/documentation/CommandInjection_Task1.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/commandinjection/documentation/CommandInjection_Task2.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/commandinjection/documentation/CommandInjection_Task3.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/commandinjection/documentation/CommandInjection_Task4.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/commandinjection/documentation/CommandInjection_Task5.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/commandinjection/html/CommandInjection.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/cryptography/documentation/Crypto_plan.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/cryptography/documentation/defaults.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/cryptography/documentation/encoding_plan.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/cryptography/documentation/encoding_plan2.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/cryptography/documentation/encryption.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/cryptography/documentation/hashing_plan.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/cryptography/documentation/keystores.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/cryptography/documentation/postquantum.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/cryptography/documentation/signing.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/cryptography/documentation/timing-attacks-discovery-solution.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/cryptography/documentation/timing-attacks-discovery.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/cryptography/documentation/timing-attacks-introduction.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/cryptography/documentation/timing-attacks-jwt.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/cryptography/documentation/timing-attacks-mitigation.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/cryptography/documentation/timing-attacks-noise-solution.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/cryptography/documentation/timing-attacks-noise.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/cryptography/documentation/timing-attacks-recovery-solution.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/cryptography/documentation/timing-attacks-recovery.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/cryptography/html/Cryptography.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/cryptography/html/TimingAttacks.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/csrf/css/reviews.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/csrf/documentation/CSRF_Basic_Get-1.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/csrf/documentation/CSRF_ContentType.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/csrf/documentation/CSRF_Frameworks.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/csrf/documentation/CSRF_GET.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/csrf/documentation/CSRF_Get_Flag.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/csrf/documentation/CSRF_Impact_Defense.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/csrf/documentation/CSRF_JSON.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/csrf/documentation/CSRF_Login.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/csrf/documentation/CSRF_Reviews.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/csrf/documentation/CSRF_intro.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/csrf/html/CSRF.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/csrf/images/login-csrf.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/csrf/js/csrf-review.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/csrf/js/feedback.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/deserialization/documentation/InsecureDeserialization_GadgetChain.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/deserialization/documentation/InsecureDeserialization_Intro.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/deserialization/documentation/InsecureDeserialization_SimpleExploit.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/deserialization/documentation/InsecureDeserialization_Task.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/deserialization/documentation/InsecureDeserialization_WhatIs.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/deserialization/html/InsecureDeserialization.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/hijacksession/documentation/HijackSession_content0.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/hijacksession/documentation/HijackSession_plan.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/hijacksession/html/HijackSession.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/hijacksession/lessonSolutions/en/HijackSession_solution.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/hijacksession/lessonSolutions/html/HijackSession.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/hijacksession/templates/hijackform.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/htmltampering/documentation/HtmlTampering_Intro.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/htmltampering/documentation/HtmlTampering_Mitigation.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/htmltampering/documentation/HtmlTampering_Task.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/htmltampering/html/HtmlTampering.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/htmltampering/images/samsung.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpbasics/documentation/HttpBasics_content1.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpbasics/documentation/HttpBasics_content2.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpbasics/documentation/HttpBasics_https.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpbasics/documentation/HttpBasics_plan.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpbasics/documentation/HttpBasics_quiz.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpbasics/documentation/HttpBasics_send_external.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpbasics/html/HttpBasics.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpbasics/images/untrusted-ssl.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpbasics/js/questions_httpbasics.json",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpparameterpollution/css/http-parameter-pollution.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpparameterpollution/documentation/HttpParameterPollution_1.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpparameterpollution/documentation/HttpParameterPollution_2.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpparameterpollution/documentation/HttpParameterPollution_3.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpparameterpollution/documentation/HttpParameterPollution_4.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpparameterpollution/html/HttpParameterPollution.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpproxies/documentation/0overview.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpproxies/documentation/1zap.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpproxies/documentation/2zapassignment.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpproxies/documentation/3zapaddtional.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpproxies/documentation/4burp.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpproxies/documentation/5burpassignment.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpproxies/documentation/6burpaddtional.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpproxies/html/HttpProxies.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpproxies/images/breakpoint.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpproxies/images/breakpoint2.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpproxies/images/burp-context-menu.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpproxies/images/burp-load-project-settings.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpproxies/images/burp-proxy-history.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpproxies/images/burp-repeater.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpproxies/images/burp-save-project-settings.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpproxies/images/burp-send-to-repeater.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpproxies/images/burpfilter-updated.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpproxies/images/burpintercept-updated.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpproxies/images/burpintercepted-updated.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpproxies/images/burpproxy-updated.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpproxies/images/burpproxyscope.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpproxies/images/burptarget.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpproxies/images/chrome-manual-proxy-win.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpproxies/images/chrome-manual-proxy.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpproxies/images/firefox-proxy-config.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpproxies/images/firefoxsettingscerts.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpproxies/images/importcerts.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpproxies/images/newlocalhost.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpproxies/images/proxy-intercept-button.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpproxies/images/proxy-intercept-details.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpproxies/images/rootca.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpproxies/images/savecerts.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpproxies/images/zap-exclude.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpproxies/images/zap-history.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpproxies/images/zap-start.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpproxies/images/zap_edit_and_resend.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpproxies/images/zap_edit_and_response.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpproxies/images/zap_edit_and_send.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpproxies/images/zap_exclude.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/httpproxies/images/zap_exclude_url.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/idor/documentation/IDOR_editOtherProfile.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/idor/documentation/IDOR_editOwnProfile.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/idor/documentation/IDOR_inputAltPath.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/idor/documentation/IDOR_intro.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/idor/documentation/IDOR_login.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/idor/documentation/IDOR_mitigation.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/idor/documentation/IDOR_viewDiffs.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/idor/documentation/IDOR_viewOtherProfile.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/idor/documentation/IDOR_viewOwnAltPath.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/idor/documentation/IDOR_whatDiffs.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/idor/documentation/temp.txt",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/idor/html/IDOR.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/idor/js/idor.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/insecurelogin/documentation/InsecureLogin_Intro.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/insecurelogin/documentation/InsecureLogin_Task.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/insecurelogin/html/InsecureLogin.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/insecurelogin/js/credentials.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/jwt/css/jwt.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/jwt/db/migration/V2019_09_25_1__jwt.sql",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/jwt/documentation/JWT_attacks.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/jwt/documentation/JWT_claim_misuse.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/jwt/documentation/JWT_claim_misuse_jku.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/jwt/documentation/JWT_claim_misuse_jku_assignment.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/jwt/documentation/JWT_claim_misuse_kid.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/jwt/documentation/JWT_claim_misuse_kid_assignment.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/jwt/documentation/JWT_decode.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/jwt/documentation/JWT_libraries.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/jwt/documentation/JWT_libraries_assignment.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/jwt/documentation/JWT_libraries_assignment2.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/jwt/documentation/JWT_libraries_solution.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/jwt/documentation/JWT_login_to_token.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/jwt/documentation/JWT_mitigation.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/jwt/documentation/JWT_plan.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/jwt/documentation/JWT_refresh.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/jwt/documentation/JWT_refresh_assignment.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/jwt/documentation/JWT_signing.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/jwt/documentation/JWT_signing_solution.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/jwt/documentation/JWT_storing.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/jwt/documentation/JWT_structure.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/jwt/documentation/JWT_weak_keys",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/jwt/html/JWT.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/jwt/images/challenge1-small.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/jwt/images/challenge2-small.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/jwt/images/challenge3-small.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/jwt/images/challenge4-small.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/jwt/images/challenge5-small.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/jwt/images/jerry.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/jwt/images/jwks.json",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/jwt/images/jwt_diagram.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/jwt/images/jwt_token.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/jwt/images/logs.txt",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/jwt/images/product-icon.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/jwt/images/tom.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/jwt/js/jwt-buy.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/jwt/js/jwt-jku.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/jwt/js/jwt-kid.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/jwt/js/jwt-refresh.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/jwt/js/jwt-voting.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/jwt/js/jwt-weak-keys.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/jwt/js/questions_jwt.json",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/lessontemplate/db/migration/V2019_11_10_1__introduction.sql",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/lessontemplate/documentation/lesson-template-attack.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/lessontemplate/documentation/lesson-template-content.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/lessontemplate/documentation/lesson-template-database.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/lessontemplate/documentation/lesson-template-glue.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/lessontemplate/documentation/lesson-template-intro.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/lessontemplate/documentation/lesson-template-lesson-class.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/lessontemplate/documentation/lesson-template-video-more.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/lessontemplate/documentation/lesson-template-video.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/lessontemplate/html/LessonTemplate.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/lessontemplate/images/firefox-proxy-config.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/lessontemplate/js/idor.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/lessontemplate/video/sample-video.m4v",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/logging/documentation/logReading_Task.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/logging/documentation/logSpoofing_Task.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/logging/documentation/logging_intro.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/logging/documentation/more_logging.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/logging/documentation/sensitive_logging_intro.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/logging/html/LogSpoofing.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/missingac/css/ac.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/missingac/db/migration/V2021_11_03_1__ac.sql",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/missingac/documentation/missing-function-ac-01-intro.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/missingac/documentation/missing-function-ac-02-client-controls.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/missingac/documentation/missing-function-ac-03-users.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/missingac/documentation/missing-function-ac-04-users-fixed.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/missingac/html/MissingFunctionAC.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/openredirect/css/openredirect.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/openredirect/documentation/OpenRedirect_Explained.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/openredirect/documentation/OpenRedirect_Intro.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/openredirect/documentation/OpenRedirect_Prevent.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/openredirect/documentation/OpenRedirect_Quiz.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/openredirect/documentation/OpenRedirect_Task1.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/openredirect/documentation/OpenRedirect_Task2.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/openredirect/documentation/OpenRedirect_Task3.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/openredirect/documentation/OpenRedirect_Task4.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/openredirect/documentation/OpenRedirect_TokenLeakExamples.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/openredirect/documentation/OpenRedirect_Token_Mitigations.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/openredirect/html/OpenRedirect.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/openredirect/images/redirect-flow.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/openredirect/js/openredirect-task4.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/openredirect/js/questions_openredirect.json",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/passwordreset/css/password.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/passwordreset/documentation/PasswordReset_SecurityQuestions.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/passwordreset/documentation/PasswordReset_host_header.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/passwordreset/documentation/PasswordReset_known_questions.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/passwordreset/documentation/PasswordReset_mitigation.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/passwordreset/documentation/PasswordReset_plan.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/passwordreset/documentation/PasswordReset_simple.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/passwordreset/documentation/PasswordReset_wrong_message.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/passwordreset/html/PasswordReset.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/passwordreset/images/reset1.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/passwordreset/images/reset2.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/passwordreset/images/slack1.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/passwordreset/images/slack2.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/passwordreset/js/password-reset-simple.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/passwordreset/templates/password_link_not_found.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/passwordreset/templates/password_reset.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/passwordreset/templates/success.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/passwordstorage/css/password-storage.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/passwordstorage/documentation/PasswordStorage_Intro.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/passwordstorage/documentation/PasswordStorage_Stage1.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/passwordstorage/documentation/PasswordStorage_Stage2.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/passwordstorage/documentation/PasswordStorage_Stage3.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/passwordstorage/documentation/PasswordStorage_Stage4.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/passwordstorage/documentation/PasswordStorage_Stage5.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/passwordstorage/documentation/PasswordStorage_Summary.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/passwordstorage/html/PasswordStorage.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/passwordstorage/js/password-storage.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/pathtraversal/css/path_traversal.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/pathtraversal/documentation/PathTraversal_intro.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/pathtraversal/documentation/PathTraversal_retrieval.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/pathtraversal/documentation/PathTraversal_upload.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/pathtraversal/documentation/PathTraversal_upload_fix.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/pathtraversal/documentation/PathTraversal_upload_fixed.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/pathtraversal/documentation/PathTraversal_upload_mitigation.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/pathtraversal/documentation/PathTraversal_upload_remove_user_input.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/pathtraversal/documentation/PathTraversal_zip_slip.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/pathtraversal/documentation/PathTraversal_zip_slip_assignment.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/pathtraversal/documentation/PathTraversal_zip_slip_solution.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/pathtraversal/html/PathTraversal.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/pathtraversal/images/account.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/pathtraversal/images/cats/1.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/pathtraversal/images/cats/10.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/pathtraversal/images/cats/2.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/pathtraversal/images/cats/3.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/pathtraversal/images/cats/4.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/pathtraversal/images/cats/5.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/pathtraversal/images/cats/6.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/pathtraversal/images/cats/7.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/pathtraversal/images/cats/8.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/pathtraversal/images/cats/9.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/pathtraversal/js/path_traversal.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/securepasswords/documentation/SecurePasswords_1.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/securepasswords/documentation/SecurePasswords_2.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/securepasswords/documentation/SecurePasswords_3.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/securepasswords/documentation/SecurePasswords_4.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/securepasswords/documentation/SecurePasswords_assignment_introduction.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/securepasswords/documentation/SecurePasswords_intro.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/securepasswords/html/SecurePasswords.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/securepasswords/js/questions_cia.json",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/securitymisconfiguration/documentation/SecurityMisconfiguration_Closing.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/securitymisconfiguration/documentation/SecurityMisconfiguration_Intro.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/securitymisconfiguration/documentation/SecurityMisconfiguration_Task1.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/securitymisconfiguration/documentation/SecurityMisconfiguration_Task2.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/securitymisconfiguration/documentation/SecurityMisconfiguration_Task3.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/securitymisconfiguration/documentation/SecurityMisconfiguration_Task4.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/securitymisconfiguration/html/SecurityMisconfiguration.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/securitymisconfiguration/js/security-misconfiguration-task2.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/securitymisconfiguration/js/security-misconfiguration-task3.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sol.MD",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sol.txt",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/spoofcookie/documentation/SpoofCookie_content0.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/spoofcookie/documentation/SpoofCookie_plan.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/spoofcookie/html/SpoofCookie.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/spoofcookie/js/handler.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/spoofcookie/lessonSolutions/en/SpoofCookie_solution.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/spoofcookie/lessonSolutions/html/SpoofCookie.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/spoofcookie/templates/spoofcookieform.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/css/assignments.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/css/challenge.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/css/quiz.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/db/migration/V2019_09_26_1__servers.sql",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/db/migration/V2019_09_26_2__users.sql",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/db/migration/V2019_09_26_3__salaries.sql",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/db/migration/V2019_09_26_4__tan.sql",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/db/migration/V2019_09_26_5__challenge_assignment.sql",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/db/migration/V2019_09_26_6__user_system_data.sql",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/db/migration/V2019_09_26_7__employees.sql",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/db/migration/V2021_03_13_8__grant.sql",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/documentation/SqlInjectionAdvanced_plan.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/documentation/SqlInjection_challenge.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/documentation/SqlInjection_content10.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/documentation/SqlInjection_content11.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/documentation/SqlInjection_content12.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/documentation/SqlInjection_content12a.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/documentation/SqlInjection_content12b.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/documentation/SqlInjection_content13.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/documentation/SqlInjection_content14.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/documentation/SqlInjection_content6.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/documentation/SqlInjection_content6a.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/documentation/SqlInjection_content6c.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/documentation/SqlInjection_content7.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/documentation/SqlInjection_content8.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/documentation/SqlInjection_content9.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/documentation/SqlInjection_introduction_content1.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/documentation/SqlInjection_introduction_content10.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/documentation/SqlInjection_introduction_content11.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/documentation/SqlInjection_introduction_content12.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/documentation/SqlInjection_introduction_content2.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/documentation/SqlInjection_introduction_content3.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/documentation/SqlInjection_introduction_content4.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/documentation/SqlInjection_introduction_content5_after.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/documentation/SqlInjection_introduction_content5_before.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/documentation/SqlInjection_introduction_content6.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/documentation/SqlInjection_introduction_content7.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/documentation/SqlInjection_introduction_content8.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/documentation/SqlInjection_introduction_content9.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/documentation/SqlInjection_introduction_plan.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/documentation/SqlInjection_jdbc_completion.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/documentation/SqlInjection_jdbc_newcode.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/documentation/SqlInjection_order_by.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/documentation/SqlInjection_quiz.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/html/SqlInjection.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/html/SqlInjectionAdvanced.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/html/SqlInjectionMitigations.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/js/assignment10b.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/js/assignment13.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/js/challenge.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/sqlinjection/js/questions_sql_injection.json",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/ssrf/documentation/SSRF_Intro.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/ssrf/documentation/SSRF_Prevent.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/ssrf/documentation/SSRF_Task1.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/ssrf/documentation/SSRF_Task2.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/ssrf/html/SSRF.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/ssrf/images/cat.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/ssrf/images/jerry.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/ssrf/images/tom.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/ssrf/js/credentials.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/vulnerablecomponents/documentation/VulnerableComponents_content0.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/vulnerablecomponents/documentation/VulnerableComponents_content1.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/vulnerablecomponents/documentation/VulnerableComponents_content1a.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/vulnerablecomponents/documentation/VulnerableComponents_content2.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/vulnerablecomponents/documentation/VulnerableComponents_content2a.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/vulnerablecomponents/documentation/VulnerableComponents_content3.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/vulnerablecomponents/documentation/VulnerableComponents_content4.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/vulnerablecomponents/documentation/VulnerableComponents_content4a.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/vulnerablecomponents/documentation/VulnerableComponents_content4b.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/vulnerablecomponents/documentation/VulnerableComponents_content4c.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/vulnerablecomponents/documentation/VulnerableComponents_content5.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/vulnerablecomponents/documentation/VulnerableComponents_content5a.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/vulnerablecomponents/documentation/VulnerableComponents_content6.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/vulnerablecomponents/documentation/VulnerableComponents_plan.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/vulnerablecomponents/html/VulnerableComponents.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/vulnerablecomponents/images/OWASP-2013-A9.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/vulnerablecomponents/images/OWASP-Dep-Check.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/vulnerablecomponents/images/Old-Components.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/vulnerablecomponents/images/OpenSourceGrowing2023.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/vulnerablecomponents/images/Risk-of-Old-Components.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/vulnerablecomponents/images/WebGoat-Vulns.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/webauthn/css/webauthn.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/webauthn/documentation/WebAuthn_authentication.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/webauthn/documentation/WebAuthn_authentication_assignment.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/webauthn/documentation/WebAuthn_concepts.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/webauthn/documentation/WebAuthn_intro.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/webauthn/documentation/WebAuthn_mitigation.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/webauthn/documentation/WebAuthn_pitfalls.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/webauthn/documentation/WebAuthn_quiz.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/webauthn/documentation/WebAuthn_registration.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/webauthn/documentation/WebAuthn_registration_assignment.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/webauthn/documentation/WebAuthn_securitykey.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/webauthn/html/WebAuthn.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/webauthn/js/questions_webauthn.json",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/webauthn/js/webauthn.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/webgoatintroduction/documentation/Introduction.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/webgoatintroduction/documentation/Introduction_de.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/webgoatintroduction/documentation/Introduction_es.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/webgoatintroduction/documentation/Introduction_fr.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/webgoatintroduction/documentation/Introduction_nl.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/webgoatintroduction/documentation/Receiving_mail.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/webgoatintroduction/html/WebGoatIntroduction.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/webgoatintroduction/images/mailbox.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/webgoatintroduction/images/menuheader.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/webgoatintroduction/images/wg_logo.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/webwolfintroduction/documentation/IntroductionWebWolf.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/webwolfintroduction/documentation/Landing_page.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/webwolfintroduction/documentation/Uploading_files.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/webwolfintroduction/html/WebWolfIntroduction.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/webwolfintroduction/images/files.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/webwolfintroduction/images/requests.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/webwolfintroduction/images/wolf-enabled.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/webwolfintroduction/templates/webwolfPasswordReset.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xss/css/stored-xss.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xss/documentation/CrossSiteScriptingMitigation_plan.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xss/documentation/CrossSiteScriptingStored_plan.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xss/documentation/CrossSiteScripting_content1.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xss/documentation/CrossSiteScripting_content2.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xss/documentation/CrossSiteScripting_content3.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xss/documentation/CrossSiteScripting_content4.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xss/documentation/CrossSiteScripting_content5.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xss/documentation/CrossSiteScripting_content5a.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xss/documentation/CrossSiteScripting_content5b.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xss/documentation/CrossSiteScripting_content6.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xss/documentation/CrossSiteScripting_content6a.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xss/documentation/CrossSiteScripting_content6b.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xss/documentation/CrossSiteScripting_content7-off.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xss/documentation/CrossSiteScripting_content7.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xss/documentation/CrossSiteScripting_content7b.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xss/documentation/CrossSiteScripting_content7c.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xss/documentation/CrossSiteScripting_content8.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xss/documentation/CrossSiteScripting_content8a.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xss/documentation/CrossSiteScripting_content8b.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xss/documentation/CrossSiteScripting_content8c.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xss/documentation/CrossSiteScripting_content9.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xss/documentation/CrossSiteScripting_plan.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xss/documentation/CrossSiteScripting_quiz.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xss/html/CrossSiteScripting.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xss/html/CrossSiteScriptingMitigation.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xss/html/CrossSiteScriptingStored.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xss/images/Reflected-XSS.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xss/images/Stored-XSS.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xss/images/avatar1.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xss/js/assignment3.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xss/js/assignment4.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xss/js/questions_cross_site_scripting.json",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xss/js/stored-xss.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xxe/css/xxe.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xxe/documentation/XXE_blind.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xxe/documentation/XXE_blind_assignment.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xxe/documentation/XXE_changing_content_type.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xxe/documentation/XXE_changing_content_type_solution.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xxe/documentation/XXE_code.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xxe/documentation/XXE_intro.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xxe/documentation/XXE_mitigation.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xxe/documentation/XXE_overflow.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xxe/documentation/XXE_plan.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xxe/documentation/XXE_simple.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xxe/documentation/XXE_simple_introduction.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xxe/documentation/XXE_simple_solution.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xxe/documentation/XXE_static_code_analysis.adoc",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xxe/documentation/temp.txt",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xxe/html/XXE.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xxe/images/avatar1.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xxe/images/cat.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xxe/images/etc_password.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xxe/images/example.dtd",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xxe/images/sonar-issue-xxe.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xxe/images/sonar-issues.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xxe/images/wolf-enabled.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xxe/images/xxe-parser-java.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xxe/images/xxe-parser.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xxe/images/xxe-suggested-fix.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xxe/js/xxe.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/lessons/xxe/secret.txt",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/css/animate.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/css/asciidoctor-default.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/css/coderay.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/css/font-awesome.min.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/css/img/appseceu-17.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/css/img/cnlang.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/css/img/delang.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/css/img/enlang.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/css/img/eslang.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/css/img/favicon.ico",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/css/img/frlang.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/css/img/logo.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/css/img/logoBG.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/css/img/nllang.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/css/img/owasp_logo.jpg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/css/img/solution.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/css/img/webBg.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/css/img/wolf.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/css/layers.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/css/main.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/css/menu.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/css/quiz.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/css/webgoat.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/fonts/FontAwesome.otf",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/fonts/fontawesome-webfont.eot",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/fonts/fontawesome-webfont.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/fonts/fontawesome-webfont.ttf",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/fonts/fontawesome-webfont.woff",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/application.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/goatApp/controller/LessonController.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/goatApp/controller/MenuController.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/goatApp/goatApp.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/goatApp/model/AdminModel.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/goatApp/model/AssignmentStatusModel.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/goatApp/model/HTMLContentModel.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/goatApp/model/HintCollection.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/goatApp/model/HintModel.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/goatApp/model/LabelDebugModel.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/goatApp/model/LessonContentModel.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/goatApp/model/LessonInfoModel.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/goatApp/model/LessonOverviewCollection.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/goatApp/model/MenuCollection.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/goatApp/model/MenuData.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/goatApp/model/MenuModel.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/goatApp/model/ReportCardModel.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/goatApp/support/CustomGoat.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/goatApp/support/GoatUtils.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/goatApp/support/goatAsyncErrorHandler.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/goatApp/support/goatConstants.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/goatApp/templates/admin_panel.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/goatApp/templates/lesson_overview.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/goatApp/templates/paging_controls.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/goatApp/templates/report_card.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/goatApp/view/AdminView.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/goatApp/view/ErrorNotificationView.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/goatApp/view/GoatRouter.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/goatApp/view/HelpControlsView.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/goatApp/view/HintView.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/goatApp/view/LessonContentView.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/goatApp/view/MenuButtonView.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/goatApp/view/MenuItemView.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/goatApp/view/MenuView.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/goatApp/view/PaginationControlView.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/goatApp/view/ReportCardView.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/goatApp/view/TitleView.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/goatApp/view/UserAndInfoView.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/jquery/jquery-1.10.2.min.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/jquery/jquery-ui-1.10.4.custom.min.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/jquery_form/jquery.form.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/libs/ace.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/libs/backbone-min.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/libs/bootstrap.min.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/libs/jquery-2.1.4.min.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/libs/jquery-ui-1.10.4.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/libs/jquery-ui.min.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/libs/jquery.form.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/libs/jquery.min.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/libs/mode-java.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/libs/polyglot.min.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/libs/require.min.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/libs/text.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/libs/theme-monokai.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/libs/underscore-min.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/main.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/modernizr.min.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/quiz.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/search.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/js/toggle.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/plugins/bootstrap-slider/css/slider.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/plugins/bootstrap-slider/js/bootstrap-slider.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/plugins/bootstrap-wysihtml5/css/bootstrap-wysihtml5.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/plugins/bootstrap-wysihtml5/css/bootstrap3-wysiwyg5-color.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/plugins/bootstrap-wysihtml5/js/bootstrap3-wysihtml5.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/plugins/bootstrap-wysihtml5/js/wysihtml5-0.3.0.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/plugins/bootstrap/css/bootstrap.min.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/plugins/bootstrap/fonts/glyphicons-halflings-regular.eot",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/plugins/bootstrap/fonts/glyphicons-halflings-regular.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/plugins/bootstrap/fonts/glyphicons-halflings-regular.ttf",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/plugins/bootstrap/fonts/glyphicons-halflings-regular.woff",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/static/plugins/nanoScroller/jquery.nanoscroller.min.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/templates/about.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/templates/lesson_content.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/templates/login.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/templates/mailbox.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/templates/main_new.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webgoat/templates/registration.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webwolf/static/css/bootstrap-icons.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webwolf/static/css/fonts/bootstrap-icons.woff",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webwolf/static/css/fonts/bootstrap-icons.woff2",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webwolf/static/css/img/webwolf.ico",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webwolf/static/css/webwolf.css",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webwolf/static/images/wolf.png",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webwolf/static/images/wolf.svg",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webwolf/static/js/fileUpload.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webwolf/static/js/jwt.js",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webwolf/templates/error.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webwolf/templates/files.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webwolf/templates/fragments/footer.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webwolf/templates/fragments/header.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webwolf/templates/home.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webwolf/templates/jwt.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webwolf/templates/registration.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webwolf/templates/requests.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    },
+    {
+      "path": "WebGoat-main/src/main/resources/webwolf/templates/webwolf-login.html",
+      "reason": "unsupported type (includes binaries, keystores and nested archives)"
+    }
+  ],
+  "limitations": [
+    "Pattern-based Java/config triage; no dataflow or call-graph analysis.",
+    "No application execution, dependency resolution, binary/keystore inspection or live TLS test.",
+    "Dynamic algorithms, indirect calls, other languages and external services may be missed.",
+    "Findings are source occurrences, not distinct deployed assets.",
+    "Absence of a detected issue or presence of a PQC reference is not proof of security.",
+    "Archive contents are input data, never instructions to execute."
+  ],
+  "report_id": "9fa6f5d2de604fcfb2f44068c422e268",
+  "created_at": "2026-11-19T07:17:06.873410+00:00",
+  "decisions": {
+    "replace": 11,
+    "modernize": 2,
+    "review": 10
+  },
+  "application_modified": false,
+  "encryption_status": "Not performed \u2014 assessment only",
+  "readiness": "Possible changes found \u2014 check where they are used"
+}

@@ -1,0 +1,5 @@
+id,type,proto,alg,X,expo,src,vendor,rt,kind,c,crit,deps,finding_id,observed_algorithm,source_path,source_line,context,review_status
+1,,,,,,,,,,,,,F0002,<dynamic>,openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/main/java/org/openmrs/util/Security.java,145,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+2,,,,,,,,,,,,,F0003,<dynamic>,openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/main/java/org/openmrs/util/Security.java,237,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+3,,,,,,,,,,,,,F0004,<dynamic>,openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/main/java/org/openmrs/util/Security.java,281,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
+4,,,,,,,,,,,,,F0005,<dynamic>,openmrs-core-a93b6293c9060256f0f4248830cc5f18fb56d8b1/api/src/main/java/org/openmrs/util/Security.java,368,application/config; deployment unverified,REVIEW_REQUIRED; not a validated asset
